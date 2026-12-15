@@ -29,8 +29,8 @@ const studio: StudioCardProps = {
   description: (
     <>
       <p>
-        An independent studio in Greece that I run with Chrisa, creating
-        original games and digital experiences through creative direction,
+        An independent studio in Greece that I founded, creating original
+        games and digital experiences through creative direction,
         engineering and thoughtful design.
       </p>
       <p>
@@ -169,7 +169,7 @@ export const Head = ({ location }: HeadProps) => (
         url: studio.url,
         logo: assetUrl(studio.logo),
         description: "Independent game and technology studio in Greece.",
-        member: { "@id": personId },
+        founder: { "@id": personId },
       },
       {
         "@type": "CollectionPage",

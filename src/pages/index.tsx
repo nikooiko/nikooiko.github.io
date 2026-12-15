@@ -28,7 +28,7 @@ export const Head = ({ location }: HeadProps) => (
     path={location.pathname}
     type="profile"
     image="/og/home.jpg"
-    imageAlt="Nikos Oikonomou: VP of Engineering and software engineer, running DTP Tech, an independent game studio."
+    imageAlt="Nikos Oikonomou: VP of Engineering and software engineer, founder of DTP Tech, an independent game studio."
     jsonLd={[
       website,
       person,

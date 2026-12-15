@@ -16,18 +16,6 @@
       τελευταία άρθρα, ξεχωριστή σελίδα /cv/ με όλο το βιογραφικό, μενού Home, CV, Projects,
       Writing. Εικόνες πριν/μετά μέσα στο PR. Απάντησε στο PR.
       https://github.com/nikooiko/nikooiko.github.io/pull/21
-- [ ] (2026-12-15) **Δώσε στον Claude πρόσβαση στο repo `nikooiko/mycv`.** Χωρίς αυτό δεν
-      μπορώ να συγχρονίζω το site με το πραγματικό CV (προς το παρόν συγκρίνω με το `static/CV.pdf`).
-      Πώς: στο https://github.com/apps/claude/installations/select_target πρόσθεσε το `mycv`
-      στα repositories του Claude GitHub App.
-- [ ] (2026-12-15) **Διατύπωση για το DTP Tech.** Στο site γράφω "An independent studio in Greece that I run
-      with Chrisa" και "I also run DTP Tech" στο bio. Είναι σωστό; Θες κάποιο τίτλο (Founder,
-      Co-founder) ή άλλη διατύπωση; Επίσης: το Shuttered Hearth το δείχνω "In development" όπως
-      είπες, αν και το dtptech.studio δεν του βάζει status.
-- [ ] (2026-12-15) **Προστασία του `master` (2 λεπτά, προαιρετικό αλλά συνιστάται).** Οι agents
-      κάνουν merge μόνο με πράσινο CI, αλλά το GitHub δεν το επιβάλλει. Πώς: Settings > Branches >
-      Add rule για `master` > "Require status checks to pass" > επίλεξε "Build and QA". Προαιρετικά
-      και Settings > General > "Automatically delete head branches".
 - [ ] (2026-12-15) **Google Search Console και Bing (10 λεπτά, σημαντικό για SEO).** Πρόσθεσε το
       `nikooiko.com` στο https://search.google.com/search-console (επιλογή "Domain", επιβεβαίωση με
       DNS TXT record στον registrar σου) και κάνε submit το `https://nikooiko.com/sitemap-index.xml`.
@@ -37,14 +25,23 @@
       images. Προτείνεται τουλάχιστον 800x800 (τετράγωνη, ίδιο ύφος). Ανέβασέ τη στο repo ή δώσε link.
 - [ ] (2026-12-15) **Λογαριασμοί για τα structured data.** Τώρα δηλώνω GitHub, LinkedIn, Medium. Έχεις
       άλλους που θες να συνδέονται με το όνομά σου (X/Twitter, Bluesky, Mastodon, Instagram, Steam, itch.io);
-- [ ] (2026-12-15) **Βάλε το `https://nikooiko.com` ως website** στα προφίλ σου σε LinkedIn, GitHub και
-      Medium. Βοηθάει το Google να συνδέσει τα προφίλ με το site (στο GitHub και στο Medium επιβεβαιώνει και τα `rel="me"`).
-- [ ] (2026-12-15) **Δημόσια στοιχεία στα structured data: ΟΚ;** Δηλώνω jobTitle "VP of Engineering". Την
-      τοποθεσία (Volos) την έβγαλα μέχρι να μου πεις: θες να φαίνεται στη σελίδα About και στα
-      structured data; (υπάρχει ήδη στο CV.pdf). Θες και δημόσιο email; (τώρα δεν δείχνω κανένα)
+- [ ] (2026-12-15) **Βάλε το `https://nikooiko.com` ως website στα προσωπικά σου προφίλ**
+      (LinkedIn, GitHub, Medium, όχι στο site του studio). Βοηθάει το Google να συνδέσει τα
+      προφίλ με το site. Προαιρετικό, όποτε βρεις χρόνο.
+- [ ] (2026-12-15) **Τοποθεσία: να φαίνεται;** Την τοποθεσία (Volos) την έχω βγάλει από τη σελίδα
+      About και τα structured data. Υπάρχει στο CV. Θες να φαίνεται στο site; (Το email
+      απαντήθηκε: δεν μπαίνει.)
 
 ## Done
 
+- [x] (2026-12-15) **Πρόσβαση στο `mycv`.** Υπάρχει. Το CV.md γράφει ακόμα "9+" και "Principal
+      Software Engineer": στην επόμενη ενημέρωσή του βάλε 10+ και VP of Engineering (ή πες μου να
+      το κάνω εγώ με PR στο `mycv`).
+- [x] (2026-12-15) **Διατύπωση για το DTP Tech.** Απάντησες: "An independent studio in Greece",
+      χωρίς αναφορά στη Chrisa, και founder. Το site γράφει "I founded DTP Tech" και το studio
+      δηλώνει founder στα structured data.
+- [x] (2026-12-15) **Προστασία του `master`.** Απάντησες: δεν χρειάζεται.
+- [x] (2026-12-15) **Δημόσιο email.** Απάντησες: δεν μπαίνει email σε αυτό το site.
 - [x] (2026-12-15) **Logo.** Διάλεξες το B7-sharp ("Cut"). Έγινε favicon, εικονίδια και avatars
       (`docs/brand/avatar-dark.png`, `avatar-light.png`) για GitHub και social.
 - [x] (2026-12-15) **Χρόνια εμπειρίας.** Απάντησες: 10+, από την πρώτη θέση (Σεπτέμβριος 2016).
