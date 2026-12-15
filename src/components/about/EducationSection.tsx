@@ -48,8 +48,8 @@ const education: TimelineEntryProps[] = [
 export const EducationSection: React.FC = () => {
   return (
     <section className="px-4 py-2 max-w-2xl">
-      <h2 className="text-2xl font-bold py-2">Education</h2>
-      <ol className="relative border-s border-stone-200 dark:border-stone-700 ml-4 pr-4 sm:pr-0">
+      <h2 className="text-3xl sm:text-4xl py-2">Education</h2>
+      <ol className="relative border-s border-border ml-4 pr-4 sm:pr-0">
         {education.map((e, i) => (
           <TimelineEntry key={`edu-${i}`} {...e} />
         ))}

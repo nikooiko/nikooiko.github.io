@@ -16,43 +16,45 @@ export const Layout: React.FC<{
     { href: "/projects/", label: "Projects" },
   ];
   return (
-    <main className="flex flex-col justify-center items-center w-full h-full bg-stone-50 dark:bg-stone-900">
+    <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <div className="flex p-2 justify-between items-center gap-2 w-full border-b border-divider max-w-2xl">
-            <div className="flex items-center gap-1">
-              {links.map((link, i) => (
-                <React.Fragment key={link.href}>
-                  {i > 0 && (
-                    <span className="text-stone-300 dark:text-stone-600 select-none px-0.5">
-                      {"\u00B7"}
-                    </span>
+          <header className="w-full max-w-2xl px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border">
+            <Link
+              to="/"
+              className="font-serif text-xl leading-none tracking-tight"
+            >
+              Nikos <em className="text-muted-foreground">Oikonomou</em>
+            </Link>
+            <nav aria-label="Main" className="flex items-center gap-4">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  aria-current={activePath === link.href ? "page" : undefined}
+                  className={cn(
+                    "font-mono text-xs uppercase tracking-wider py-2 underline-offset-[6px] decoration-1",
+                    activePath === link.href
+                      ? "text-foreground underline"
+                      : "text-muted-foreground transition-colors hover:text-foreground hover:underline",
                   )}
-                  <Link
-                    to={link.href}
-                    className={cn(
-                      "font-medium py-2 px-1",
-                      activePath === link.href
-                        ? "text-primary underline"
-                        : "text-muted-foreground transition-colors hover:text-primary"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </React.Fragment>
+                >
+                  {link.label}
+                </Link>
               ))}
-            </div>
-            <ChangeTheme />
-          </div>
+              <ChangeTheme />
+            </nav>
+          </header>
           <div className="flex-1 w-full flex flex-col items-center">
             {children}
           </div>
-          <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-stone-200 dark:border-stone-700 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-stone-500 dark:text-stone-400">
+          <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
             <span>
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Nikos Oikonomou ·{" "}
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+              Nikos Oikonomou ·{" "}
               <Link
                 to="/privacy/"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 Privacy
               </Link>
@@ -63,7 +65,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <Github size={18} />
               </a>
@@ -72,7 +74,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <Linkedin size={18} />
               </a>
@@ -81,7 +83,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Medium"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <svg
                   viewBox="0 0 1043.63 592.71"

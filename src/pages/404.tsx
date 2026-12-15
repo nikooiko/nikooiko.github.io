@@ -8,10 +8,8 @@ const NotFoundPage: React.FC<PageProps> = ({ location }) => {
   return (
     <Layout activePath={location.pathname}>
       <section className="px-4 py-24 max-w-2xl w-full flex flex-col items-center text-center gap-3">
-        <p className="text-6xl font-bold text-muted-foreground">
-          404
-        </p>
-        <h1 className="text-2xl font-bold">Page not found</h1>
+        <p className="font-serif text-8xl text-muted-foreground">404</p>
+        <h1 className="text-3xl sm:text-4xl">Page not found</h1>
         <p className="text-muted-foreground">
           Sorry, I couldn't find what you were looking for.
         </p>

@@ -3,10 +3,10 @@ import React from "react";
 
 export const Writing: React.FC = () => {
   return (
-    <div className="flex flex-col rounded-lg shadow-sm dark:shadow-lg bg-card p-2">
+    <div className="flex flex-col border-t border-border pt-3 pb-2">
       <div className="flex flex-row gap-1 items-center">
         <NotebookPen className="w-8" />
-        <h3 className="text-xl pr-1">
+        <h3 className="font-serif text-2xl pr-1">
           <a href="/articles" className="hover:underline">
             Writing
           </a>

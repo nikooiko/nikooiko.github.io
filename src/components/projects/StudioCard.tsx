@@ -38,12 +38,12 @@ const GameCard: React.FC<GameProps> = ({
   image,
 }) => {
   return (
-    <article className="flex flex-col rounded-lg border border-stone-200 dark:border-stone-700 overflow-hidden bg-background">
+    <article className="flex flex-col rounded-sm border border-border overflow-hidden bg-background">
       <figure
         className={cn(
           "relative aspect-video overflow-hidden",
           image.variant === "phone" &&
-            "bg-linear-to-b from-stone-800 to-stone-950 flex justify-center pt-4"
+            "bg-linear-to-b from-stone-800 to-stone-950 flex justify-center pt-4",
         )}
       >
         <img
@@ -53,7 +53,7 @@ const GameCard: React.FC<GameProps> = ({
           className={cn(
             image.variant === "wide"
               ? "w-full h-full object-cover"
-              : "w-2/5 object-cover object-top rounded-t-xl shadow-lg"
+              : "w-2/5 object-cover object-top rounded-t-xl shadow-lg",
           )}
         />
         {image.caption && (
@@ -72,7 +72,7 @@ const GameCard: React.FC<GameProps> = ({
             {status}
           </span>
         </div>
-        <h4 className="text-lg font-bold leading-tight">{name}</h4>
+        <h4 className="font-serif text-2xl leading-tight">{name}</h4>
         <p className="text-sm italic text-primary">{tagline}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">
           {description}
@@ -102,9 +102,9 @@ export const StudioCard: React.FC<StudioCardProps> = ({
   games,
 }) => {
   return (
-    <div className="border border-stone-200 dark:border-stone-700 rounded-xl p-6 flex flex-col gap-5 bg-card shadow-xs">
+    <div className="border-t border-border py-6 flex flex-col gap-5">
       <div className="flex items-start gap-4">
-        <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden bg-stone-900">
+        <div className="shrink-0 w-14 h-14 rounded-sm overflow-hidden bg-[#1b1a17]">
           <img
             src={logo}
             alt={`${name} logo`}
@@ -112,7 +112,7 @@ export const StudioCard: React.FC<StudioCardProps> = ({
           />
         </div>
         <div>
-          <h3 className="text-xl font-bold">{name}</h3>
+          <h3 className="font-serif text-3xl leading-tight">{name}</h3>
           <p className="text-sm text-primary">{tagline}</p>
         </div>
       </div>
@@ -120,7 +120,7 @@ export const StudioCard: React.FC<StudioCardProps> = ({
         {description}
       </div>
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+        <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
           Games in development
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -650,18 +650,14 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section className="px-4 mt-4 max-w-2xl">
       <div className="flex flex-row justify-between items-center">
-        <h2 className="text-2xl font-bold py-2">Work Experience</h2>
+        <h2 className="text-3xl sm:text-4xl py-2">Work Experience</h2>
         <OrderByButton
           onOrderChange={(order) => {
             setExperienceOrder(order);
           }}
         />
       </div>
-      <ol
-        className={
-          "relative border-s border-stone-200 dark:border-stone-700 ml-4 pr-4 sm:pr-0"
-        }
-      >
+      <ol className={"relative border-s border-border ml-4 pr-4 sm:pr-0"}>
         {finalExperience.map((e, i) => (
           <TimelineEntry key={`exp-${i}`} {...e} />
         ))}

@@ -60,8 +60,11 @@ export const PersonalDetailsSection: React.FC = () => {
         </div>
       </div>
       <div className="flex flex-col gap-2 h-fit">
-        <h1 className="text-xl">
-          Hi, I'm <b>Nikos Oikonomou</b>
+        <h1 className="font-serif text-4xl sm:text-5xl leading-[1.05] tracking-tight mb-2">
+          <span className="block font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
+            Hi, I'm
+          </span>
+          Nikos <em className="text-muted-foreground">Oikonomou</em>
         </h1>
         <p>
           <b>VP of Engineering</b> at Kariera Group and a software engineer with{" "}

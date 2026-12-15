@@ -33,7 +33,7 @@ const ArticleCategories: React.FC<{ article: ArticleType }> = ({ article }) => {
 const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
   return (
     <article
-      className="group rounded-lg bg-card shadow-xs dark:shadow-lg transition-all hover:shadow-2xl"
+      className="group border-t border-border pt-4"
       id={article.id}
       data-external-content="medium"
     >
@@ -43,7 +43,7 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <div className="h-48 md:h-60 overflow-hidden rounded-t-lg">
+        <div className="h-48 md:h-60 overflow-hidden">
           {article.image ? (
             <GatsbyImage
               image={article.image}
@@ -61,13 +61,15 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
             />
           )}
         </div>
-        <div className="p-4">
-          <h2 className="text-xl font-bold tracking-tight">{article.title}</h2>
-          <time className="mt-2 text-sm font-normal text-stone-500 dark:text-stone-300">
+        <div className="pt-4 pb-2">
+          <h2 className="font-serif text-2xl leading-tight transition-colors group-hover:text-muted-foreground">
+            {article.title}
+          </h2>
+          <time className="mt-2 text-sm font-normal text-muted-foreground">
             {formatDate(article.publishedAt, "dd MMM. yyyy")}
           </time>
           <ArticleCategories article={article} />
-          <div className="mt-2 line-clamp-3 text-stone-600 dark:text-stone-300">
+          <div className="mt-2 line-clamp-3 text-muted-foreground">
             <p dangerouslySetInnerHTML={{ __html: article.shortHTML }} />
           </div>
         </div>

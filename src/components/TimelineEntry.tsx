@@ -6,7 +6,13 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { format, formatDuration, intervalToDuration } from "date-fns";
-import { BriefcaseIcon, CalendarIcon, ChevronDownIcon, ChevronUpIcon, SparkleIcon } from "lucide-react";
+import {
+  BriefcaseIcon,
+  CalendarIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  SparkleIcon,
+} from "lucide-react";
 import * as React from "react";
 
 export type TimelineEntryProps = {
@@ -43,23 +49,23 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
     <li className="mb-4 ms-8">
       <span
         className={cn(
-          `absolute flex items-center justify-center w-12 h-12 rounded-full -inset-s-6 mt-3 bg-stone-200 shadow-lg `,
-          logoClasses
+          `absolute flex items-center justify-center w-12 h-12 rounded-full -inset-s-6 mt-3 bg-secondary ring-1 ring-border `,
+          logoClasses,
         )}
       >
         {logo}
       </span>
-      <time className="mb-1 text-sm font-normal leading-none text-stone-500 dark:text-stone-300 flex items-center">
+      <time className="mb-1 text-sm font-normal leading-none text-muted-foreground flex items-center">
         <CalendarIcon className="mr-2 h-4 w-4" />
         {format(start, "MMM. yyyy")} -{" "}
         {end ? format(end, "MMM. yyyy") : "Present"}
         {!skipDuration &&
           ` (${formatDuration(
             intervalToDuration({ start: start, end: end ?? new Date() }),
-            { format: ["years", "months"] }
+            { format: ["years", "months"] },
           )})`}
       </time>
-      <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
+      <h3 className="font-serif text-2xl leading-tight text-foreground">
         {as} @{" "}
         <a
           href={link}
@@ -71,7 +77,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         </a>
       </h3>
       {industry && (
-        <h4 className="text-sm font-light leading-tight text-stone-900 dark:text-stone-200 flex items-center">
+        <h4 className="text-sm font-light leading-tight text-foreground flex items-center">
           <BriefcaseIcon className="mr-2 h-4 w-4" />
           {industry}
         </h4>
@@ -93,7 +99,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
                 </TooltipTrigger>
                 <TooltipContent
                   side="bottom"
-                  className="py-0 px-2 dark:bg-stone-700 dark:text-stone-100"
+                  className="py-0 px-2 font-mono text-xs"
                 >
                   {name}
                 </TooltipContent>
@@ -102,12 +108,12 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
           ))}
         </div>
       )}
-      <div className="text-base font-normal text-stone-600 dark:text-stone-300">
-        {what}
-      </div>
+      <div className="text-base font-normal text-muted-foreground">{what}</div>
       {hightlights?.length && (
         <>
-          <h5 className="font-semibold mt-4 italic">Key Highlights</h5>
+          <h5 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4">
+            Key Highlights
+          </h5>
           <ul className="mt-2 list-disc list-inside text-sm italic">
             {hightlights.map((highlight, hIndex) => (
               <li key={hIndex} className="flex items-start">
@@ -121,7 +127,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
       {rest.length > 0 && (
         <button
           onClick={() => setExpanded((v) => !v)}
-          className="mt-3 flex items-center gap-1 text-sm text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-100 transition-colors"
+          className="mt-3 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           {expanded ? (
             <>
@@ -140,8 +146,8 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         rest.map((h) => (
           <React.Fragment key={h.start.toISOString()}>
             <div className="h-4" />
-            <div className="absolute w-3 h-3 bg-stone-200 rounded-full mt-8 -inset-s-1.5 border border-white dark:border-stone-900 dark:bg-stone-700" />
-            <time className="mb-1 text-sm font-normal leading-none text-stone-500 dark:text-stone-300">
+            <div className="absolute w-3 h-3 bg-border rounded-full mt-8 -inset-s-1.5 border border-background" />
+            <time className="mb-1 text-sm font-normal leading-none text-muted-foreground">
               {format(h.start, "MMM. yyyy")} -{" "}
               {h.end ? format(h.end, "MMM. yyyy") : "Present"} (
               {formatDuration(
@@ -149,19 +155,21 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
                   start: h.start,
                   end: h.end ?? new Date(),
                 }),
-                { format: ["years", "months"] }
+                { format: ["years", "months"] },
               )}
               )
             </time>
-            <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
+            <h3 className="font-serif text-2xl leading-tight text-foreground">
               {h.as}
             </h3>
-            <div className="text-base font-normal text-stone-600 dark:text-stone-300">
+            <div className="text-base font-normal text-muted-foreground">
               {h.what}
             </div>
             {h.hightlights?.length && (
               <>
-                <h4 className="font-semibold mt-4 italic">Key Highlights</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4">
+                  Key Highlights
+                </h4>
                 <ul className="mt-2 list-disc list-inside text-sm italic">
                   {h.hightlights.map((highlight, hIndex) => (
                     <li key={hIndex} className="flex items-start">
