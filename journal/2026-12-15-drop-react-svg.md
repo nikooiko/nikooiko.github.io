@@ -4,8 +4,8 @@
 - **Why:** the plugin's `svg-react-loader` carried the one critical `npm audit` finding, and it is
   unmaintained. Only the 24 travel flags used it.
 - **Change:**
-  - The flags are now plain `<img>` (the files are small, so Gatsby inlines them as data URIs: no
-    extra requests). They keep `alt=""` because the button around each one is labelled with the
+  - The flags are now plain `<img>`. Gatsby inlines most as data URIs; the three larger ones
+    (es, hr, mt) are served as files from the site itself, never from an outside host. They keep `alt=""` because the button around each one is labelled with the
     country name. Fixed `width`/`height` keep the layout stable.
   - `src/images/countries/*.inline.svg` renamed to `*.svg`.
   - Plugin, its config and the `*.inline.svg` typing removed; CLAUDE.md updated.
