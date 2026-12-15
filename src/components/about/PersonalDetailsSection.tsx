@@ -1,7 +1,8 @@
 import { Link } from "gatsby";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Download, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/BrandIcons";
+import { Download } from "lucide-react";
 import * as React from "react";
 import Me from "../../images/me.jpeg";
 

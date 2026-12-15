@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "gatsby";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import * as React from "react";
 
 import { ChangeTheme } from "./ChangeTheme";
