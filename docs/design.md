@@ -11,7 +11,9 @@ The language, as shipped on dtptech.studio (December 2026):
 - **Paper and ink.** Background `#f2eee6` (paper), secondary `#e9e3d8`, text `#1b1a17` (ink),
   muted `#5c5851`, hairlines `rgb(27 26 23 / 0.14)`. No pure white, no pure black.
 - **Type.** Display and headings in **Newsreader** (serif, regular weight, tight tracking, italics
-  in muted ink for emphasis). Body and UI in **Schibsted Grotesk**. Labels, indices and metadata in
+  in muted ink for emphasis). The italic is the second voice of a two-part line, where it carries
+  meaning ("Things I *build.*"). Names stay in one voice: "Nikos Oikonomou", never with the
+  surname in italic (Nikos, 2026-12-15). Body and UI in **Schibsted Grotesk**. Labels, indices and metadata in
   **IBM Plex Mono**, small. All self-hosted WOFF2, `font-display: swap`.
 - **Layout.** Editorial: big serif headlines, generous whitespace, hairline rules between rows,
   numbered indices (`01`, `02`), content aligned to a left edge rather than centered cards.
@@ -48,11 +50,9 @@ studio changes its mark, copy the new icon here.
 
 ## This site today
 
-Still the original shadcn/ui "stone" look (Inter-like system sans, white cards, dark buttons).
-Moving to the dtptech language is a **proposal PR** (needs Nikos), see docs/roadmap.md.
-
-Until then, keep new UI consistent with what is there, and prefer choices that also fit the
-target language (hairlines over shadows, text links over heavy buttons).
+In the dtptech.studio language since #20 (2026-12-15): paper and ink, Newsreader, Schibsted
+Grotesk and IBM Plex Mono, hairlines, text links with arrows, and the "Cut" mark alone in the
+header. Keep new UI in this language.
 
 ## Dark mode
 

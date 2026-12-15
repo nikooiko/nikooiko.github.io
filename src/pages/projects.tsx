@@ -10,7 +10,14 @@ import {
 } from "@/components/projects/StudioCard";
 import { type HeadProps, type PageProps } from "gatsby";
 import { Seo } from "@/components/Seo";
-import { absoluteUrl, assetUrl, personId, personRef, website, websiteId } from "@/lib/site";
+import {
+  absoluteUrl,
+  assetUrl,
+  personId,
+  personRef,
+  website,
+  websiteId,
+} from "@/lib/site";
 import * as React from "react";
 import brandoorLogo from "../images/projects/brandoor.svg";
 import gsatelierLogo from "../images/projects/gsatelier.png";
@@ -116,17 +123,21 @@ const ProjectsPage: React.FC<PageProps> = ({ location }) => {
   return (
     <Layout activePath={location.pathname}>
       <section className="px-4 mt-6 max-w-2xl w-full">
-        <h1 className="text-2xl font-bold">Projects</h1>
+        <h1 className="text-4xl sm:text-5xl">Projects</h1>
         <p className="text-muted-foreground mt-1">
           Things I build outside my day job: a game studio and a few products.
         </p>
       </section>
       <section id="studio" className="px-4 mt-6 max-w-2xl w-full scroll-mt-4">
-        <h2 className="text-lg font-semibold mb-3">Studio</h2>
+        <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3 font-normal">
+          Studio
+        </h2>
         <StudioCard {...studio} />
       </section>
       <section className="px-4 mt-8 max-w-2xl w-full">
-        <h2 className="text-lg font-semibold mb-3">Side projects</h2>
+        <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3 font-normal">
+          Side projects
+        </h2>
         <div className="flex flex-col gap-4">
           {projects.map((project) => (
             <ProjectCard key={project.name} {...project} />

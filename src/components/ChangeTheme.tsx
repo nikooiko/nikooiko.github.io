@@ -8,8 +8,9 @@ export const ChangeTheme: React.FC = () => {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size="icon"
+      className="relative h-10 w-10"
       aria-label="Change theme"
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
     >

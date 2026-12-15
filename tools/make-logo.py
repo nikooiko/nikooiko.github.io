@@ -60,4 +60,7 @@ brand.mkdir(parents=True, exist_ok=True)
 (brand / "mark-ink.svg").write_text(mark(None, INK))             # ink, no tile: the header, on paper
 (brand / "mark-paper.svg").write_text(mark(None, PAPER))         # paper, no tile: on dark grounds
 (brand / "mark-maskable.svg").write_text(mark(INK, PAPER, scale=0.8))  # Android: inside the safe zone
-print("Wrote static/favicon.svg and docs/brand/mark*.svg")
+# The shapes for the inline header mark (src/components/BrandMark.tsx).
+import json
+(root / "src/data/mark.json").write_text(json.dumps({"n": N, "o": O, "nClip": LEFT, "oClip": RIGHT}, indent=2) + "\n")
+print("Wrote static/favicon.svg, docs/brand/mark*.svg and src/data/mark.json")

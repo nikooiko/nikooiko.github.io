@@ -5,13 +5,8 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Next
 
-1. **Proposal: redesign in the dtptech.studio language** (PR #20, waiting for Nikos). When it
-   goes ahead, put the "Cut" mark in the header, the way the studio now shows its mark alone
-   (studio PR #4): inline `docs/brand/mark-ink.svg` with the viewBox cropped to `96 96 320 320`,
-   `fill="currentColor"`, about 28 px high (24 px on phones), a link of at least 44 by 44 px named
-   "Nikos Oikonomou, home". The share images keep the name.
-2. **Proposal: information architecture** (PR #21, waiting for Nikos).
-3. **CV sync pass** once `mycv` is readable (docs/cv-sync.md).
+1. **Proposal: information architecture** (PR #21, waiting for Nikos).
+2. **CV sync pass** once `mycv` is readable (docs/cv-sync.md).
 
 ## Later
 
@@ -42,4 +37,5 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - The studio's mark on Projects: One stem (#25), then One line (#27).
 - The site's own mark, "Cut", for the favicon, icons and avatars (#28; proposal rounds in #26).
 - Share images carry a content hash in their URL (#29).
-- Upgrades: GitHub Actions to their latest majors, playwright, npm audit fixes (this PR).
+- Upgrades: GitHub Actions to their latest majors, playwright, npm audit fixes (#32).
+- Redesign in the dtptech.studio language, with the "Cut" mark in the header (#20).

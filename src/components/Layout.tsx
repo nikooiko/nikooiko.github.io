@@ -3,6 +3,7 @@ import { Link } from "gatsby";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import * as React from "react";
 
+import { BrandMark } from "./BrandMark";
 import { ChangeTheme } from "./ChangeTheme";
 import { ThemeProvider } from "./ThemeProvider";
 
@@ -16,43 +17,52 @@ export const Layout: React.FC<{
     { href: "/projects/", label: "Projects" },
   ];
   return (
-    <main className="flex flex-col justify-center items-center w-full h-full bg-stone-50 dark:bg-stone-900">
+    <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <div className="flex p-2 justify-between items-center gap-2 w-full border-b border-divider max-w-2xl">
-            <div className="flex items-center gap-1">
-              {links.map((link, i) => (
-                <React.Fragment key={link.href}>
-                  {i > 0 && (
-                    <span className="text-stone-300 dark:text-stone-600 select-none px-0.5">
-                      {"\u00B7"}
-                    </span>
+          <header className="w-full max-w-2xl px-4 pt-4 pb-2 flex flex-wrap items-center gap-x-6 border-b border-border">
+            <Link
+              to="/"
+              aria-label="Nikos Oikonomou, home"
+              className="order-1 mr-auto -ml-2 flex h-11 w-11 items-center justify-center text-foreground"
+            >
+              <BrandMark className="h-6 w-6 sm:h-7 sm:w-7" />
+            </Link>
+            <nav
+              aria-label="Main"
+              className="order-3 sm:order-2 w-full sm:w-auto flex items-center gap-5"
+            >
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  aria-current={activePath === link.href ? "page" : undefined}
+                  className={cn(
+                    "relative py-3 font-mono text-xs uppercase tracking-wider transition-colors",
+                    "after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-current after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-[cubic-bezier(.2,.7,.2,1)] hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
+                    activePath === link.href
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
-                  <Link
-                    to={link.href}
-                    className={cn(
-                      "font-medium py-2 px-1",
-                      activePath === link.href
-                        ? "text-primary underline"
-                        : "text-muted-foreground transition-colors hover:text-primary"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </React.Fragment>
+                >
+                  {link.label}
+                </Link>
               ))}
+            </nav>
+            <div className="order-2 sm:order-3">
+              <ChangeTheme />
             </div>
-            <ChangeTheme />
-          </div>
+          </header>
           <div className="flex-1 w-full flex flex-col items-center">
             {children}
           </div>
-          <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-stone-200 dark:border-stone-700 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-stone-500 dark:text-stone-400">
+          <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
             <span>
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Nikos Oikonomou ·{" "}
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+              Nikos Oikonomou ·{" "}
               <Link
                 to="/privacy/"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 Privacy
               </Link>
@@ -63,7 +73,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <Github size={18} />
               </a>
@@ -72,7 +82,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <Linkedin size={18} />
               </a>
@@ -81,7 +91,7 @@ export const Layout: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Medium"
-                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 <svg
                   viewBox="0 0 1043.63 592.71"

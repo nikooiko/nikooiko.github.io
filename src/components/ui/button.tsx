@@ -18,6 +18,8 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        // dtptech.studio call to action: underlined text with an arrow that moves on hover.
+        cta: "h-auto min-h-11 rounded-none gap-2 border-b border-current px-0 pt-2 pb-1.5 text-[0.9375rem] transition-[gap] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:gap-3 motion-reduce:transition-none",
       },
       size: {
         default: "h-10 px-4 py-2",
