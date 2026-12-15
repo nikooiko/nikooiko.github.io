@@ -33,7 +33,7 @@ h1{font:400 88px/.98 S;letter-spacing:-2px}
 h1 em{color:#5c5851}
 p{font-size:26px;line-height:1.35;color:#1b1a17;max-width:640px}
 .f{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgb(27 26 23 / .14);padding-top:20px;font:400 20px M;color:#5c5851}
-.r{background:url(${data("src/images/me.jpeg", "image/jpeg")}) 50% 35%/cover;filter:saturate(.85)}
+.r{background:url(${data("static/nikos-oikonomou.jpg", "image/jpeg")}) 50% 40%/cover}
 </style></head><body>
 <div class="l"><div class="k">${kicker}</div><div><h1>${title}</h1><p style="margin-top:28px">${line}</p></div>
 <div class="f"><span>nikooiko.com</span><span>Greece</span></div></div>
