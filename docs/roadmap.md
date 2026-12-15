@@ -11,8 +11,6 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 - Timeline durations ("Present (3 yrs 11 mos)") are computed at render time, so the client
   re-renders when the month changes after a build (hydration mismatch). Compute after mount.
-- Travel map: 177 country paths are keyboard tab stops with no focus style and no action; set
-  `tabIndex={-1}` (the flag buttons already cover keyboard use).
 - React's automatic JSX runtime: tried with the SVG plugin removal (#34); the build passes but the
   pages stop hydrating (the dark theme never applies, and smoke did not notice). Find the cause,
   and teach smoke to check that the stored theme is applied.
@@ -41,3 +39,4 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - Information architecture: Home with Now and latest articles, a /cv/ page, Home, CV, Projects,
   Articles navigation (#21).
 - `gatsby-plugin-react-svg` removed; flags are plain images, no critical audit finding left (#34).
+- Travel map out of the Tab order: 19 Tab presses to the first flag instead of more than 80 (#39).
