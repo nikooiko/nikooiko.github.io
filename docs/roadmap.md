@@ -5,17 +5,9 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Next
 
-1. **Dependency upgrades, in steps** (each with full QA and a visual diff):
-   Node LTS and minor/patch bumps, TypeScript, React 19, lucide-react 1.x (brand icons removed),
-   react-simple-maps, Tailwind 4 with tailwind-merge 3.
-2. ~~**SEO foundation**~~ (in progress, PR "SEO foundation and privacy page"): one `Seo` component (title, description, canonical, Open Graph, Twitter/X
-   cards, theme color), JSON-LD (`Person`, `ProfilePage`, `WebSite`, `Organization` for DTP Tech,
-   `VideoGame` for the games, `Blog`/`ItemList` for articles), share image, `robots.txt`,
-   web manifest and icons. Owner data requests go to BACKLOG.
-3. **Privacy page**: what the site does and does not collect (nothing; GitHub Pages hosting logs).
-4. **Proposal: redesign in the dtptech.studio language** (docs/design.md). Before/after images.
-5. **Proposal: information architecture** (About as CV, a work/studio page, writing). Before/after.
-6. **CV sync pass** once `mycv` is readable (docs/cv-sync.md).
+1. **Proposal: redesign in the dtptech.studio language** (docs/design.md). Before/after images.
+2. **Proposal: information architecture** (About as CV, a work/studio page, writing). Before/after.
+3. **CV sync pass** once `mycv` is readable (docs/cv-sync.md).
 
 ## Later
 
@@ -35,5 +27,8 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Done
 
-- Agentic workflow, QA tools and CI (this PR).
-- DTP Tech studio and games on Projects.
+- DTP Tech studio and games on Projects (#13).
+- Agentic workflow, QA tools and CI (#14).
+- Dependency upgrades: Node 24 (#15), React 19 (#16), TypeScript 7 (#17), Tailwind 4 (#18).
+- SEO foundation and privacy page: `Seo` component, JSON-LD, share images, icons, robots.txt,
+  manifest, `/privacy/` (this PR).

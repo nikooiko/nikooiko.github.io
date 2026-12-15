@@ -38,3 +38,5 @@
     page says, footer year no longer causes a hydration warning, privacy wording.
   - Left for later: unused `ui/avatar.tsx` and its dependency (with the deps chain), Rich Results
     Test after deploy (VideoGame may be reported as a Software App without offers: expected).
+- **Rebased** onto the Tailwind 4 upgrade (Node 24); also removed the now unused `ui/avatar.tsx`
+  and `@radix-ui/react-avatar`. Full QA again on Node 24: green.
