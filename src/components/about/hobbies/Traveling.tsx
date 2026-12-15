@@ -127,12 +127,8 @@ const WorldMap: React.FC<WorldMapProps> = ({ selected = null, onSelect }) => {
                   onMouseEnter={() => setHovered(id)}
                   onMouseLeave={() => setHovered(null)}
                   style={{
-                    default: {
-                      outline: "none",
-                      cursor: isVisited ? "pointer" : "default",
-                    },
-                    hover: { outline: "none" },
-                    pressed: { outline: "none" },
+                    outline: "none",
+                    cursor: isVisited ? "pointer" : "default",
                   }}
                 />
               );
