@@ -67,7 +67,7 @@ export const PersonalDetailsSection: React.FC = () => {
           Nikos Oikonomou
         </h1>
         <p>
-          I'm a software engineer and an engineering leader. I've spent{" "}
+          I'm a software engineer and engineering leader with{" "}
           {/* Computed from the experience dates; check.mjs verifies it. */}
           <span
             data-career-start={careerStart.toISOString().slice(0, 10)}
@@ -75,18 +75,13 @@ export const PersonalDetailsSection: React.FC = () => {
           >
             {`${yearsOfExperience()}+ years`}
           </span>{" "}
-          building backend systems and distributed platforms that have to
-          scale, and I still think architecture first. Over time my work grew
-          from the systems to the people around them: shaping technical
-          direction and building teams that do their best work.
-        </p>
-        <p>
-          I'm happiest when I'm making something, following an idea until it
-          becomes a real product. That's why I founded{" "}
+          building scalable backend systems, distributed platforms and the
+          teams behind them. What drives me is turning ideas into real
+          products, at work and at{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech Studio
           </Link>
-          , where I make independent games.
+          , the independent games studio I founded.
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
