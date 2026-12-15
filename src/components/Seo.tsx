@@ -1,5 +1,6 @@
 import { absoluteUrl, siteName, social } from "@/lib/site";
 import * as React from "react";
+import ogVersions from "@/data/og-versions.json";
 
 type SeoProps = {
   /** Page title, without the site name. */
@@ -32,7 +33,9 @@ export const Seo: React.FC<SeoProps> = ({
     ? title
     : `${title} | ${siteName}`;
   const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(image);
+  // The content hash makes social sites fetch a changed image again (tools/make-images.mjs).
+  const version = (ogVersions as Record<string, string>)[image];
+  const imageUrl = absoluteUrl(image) + (version ? `?v=${version}` : "");
   return (
     <>
       <html lang="en" />

@@ -2,7 +2,8 @@
 // (paper and ink, Newsreader and Schibsted Grotesk). Needs Playwright + Chromium and ImageMagick.
 // Run: node tools/make-images.mjs   (writes into static/)
 import { execFileSync } from "node:child_process";
-import { readFileSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "./browser.mjs";
@@ -50,6 +51,13 @@ for (const [name, p] of Object.entries(pages)) {
   execFileSync("convert", [png, "-strip", "-quality", "86", join(out, "og", `${name}.jpg`)]);
   rmSync(png);
 }
+// A content hash per share image, so a changed image gets a new URL and social sites fetch it again
+// (src/components/Seo.tsx appends it as ?v=; tools/check.mjs verifies it).
+const versions = Object.fromEntries(
+  Object.keys(pages).map((name) => [`/og/${name}.jpg`, createHash("sha256").update(readFileSync(join(out, "og", `${name}.jpg`))).digest("hex").slice(0, 10)]),
+);
+writeFileSync(join(root, "src/data/og-versions.json"), JSON.stringify(versions, null, 2) + "\n");
+
 // Icons: the mark ("Cut", docs/design.md), drawn by tools/make-logo.py. Chromium rasterises each
 // size from the SVG, the same way a browser draws the favicon.
 const icon = async (svgRel, size, file) => {

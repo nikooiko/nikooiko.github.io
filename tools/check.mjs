@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Static checks on the built site (public/). No browser needed: `npm run check`.
 // Fails (exit 1) on anything that should never reach production.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -56,7 +57,13 @@ for (const file of htmlFiles) {
       if (!metaContent(head, key)) fail(rel, `missing ${key}`);
     }
     const ogImage = metaContent(head, "og:image");
-    if (ogImage && (!ogImage.startsWith(SITE + "/") || !isFile(join(pub, ogImage.slice(SITE.length))))) fail(rel, `og:image must be a file on ${SITE}: ${ogImage}`);
+    const [ogPath, ogQuery] = (ogImage || "").split("?");
+    if (ogImage && (!ogPath.startsWith(SITE + "/") || !isFile(join(pub, ogPath.slice(SITE.length))))) fail(rel, `og:image must be a file on ${SITE}: ${ogImage}`);
+    // The ?v= hash must match the image, or social sites keep showing a stale one.
+    else if (ogImage) {
+      const hash = createHash("sha256").update(readFileSync(join(pub, ogPath.slice(SITE.length)))).digest("hex").slice(0, 10);
+      if (ogQuery !== `v=${hash}`) fail(rel, `og:image must end in ?v=${hash} (run node tools/make-images.mjs): ${ogImage}`);
+    }
     if (metaContent(head, "og:url") !== SITE + urlPath) fail(rel, "og:url does not match the canonical URL");
     const title = (head.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1];
     for (const [kind, value] of [["title", title], ["desc", desc]]) {
