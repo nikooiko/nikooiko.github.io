@@ -110,3 +110,15 @@ give Nikos a mark that is not his.
 - **D, Square:** tighter corners and heavier strokes, more editorial.
 
 A practical option is to use A, C or D in the header and on avatars, and B as the 16 px favicon.
+
+## Round 6: the cut as a border (`round6/`)
+
+Nikos's note on B: the cut separates two sides, so everything left of it must be N and everything
+right of it must be O. In B, the O's top-left corner reached past the cut, so the left side's top
+read as more O rather than the end of the N. Now the O is clipped at the cut, and the N's diagonal
+runs up to the cut, so the cut is the N's right edge.
+
+- **B2:** B with the fix.
+- **B3:** a steeper cut, so the O keeps more of its left side.
+- **B4:** a cut leaning more, so the N's diagonal reads stronger.
+- **B5:** a rounder O.
