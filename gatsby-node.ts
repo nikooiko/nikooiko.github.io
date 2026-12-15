@@ -1,6 +1,9 @@
+import type { GatsbyNode } from "gatsby";
 import * as path from "path";
 
-export const onCreateWebpackConfig = ({ actions }) => {
+export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({
+  actions,
+}) => {
   actions.setWebpackConfig({
     resolve: {
       alias: {

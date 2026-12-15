@@ -63,7 +63,11 @@ export const PersonalDetailsSection: React.FC = () => {
           <b>backend systems</b> and <b>distributed platforms</b>. Passionate
           about <b>IoT</b> and <b>cloud infrastructure</b>. Currently VP of
           Engineering at Kariera Group, focused on technical strategy and team
-          excellence.
+          excellence. On the side I run{" "}
+          <a href="/projects/" className="underline hover:text-primary">
+            DTP Tech
+          </a>
+          , an independent studio making original games.
         </p>
         <div className="flex flex-col sm:flex-row gap-2 mt-2">
           <Button asChild>
