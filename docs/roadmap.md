@@ -5,8 +5,8 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Next
 
-1. **Proposal: information architecture** (PR #21, waiting for Nikos).
-2. **CV sync pass** once `mycv` is readable (docs/cv-sync.md).
+1. **CV sync pass** against `mycv/CV.md` (docs/cv-sync.md).
+2. Replace `gatsby-plugin-react-svg` (see Later).
 
 ## Later
 
@@ -39,3 +39,5 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - Share images carry a content hash in their URL (#29).
 - Upgrades: GitHub Actions to their latest majors, playwright, npm audit fixes (#32).
 - Redesign in the dtptech.studio language, with the "Cut" mark in the header (#20).
+- Information architecture: Home with Now and latest articles, a /cv/ page, Home, CV, Projects,
+  Articles navigation (#21).

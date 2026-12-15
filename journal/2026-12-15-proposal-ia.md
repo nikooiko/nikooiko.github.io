@@ -24,3 +24,9 @@
   article is from January 2025, so "Latest articles" on Home may read as inactive.
 - **If accepted:** update AGENTS.md ("A living CV. The About page..."), docs/cv-sync.md and
   `.claude/agents/content-reviewer.md` to say /cv/ is the CV.
+
+## Update: merged
+
+Rebased on the final redesign (#20): the name is in one voice, and the descriptions say
+"founder". Nikos asked to merge what is left ("κάνε αλλαγές και mergαρε ό,τι έχει μείνει"), so
+this PR goes in after #20.
