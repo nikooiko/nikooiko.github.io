@@ -15,3 +15,6 @@
   recommended the ligature. The N laid over an O read as Ø, so it was dropped.
 - **Round 3:** the studio moved to One line. The NO ligature can already be traced in one line.
   Literal stroke versions spiked at the N's sharp joins, so the filled shapes stay.
+- **Round 4:** Nikos's NO brief. Eight directions; a reviewer refined two. Recommended: the shared
+  stem (stem-a). Dropped the ones that misread: Counter O as R, Overlap as ⊘, Orbit as N9, Slice
+  as N0.

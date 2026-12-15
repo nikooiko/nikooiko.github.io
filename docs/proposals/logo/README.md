@@ -66,3 +66,32 @@ without lifting the pen. I checked whether this mark should follow.
   shared stem, round the O and back to the stem. It follows the studio's new principle as it is.
 - Drawing it literally as a 56-unit stroke (`ol-*`) puts spikes or bevels at the N's sharp turns,
   and the round-O variant reads as "lo". The filled versions stay.
+
+## Round 4: the NO monogram brief (`round4/`)
+
+Nikos wrote a brief: one geometric NO symbol where the letters interact, overlap, share structure
+or use negative space. It takes the nested o as inspiration, should be minimal and editorial,
+work in ink on paper and the inverse, and stay recognizable at 16 px. He attached a stock "NO
+monogram" (a slash through N and O) as an example of letters interacting; it was not copied.
+
+I explored 8 directions (`round4/make.py`). A design reviewer judged them independently and
+refined the best two (`stem-a`, `fused-a`).
+
+Finalists (`round4/finalists.png`):
+
+1. **Shared stem (stem-a), recommended.** N and O share one stem, and the bowed diagonal lands on
+   the O. It is the clearest "NO" at 16 px, and the structure really is shared. The heavier
+   diagonal keeps it from reading as "10".
+2. **Fused o (fused-a).** Bowed N with the o fused into the upper corner, touching the stem and
+   the bow. It is the closest to the nested o and kin to the studio's bowls. At 16 px the o is a
+   dot.
+3. **Didone (7b).** A high-contrast N with the o seated in its corner, a nod to "№". It is
+   editorial, but it can read as "Ni".
+4. **Coin**, for comparison: the N cut out of a solid O. Very legible, but generic.
+
+Dropped (`round4/dropped.png`):
+
+- **Counter O:** reads as "R".
+- **Orbit:** reads as "N9" or "Ng".
+- **Slice:** reads as "N0" or "I/O", and it is close to the stock example.
+- **Overlap:** reads as ⊘, the "prohibited" sign.
