@@ -24,7 +24,7 @@ export default IndexPage;
 export const Head = ({ location }: HeadProps) => (
   <Seo
     title="Nikos Oikonomou: VP of Engineering and software engineer"
-    description="Nikos Oikonomou: VP of Engineering at Kariera Group and software engineer, running the DTP Tech game studio. Backend systems, distributed platforms and IoT."
+    description="Nikos Oikonomou: VP of Engineering at Kariera Group and software engineer, founder of the DTP Tech game studio. Backend systems, distributed platforms and IoT."
     path={location.pathname}
     type="profile"
     image="/og/home.jpg"
