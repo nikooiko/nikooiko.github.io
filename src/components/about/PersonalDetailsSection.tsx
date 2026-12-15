@@ -2,6 +2,7 @@ import { Link } from "gatsby";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import { Download } from "lucide-react";
+import { careerStart, yearsOfExperience } from "@/lib/career";
 import * as React from "react";
 import Me from "../../images/me.jpeg";
 
@@ -63,11 +64,18 @@ export const PersonalDetailsSection: React.FC = () => {
           Hi, I'm <b>Nikos Oikonomou</b>
         </h1>
         <p>
-          <b>Software Engineer</b> with 10+ years building scalable{" "}
-          <b>backend systems</b> and <b>distributed platforms</b>. Passionate
-          about <b>IoT</b> and <b>cloud infrastructure</b>. Currently VP of
-          Engineering at Kariera Group, focused on technical strategy and team
-          excellence. I also run{" "}
+          <b>VP of Engineering</b> at Kariera Group and a software engineer with{" "}
+          {/* Computed from the experience dates; check.mjs verifies it. */}
+          <span
+            data-career-start={careerStart.toISOString().slice(0, 10)}
+            suppressHydrationWarning
+          >
+            {`${yearsOfExperience()}+ years`}
+          </span>{" "}
+          building scalable <b>backend systems</b> and{" "}
+          <b>distributed platforms</b>. At Kariera Group I focus on technical
+          strategy and team excellence, and I'm passionate about <b>IoT</b> and{" "}
+          <b>cloud infrastructure</b>. I also run{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech
           </Link>

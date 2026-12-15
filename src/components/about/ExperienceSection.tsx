@@ -9,7 +9,7 @@ const technologiesIconProps = {
   className: "rounded-full w-12 sm:w-16",
   width: 64,
 };
-const experience: TimelineEntryProps[] = [
+export const experience: TimelineEntryProps[] = [
   {
     at: "Kariera Group",
     industry: "HR Solutions",

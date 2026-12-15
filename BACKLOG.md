@@ -20,12 +20,6 @@
       μπορώ να συγχρονίζω το site με το πραγματικό CV (προς το παρόν συγκρίνω με το `static/CV.pdf`).
       Πώς: στο https://github.com/apps/claude/installations/select_target πρόσθεσε το `mycv`
       στα repositories του Claude GitHub App.
-- [ ] (2026-12-15) **Χρόνια εμπειρίας: 10+ ή 9+;** Το site γράφει "10+ years", το CV.pdf
-      "9+ years". Πες μου ποιο ισχύει (ή αν άλλαξε το CV) για να τα ευθυγραμμίσω. Λεπτομέρειες στο
-      [docs/cv-sync.md](docs/cv-sync.md).
-- [ ] (2026-12-15) **Κύριος τίτλος: "VP of Engineering" ή "Principal Software Engineer";** Το CV.pdf
-      έχει headline "Principal Software Engineer, Distributed Systems & Platform Architecture",
-      ενώ το site γράφει "Software Engineer" στο bio και "VP of Engineering" ως τρέχουσα θέση (το meta description της αρχικής αναφέρει και τα δύο). Ποιο θέλεις να βγαίνει πρώτο (και στο Google);
 - [ ] (2026-12-15) **Διατύπωση για το DTP Tech.** Στο site γράφω "An independent studio in Greece that I run
       with Chrisa" και "I also run DTP Tech" στο bio. Είναι σωστό; Θες κάποιο τίτλο (Founder,
       Co-founder) ή άλλη διατύπωση; Επίσης: το Shuttered Hearth το δείχνω "In development" όπως
@@ -51,4 +45,10 @@
 
 ## Done
 
-_(τίποτα ακόμα)_
+- [x] (2026-12-15) **Χρόνια εμπειρίας.** Απάντησες: 10+, από την πρώτη θέση (Σεπτέμβριος 2016).
+      Το site τα υπολογίζει πλέον από τις ημερομηνίες του experience, και ο έλεγχος αποτυγχάνει αν
+      ο αριθμός μείνει πίσω. Το CV.pdf (Δεκ. 2025) λέει 9+, που ίσχυε τότε: στην επόμενη έκδοσή του
+      βάλε 10+.
+- [x] (2026-12-15) **Κύριος τίτλος.** Απάντησες: VP of Engineering. Μπαίνει πρώτος στο bio, στον
+      τίτλο της αρχικής και στο Google.
+
