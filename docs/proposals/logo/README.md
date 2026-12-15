@@ -95,3 +95,18 @@ Dropped (`round4/dropped.png`):
 - **Orbit:** reads as "N9" or "Ng".
 - **Slice:** reads as "N0" or "I/O", and it is close to the stock example.
 - **Overlap:** reads as ⊘, the "prohibited" sign.
+
+## Round 5: the slash (`round5/`)
+
+Nikos prefers the stock example he attached, so this round follows its concept: a condensed N and
+O, with the N's diagonal ending in one slanted cut that clips the O's top-left corner, and a thin
+line continuing the cut. Every shape is drawn from scratch on our grid in our own proportions
+(`round5/make.py`). The example itself is a stock design anyone can license, so copying it would
+give Nikos a mark that is not his.
+
+- **A, Slash:** the full concept: a cut plus a thin line.
+- **B, Cut:** the cut only. It is the cleanest at 16 px, where the thin line turns to grey.
+- **C, Round:** a rounder O.
+- **D, Square:** tighter corners and heavier strokes, more editorial.
+
+A practical option is to use A, C or D in the header and on avatars, and B as the 16 px favicon.

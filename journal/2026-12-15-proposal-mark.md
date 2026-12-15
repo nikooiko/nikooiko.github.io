@@ -18,3 +18,4 @@
 - **Round 4:** Nikos's NO brief. Eight directions; a reviewer refined two. Recommended: the shared
   stem (stem-a). Dropped the ones that misread: Counter O as R, Overlap as ⊘, Orbit as N9, Slice
   as N0.
+- **Round 5:** Nikos prefers the stock slash example. I drew the concept from scratch (A to D) and kept the stock design itself out.
