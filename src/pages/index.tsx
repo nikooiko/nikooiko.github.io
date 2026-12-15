@@ -25,7 +25,7 @@ export const Head = () => (
     <title>About Nikos Oikonomou</title>
     <meta
       name="description"
-      content="Personal page of Nikos Oikonomou: VP of Engineering, software engineer and game developer at the independent studio DTP Tech. Specializing in backend systems, distributed platforms, and IoT."
+      content="Nikos Oikonomou: VP of Engineering at Kariera Group and game developer at DTP Tech. Backend systems, distributed platforms, IoT and engineering leadership."
     />
   </>
 );

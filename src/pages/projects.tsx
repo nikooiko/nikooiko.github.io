@@ -140,7 +140,7 @@ export const Head = () => (
     <title>Projects by Nikos Oikonomou</title>
     <meta
       name="description"
-      content="Projects by Nikos Oikonomou: DTP Tech, an independent game studio working on Shuttered Hearth and REMANENCE, plus side projects including Brandoor (curated remote job board), Mnemi (AI memory companion), and GS Atelier (handcrafted art shop)."
+      content="Projects by Nikos Oikonomou: the DTP Tech game studio (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
     />
   </>
 );

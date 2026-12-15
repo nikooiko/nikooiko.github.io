@@ -1,0 +1,36 @@
+# Design
+
+## Reference: dtptech.studio
+
+DTP Tech (`dtp-tech-lp/dtptech.studio`, `src/styles.css`) sets the visual language. This site
+follows it so that Nikos's personal site and his company read as one family, while staying a
+personal, more compact site.
+
+The language, as shipped on dtptech.studio (December 2026):
+
+- **Paper and ink.** Background `#f2eee6` (paper), secondary `#e9e3d8`, text `#1b1a17` (ink),
+  muted `#5c5851`, hairlines `rgb(27 26 23 / 0.14)`. No pure white, no pure black.
+- **Type.** Display and headings in **Newsreader** (serif, regular weight, tight tracking, italics
+  in muted ink for emphasis). Body and UI in **Schibsted Grotesk**. Labels, indices and metadata in
+  **IBM Plex Mono**, small. All self-hosted WOFF2, `font-display: swap`.
+- **Layout.** Editorial: big serif headlines, generous whitespace, hairline rules between rows,
+  numbered indices (`01`, `02`), content aligned to a left edge rather than centered cards.
+- **Links and CTAs.** Underlined text links with an arrow, not filled buttons. Nav links get an
+  underline that grows on hover.
+- **Imagery.** Artwork leads; concept art is labelled as such. Game sections can take their own
+  palette (warm dark paper for Shuttered Hearth, deep blue-black for REMANENCE).
+- **Motion.** Subtle, eased (`cubic-bezier(.2,.7,.2,1)`), and none with `prefers-reduced-motion`.
+- **Quality bar.** WCAG 2.1 AA, no overflow at 320px, no third-party requests.
+
+## This site today
+
+Still the original shadcn/ui "stone" look (Inter-like system sans, white cards, dark buttons).
+Moving to the dtptech language is a **proposal PR** (needs Nikos), see docs/roadmap.md.
+
+Until then, keep new UI consistent with what is there, and prefer choices that also fit the
+target language (hairlines over shadows, text links over heavy buttons).
+
+## Dark mode
+
+dtptech.studio is light only. This site keeps light and dark. Dark is "ink paper": warm near-black
+background, paper-colored text, same hierarchy.

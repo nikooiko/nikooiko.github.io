@@ -1,0 +1,101 @@
+# AGENTS.md
+
+How this site is built and changed. Every agent (Claude Code session, subagent, scheduled run)
+follows this file. The owner, Nikos, gives direction and context; agents do the work, review it
+and ship it.
+
+## What this site is
+
+`nikooiko.com`: the personal site of Nikos Oikonomou. It is three things at once:
+
+1. **A living CV.** The About page must match the real CV (see [CV sync](#cv-sync)).
+2. **A writing archive.** Articles come from Medium (`src/data/articles.json`).
+3. **A portfolio** of the studio (DTP Tech, `dtptech.studio`) and side projects.
+
+DTP Tech is Nikos's company. Its site (`dtp-tech-lp/dtptech.studio`) is the design reference:
+this site follows its visual language (see [docs/design.md](docs/design.md)).
+
+## The loop
+
+Work moves in small increments. One concern per pull request.
+
+1. **Pick** the next item from [docs/roadmap.md](docs/roadmap.md) (or the task you were given).
+2. **Branch** from `master`: `claude/<short-topic>`.
+3. **Build it**, keeping the diff small and focused.
+4. **QA locally**: `npm run qa` (typecheck, build, static checks, browser smoke tests).
+   For visual changes also take before/after screenshots (`node tools/screens.mjs <dir>`) and,
+   for refactors and upgrades that should not change the look, compare them with
+   `node tools/visual-diff.mjs before after diff`.
+5. **Review** with the reviewer subagents in `.claude/agents/`, in parallel, on the diff:
+   - `qa-reviewer`: correctness, accessibility, SEO, privacy, performance.
+   - `design-reviewer`: for any visual change, with screenshots.
+   - `content-reviewer`: for any change to copy, and always for CV or history content.
+   Fix what they find, or note why not.
+6. **Journal**: add an entry in `journal/` (see [journal/README.md](journal/README.md)).
+7. **Open the PR** with the template, push, and wait for CI (`.github/workflows/ci.yml`).
+8. **Merge** (squash) when CI is green and the reviewers have no open blocking findings.
+   Pushing to `master` deploys to GitHub Pages (`.github/workflows/gatsby.yml`).
+9. **Update** [BACKLOG.md](BACKLOG.md) (owner items) and [docs/roadmap.md](docs/roadmap.md).
+
+### Which PRs merge without the owner
+
+Everything merges on its own **except**:
+
+- **Proposals** (label `proposal`, title starts with `Proposal:`): redesigns, new information
+  architecture, removing a page, changing the site's positioning. Open them with before/after
+  screenshots, add a BACKLOG item asking Nikos to look, and leave them open.
+- **CV or history changes that the CV does not back up** (new roles, dates, titles, numbers,
+  claims). If the CV says it, the site may say it. If not, ask in BACKLOG.
+- Anything that needs data only Nikos has (accounts, handles, photos, legal details): ask in
+  BACKLOG, ship what does not depend on it.
+
+## Rules
+
+### Writing
+
+- **No em dashes (—)**, anywhere a visitor can read, metadata included. Use a colon, a comma, or
+  rewrite. `tools/check.mjs` enforces it.
+- Site copy is English. BACKLOG.md is written in Greek for Nikos.
+- Plain, specific, first person on personal pages. No buzzword stacks, no invented numbers.
+
+### CV sync
+
+- The source of truth for history (roles, dates, titles, achievements, stack) is the CV repo
+  `nikooiko/mycv`. Until an agent can read it, `static/CV.pdf` is the reference.
+- Never add, remove or reword a role, date, title or quantified claim without a matching source.
+  Record each known difference in [docs/cv-sync.md](docs/cv-sync.md) and ask in BACKLOG.
+- When the CV changes, update `static/CV.pdf` and the About page in the same PR.
+
+### Design
+
+- Follow [docs/design.md](docs/design.md). When dtptech.studio changes its design, this site
+  follows in a separate PR.
+- Light and dark themes both work. Mobile (320px) and desktop both work.
+
+### Quality gates (CI fails on these)
+
+- TypeScript compiles; Gatsby builds.
+- Static checks (`tools/check.mjs`): `lang`, titles, meta descriptions 50 to 170 characters, no
+  em dashes, no trackers, image `alt`, `rel="noopener"` on new-tab links, internal links resolve,
+  JSON-LD parses, sitemap and CNAME present, asset size budget.
+- Browser checks (`tools/smoke.mjs`), every page, light and dark, 320 to 1280px: axe WCAG 2.1 AA
+  with best practices, no horizontal overflow, no cookies, no requests to other hosts, no console
+  errors or failed requests.
+
+When you add a page, add it to `pages` in `tools/serve.mjs`.
+
+### Privacy
+
+No cookies, analytics, trackers or third-party requests at runtime. Images and fonts are served
+from this site. The only storage is the theme choice in `localStorage`. If that ever changes,
+the privacy page and BACKLOG must change with it.
+
+### Articles
+
+`npm run fetch:articles` is run by Nikos only. Agents do not run or automate it.
+
+## Environment notes
+
+- Claude cloud sessions: run the build with `NODE_USE_ENV_PROXY=1` so remote Medium images go
+  through the proxy, and set `CHROMIUM_PATH=/opt/pw-browsers/chromium` for the browser tools.
+- Hosting: GitHub Pages, custom domain `nikooiko.com` (`public-extra/CNAME`).

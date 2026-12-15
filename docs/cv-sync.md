@@ -1,0 +1,27 @@
+# CV sync
+
+The About page is a CV. It has to say what the real CV says.
+
+- **Source of truth:** `nikooiko/mycv` (private; not yet readable by agents, see BACKLOG).
+- **Current reference:** `static/CV.pdf` (last updated 2025-12-31), also the file behind
+  "Download CV".
+
+## How to check
+
+1. Extract the CV text (`pdftotext -layout static/CV.pdf -`) or read `mycv`.
+2. Compare, section by section, with `src/components/about/` (bio, experience, education).
+3. Same facts are fine in different words. Different facts (dates, titles, numbers, employers,
+   technologies claimed) are not: record them below and ask in BACKLOG.md.
+
+## Known differences (2026-12-15)
+
+| Topic | Site | CV.pdf | Status |
+| --- | --- | --- | --- |
+| Years of experience | "10+ years" (bio) | "9+ years" (summary) | Asked in BACKLOG |
+| Headline title | "Software Engineer", currently VP of Engineering | "Principal Software Engineer, Distributed Systems & Platform Architecture" | Asked in BACKLOG |
+| Kariera Group roles | Four roles with dates: Senior Backend Engineer (Jan 2022), Tech Lead (Jul 2022), Principal Engineer (Nov 2023), VP of Engineering (Jan 2025) | One entry "Principal Software Engineer / VP of Engineering, Jan 2022 to Present", progression described in prose | Compatible (site has more detail). Keep unless the CV says otherwise |
+| Centaur Analytics roles | Intern (Jul 2016), Software Engineer (Sep 2016), Senior Software Engineer (Sep 2018), Director of Engineering (Mar 2021 to Jan 2022) | "Senior Software Engineer / Engineering Leadership, Jul 2016 to Jan 2022", progression in prose | Compatible |
+| Kariera stack | NodeJS, NestJS, PostgreSQL, NextJS, Kafka, Elastic, Kubernetes | Adds TypeScript, React, Tailwind, Redis, Azure (AKS), ArgoCD | Site may add these later; no conflict |
+| Centaur stack | NodeJS, Loopback, MongoDB, AngularJS, Kubernetes, ZephyrOS | Adds RabbitMQ, AWS, GitLab CI, C | No conflict |
+| SEO and frontend architecture work at Kariera | Not mentioned | Prominent in CV | Candidate addition, wording from the CV |
+| DTP Tech | On the site (Projects, bio) | Not in CV.pdf | Owner to decide whether the CV gets it |

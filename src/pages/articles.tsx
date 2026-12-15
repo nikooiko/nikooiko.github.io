@@ -28,6 +28,7 @@ const ArticlesPage: React.FC<
   );
   return (
     <Layout activePath={location.pathname}>
+      <h1 className="sr-only">Articles by Nikos Oikonomou</h1>
       <ArticleList
         articles={articles}
         featuredArticle={nestjsCompleteGuide}
@@ -45,7 +46,7 @@ export const Head = () => (
     <title>Articles by Nikos Oikonomou</title>
     <meta
       name="description"
-      content="Articles written by Nikos Oikonomou. Provides the descriptions, images and the links of available articles. Mostly about backend using NodeJS/NestJS and web development in general"
+      content="Articles by Nikos Oikonomou on backend engineering with Node.js and NestJS, web development, engineering leadership and building products."
     />
   </>
 );

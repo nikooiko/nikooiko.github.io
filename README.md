@@ -38,7 +38,7 @@ npm run develop
 - `npm run serve` - Serve production build locally
 - `npm run clean` - Clean Gatsby cache
 - `npm run typecheck` - Run TypeScript type checking
-- `npm run deploy` - Build and deploy to GitHub Pages
+- `npm run qa` - Typecheck, build, static checks and browser checks (run before every PR)
 - `npm run fetch:articles` - Update articles from Medium RSS feed
 
 ## 📝 Content Management
@@ -81,7 +81,14 @@ Tailwind CSS is used for styling. Configuration is in `tailwind.config.js`.
 
 ## 🚀 Deployment
 
-The site is automatically deployed to GitHub Pages when pushing to the main branch. The `postbuild` script copies additional files (like CNAME) to the public directory.
+Pull requests run the quality gates in `.github/workflows/ci.yml`. Pushing to `master` deploys to GitHub Pages (`.github/workflows/gatsby.yml`), custom domain `nikooiko.com`. The `postbuild` script copies additional files (like CNAME) to the public directory.
+
+## 🤖 How this repo is worked on
+
+Agent-first: changes are made by Claude Code agents in small PRs, reviewed by reviewer subagents,
+checked by CI and merged automatically. See [AGENTS.md](AGENTS.md) for the workflow and rules,
+[BACKLOG.md](BACKLOG.md) for what needs the owner, [docs/roadmap.md](docs/roadmap.md) for what is
+next and [journal/](journal/) for what happened.
 
 ## 📄 License
 

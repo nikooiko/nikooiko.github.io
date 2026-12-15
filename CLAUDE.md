@@ -1,20 +1,26 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Read [AGENTS.md](AGENTS.md) first: it holds the workflow, the rules and what needs the owner.
+This file adds commands and architecture notes.
 
 ## Commands
 
 ```bash
-npm run develop        # Start dev server (http://localhost:8000)
-npm run build          # Production build (also runs postbuild to copy public-extra/)
-npm run serve          # Serve production build locally
-npm run clean          # Clear Gatsby cache
-npm run typecheck      # TypeScript type checking (no emit)
-npm run deploy         # Build and deploy to GitHub Pages
-npm run fetch:articles # Fetch articles from Medium RSS into src/data/articles.json
+npm run develop        # Dev server (http://localhost:8000)
+npm run build          # Production build (postbuild copies public-extra/ into public/)
+npm run serve          # Serve the production build
+npm run clean          # Clear the Gatsby cache
+npm run typecheck      # TypeScript, no emit
+npm run check          # Static checks on public/ (no browser)
+npm run smoke          # Browser checks on public/ (axe, overflow, cookies, outside requests)
+npm run qa             # typecheck + build + check + smoke: run before every PR
+node tools/screens.mjs <dir> [scale]          # Full-page screenshots of every page
+node tools/visual-diff.mjs <before> <after> <diff> [maxPercent]
+npm run fetch:articles # Owner only: pulls Medium RSS into src/data/articles.json
 ```
 
-There is no test suite.
+In Claude cloud sessions: `NODE_USE_ENV_PROXY=1 npm run build` and
+`CHROMIUM_PATH=/opt/pw-browsers/chromium npm run smoke`.
 
 ## Writing style rules
 
@@ -22,27 +28,34 @@ There is no test suite.
 
 ## Architecture
 
-**Gatsby 5 static site** — personal portfolio for Nikos Oikonomou. Pages are in `src/pages/`, components in `src/components/`.
+**Gatsby 5 static site.** Pages are in `src/pages/`, components in `src/components/`.
 
 ### Data flow for articles
 
-Articles come from Medium. Run `npm run fetch:articles` to pull the RSS feed, parse it, and write the result to `src/data/articles.json`. At build time, Gatsby's GraphQL layer reads that JSON (via `gatsby-transformer-json`) and remote images are optimized via `gatsby-plugin-remote-images`. The `articles.tsx` page queries this data with a GraphQL page query.
+Articles come from Medium. `npm run fetch:articles` pulls the RSS feed and writes
+`src/data/articles.json`. At build time Gatsby's GraphQL layer reads that JSON
+(`gatsby-transformer-json`) and `gatsby-plugin-remote-images` downloads and optimizes the images,
+so visitors never load anything from Medium. `articles.tsx` queries it with a page query.
 
 ### Styling system
 
-- Tailwind CSS with class-based dark mode
-- Theme colors are CSS variables (HSL) defined in `src/styles/global.css` under `:root` and `.dark`
-- shadcn/ui components live in `src/components/ui/` and use those CSS variables
-- `ThemeProvider.tsx` manages light/dark/system preference via React context + localStorage
+- Tailwind CSS with class-based dark mode.
+- Theme colors are CSS variables (HSL) in `src/styles/global.css` under `:root` and `.dark`.
+- shadcn/ui components live in `src/components/ui/` and use those variables.
+- `ThemeProvider.tsx` manages light/dark/system via React context and `localStorage` (`ui-theme`).
 
 ### Path aliases
 
-`@/` maps to `src/` — configured in both `tsconfig.json` and `gatsby-node.ts` (webpack alias). Use `@/components`, `@/lib`, `@/data` in imports.
+`@/` maps to `src/`, configured in `tsconfig.json` and `gatsby-node.ts` (webpack alias).
 
 ### Image imports
 
-SVGs are inlined via `gatsby-plugin-react-svg`. PNG/JPG/JPEG imports are declared in `src/types/images.d.ts`. Country flag SVGs are in `src/images/countries/`, tech logos in `src/images/technologies/`.
+SVGs ending in `.inline.svg` are inlined as React components (`gatsby-plugin-react-svg`); other
+image imports (`.png`, `.jpg`, `.webp`, `.svg`) resolve to URLs, declared in
+`src/types/images.d.ts`. Flags are in `src/images/countries/`, tech logos in
+`src/images/technologies/`, project art in `src/images/projects/`.
 
 ### Deployment
 
-`npm run deploy` builds and pushes the `public/` directory to GitHub Pages via `gh-pages`. The `postbuild` script copies files from `public-extra/` into `public/` after each build.
+Pushing to `master` runs `.github/workflows/gatsby.yml`, which builds and deploys to GitHub Pages.
+`.github/workflows/ci.yml` runs the quality gates on every pull request.
