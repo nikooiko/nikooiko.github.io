@@ -2,13 +2,14 @@
 
 The About page is a CV. It has to say what the real CV says.
 
-- **Source of truth:** `nikooiko/mycv` (private; not yet readable by agents, see BACKLOG).
+- **Source of truth:** `nikooiko/mycv`, `CV.md` (readable by agents since 2026-12-15; clone it
+  with `git clone --depth 1 https://github.com/nikooiko/mycv`). Its `CV.md` matches `static/CV.pdf`.
 - **Current reference:** `static/CV.pdf` (last updated 2025-12-31), also the file behind
   "Download CV".
 
 ## How to check
 
-1. Extract the CV text (`pdftotext -layout static/CV.pdf -`) or read `mycv`.
+1. Read `mycv/CV.md` (or extract `static/CV.pdf` with `pdftotext -layout`).
 2. Compare, section by section, with `src/components/about/` (bio, experience, education).
 3. Same facts are fine in different words. Different facts (dates, titles, numbers, employers,
    technologies claimed) are not: record them below and ask in BACKLOG.md.

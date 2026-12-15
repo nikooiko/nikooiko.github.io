@@ -75,7 +75,7 @@ export const PersonalDetailsSection: React.FC = () => {
           building scalable <b>backend systems</b> and{" "}
           <b>distributed platforms</b>. At Kariera Group I focus on technical
           strategy and team excellence, and I'm passionate about <b>IoT</b> and{" "}
-          <b>cloud infrastructure</b>. I also run{" "}
+          <b>cloud infrastructure</b>. I founded{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech
           </Link>
