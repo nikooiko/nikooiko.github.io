@@ -43,7 +43,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
     <li className="mb-4 ms-8">
       <span
         className={cn(
-          `absolute flex items-center justify-center w-12 h-12 rounded-full -start-6 mt-3 bg-stone-200 shadow-lg `,
+          `absolute flex items-center justify-center w-12 h-12 rounded-full -inset-s-6 mt-3 bg-stone-200 shadow-lg `,
           logoClasses
         )}
       >
@@ -111,7 +111,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
           <ul className="mt-2 list-disc list-inside text-sm italic">
             {hightlights.map((highlight, hIndex) => (
               <li key={hIndex} className="flex items-start">
-                <SparkleIcon className="mr-2 h-4 w-4 mt-1 flex-shrink-0" />
+                <SparkleIcon className="mr-2 h-4 w-4 mt-1 shrink-0" />
                 <span>{highlight}</span>
               </li>
             ))}
@@ -140,7 +140,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         rest.map((h) => (
           <React.Fragment key={h.start.toISOString()}>
             <div className="h-4" />
-            <div className="absolute w-3 h-3 bg-stone-200 rounded-full mt-8 -start-1.5 border border-white dark:border-stone-900 dark:bg-stone-700" />
+            <div className="absolute w-3 h-3 bg-stone-200 rounded-full mt-8 -inset-s-1.5 border border-white dark:border-stone-900 dark:bg-stone-700" />
             <time className="mb-1 text-sm font-normal leading-none text-stone-500 dark:text-stone-300">
               {format(h.start, "MMM. yyyy")} -{" "}
               {h.end ? format(h.end, "MMM. yyyy") : "Present"} (
@@ -165,7 +165,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
                 <ul className="mt-2 list-disc list-inside text-sm italic">
                   {h.hightlights.map((highlight, hIndex) => (
                     <li key={hIndex} className="flex items-start">
-                      <SparkleIcon className="mr-2 h-4 w-4 mt-1 flex-shrink-0" />
+                      <SparkleIcon className="mr-2 h-4 w-4 mt-1 shrink-0" />
                       <span>{highlight}</span>
                     </li>
                   ))}

@@ -147,7 +147,7 @@ export const Traveling: React.FC = () => {
     setSelected((prev) => (prev === id ? null : id));
 
   return (
-    <div className="flex flex-col rounded-lg shadow dark:shadow-lg bg-card p-2">
+    <div className="flex flex-col rounded-lg shadow-sm dark:shadow-lg bg-card p-2">
       <div className="flex flex-row gap-1 items-center">
         <Luggage className="w-8" />
         <h3 className="text-xl pr-1">Traveling ({countries.length} of 195)</h3>
@@ -175,7 +175,7 @@ export const Traveling: React.FC = () => {
               <Flag className="h-6 block" />
             </button>
             {selected === id && (
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 rounded text-xs font-medium bg-popover text-popover-foreground border shadow-sm whitespace-nowrap pointer-events-none">
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 rounded text-xs font-medium bg-popover text-popover-foreground border shadow-xs whitespace-nowrap pointer-events-none">
                 {name}
               </div>
             )}

@@ -20,9 +20,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   logo,
 }) => {
   return (
-    <div className="border border-stone-200 dark:border-stone-700 rounded-xl p-6 flex flex-col gap-4 bg-background shadow-sm hover:shadow-md transition-shadow duration-200">
+    <div className="border border-stone-200 dark:border-stone-700 rounded-xl p-6 flex flex-col gap-4 bg-background shadow-xs hover:shadow-md transition-shadow duration-200">
       <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden">
+        <div className="shrink-0 w-12 h-12 rounded-xl overflow-hidden">
           <img src={logo} alt={`${name} logo`} className="w-full h-full object-cover" />
         </div>
         <div>
@@ -34,7 +34,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <ul className="flex flex-col gap-1.5">
         {highlights.map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm">
-            <span className="text-primary mt-0.5 flex-shrink-0">✦</span>
+            <span className="text-primary mt-0.5 shrink-0">✦</span>
             <span>{item}</span>
           </li>
         ))}

@@ -3,7 +3,7 @@ import React from "react";
 
 export const Cooking: React.FC = () => {
   return (
-    <div className="flex flex-col rounded-lg shadow dark:shadow-lg bg-card p-2">
+    <div className="flex flex-col rounded-lg shadow-sm dark:shadow-lg bg-card p-2">
       <div className="flex flex-row gap-1 items-center">
         <ChefHat className="w-8" />
         <h3 className="text-xl pr-1">Cooking</h3>
