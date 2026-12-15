@@ -2,11 +2,6 @@ import { StaticImage } from "gatsby-plugin-image";
 import * as React from "react";
 import { TimelineEntry, TimelineEntryProps } from "../TimelineEntry";
 
-const educationLogoProps = {
-  className: "rounded-full",
-  width: 48,
-};
-
 const education: TimelineEntryProps[] = [
   {
     at: "University of Thessaly",
@@ -15,7 +10,7 @@ const education: TimelineEntryProps[] = [
         src="../../images/ece_uth_logo.png"
         alt="ece_uth"
         className="rounded-full"
-            width={48}
+        width={48}
       />
     ),
     logoClasses: "bg-white",

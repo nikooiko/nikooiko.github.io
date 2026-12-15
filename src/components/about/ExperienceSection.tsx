@@ -5,10 +5,6 @@ import * as React from "react";
 import { OrderByButton } from "../OrderByButton";
 import { TimelineEntry, TimelineEntryProps } from "../TimelineEntry";
 
-const experienceLogoProps = {
-  className: "rounded-full",
-  width: 48,
-};
 const technologiesIconProps = {
   className: "rounded-full w-12 sm:w-16",
   width: 64,
@@ -22,7 +18,7 @@ const experience: TimelineEntryProps[] = [
         src="../../images/kariera_group_logo.png"
         alt="kariera group"
         className="rounded-full"
-            width={48}
+        width={48}
       />
     ),
     logoClasses: "bg-white",
@@ -74,7 +70,7 @@ const experience: TimelineEntryProps[] = [
               width={64}
               className={cn(
                 technologiesIconProps.className,
-                "dark:w-8 sm:dark:w-12"
+                "dark:w-8 sm:dark:w-12",
               )}
             />
           </div>
@@ -91,7 +87,7 @@ const experience: TimelineEntryProps[] = [
               width={64}
               className={cn(
                 technologiesIconProps.className,
-                "dark:w-6 sm:dark:w-10"
+                "dark:w-6 sm:dark:w-10",
               )}
             />
           </div>
@@ -353,7 +349,7 @@ const experience: TimelineEntryProps[] = [
         src="../../images/centaur_logo.png"
         alt="centaur"
         className="rounded-full"
-            width={48}
+        width={48}
       />
     ),
     logoClasses: `bg-[#3a3a3c]`,
@@ -381,7 +377,7 @@ const experience: TimelineEntryProps[] = [
               width={64}
               className={cn(
                 technologiesIconProps.className,
-                "dark:w-8 sm:dark:w-12"
+                "dark:w-8 sm:dark:w-12",
               )}
             />
           </div>
@@ -398,7 +394,7 @@ const experience: TimelineEntryProps[] = [
               width={64}
               className={cn(
                 technologiesIconProps.className,
-                "dark:w-8 sm:dark:w-12"
+                "dark:w-8 sm:dark:w-12",
               )}
             />
           </div>
