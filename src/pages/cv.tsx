@@ -18,7 +18,7 @@ const CvPage: React.FC<PageProps> = ({ location }) => {
           Software engineer working on backend systems and distributed
           platforms, now VP of Engineering at Kariera Group.
         </p>
-        <Button asChild variant="cta" size={null} className="self-start">
+        <Button asChild variant="cta" size={null} className="self-start print:hidden">
           <a href="/CV.pdf" download>
             <Download className="w-4 h-4" />
             Download as PDF

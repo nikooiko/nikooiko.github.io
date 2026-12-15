@@ -91,7 +91,7 @@ const WorldMap: React.FC<WorldMapProps> = ({ selected = null, onSelect }) => {
   const [hovered, setHovered] = React.useState<string | null>(null);
 
   return (
-    <div className="relative w-full" aria-hidden="true">
+    <div className="relative w-full print:hidden" aria-hidden="true">
       <ComposableMap
         projectionConfig={{ rotate: [-10, 0, 0], scale: 147 }}
         width={800}

@@ -175,3 +175,49 @@
     letter-spacing: -0.015em;
   }
 }
+
+/* Print (Ctrl+P, "Save as PDF"): black ink on white A4, whatever the theme. Navigation, buttons and
+   the travel map are hidden with Tailwind's print: variant in the components. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 28%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 78%;
+    color-scheme: light;
+  }
+  html {
+    font-size: 12px;
+  }
+  /* Use the full width of the page instead of the screen's reading column. */
+  .max-w-2xl {
+    max-width: none;
+  }
+  h1,
+  h2,
+  h3,
+  time {
+    break-after: avoid;
+  }
+  li li,
+  p,
+  img {
+    break-inside: avoid;
+  }
+}

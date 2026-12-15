@@ -84,7 +84,7 @@ export const PersonalDetailsSection: React.FC = () => {
           </Link>
           , the independent games studio I founded.
         </p>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
+        <div className="print:hidden flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
             <a
               href="https://www.linkedin.com/in/nikos-oikonomou/"
