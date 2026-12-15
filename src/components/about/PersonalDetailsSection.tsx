@@ -64,7 +64,7 @@ export const PersonalDetailsSection: React.FC = () => {
           <span className="block font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
             Hi, I'm
           </span>
-          Nikos <em className="text-muted-foreground">Oikonomou</em>
+          Nikos Oikonomou
         </h1>
         <p>
           <b>VP of Engineering</b> at Kariera Group and a software engineer with{" "}

@@ -39,3 +39,11 @@
   (24 px on phones), and sits in a 44 by 44 px link named "Nikos Oikonomou, home". The name stays
   in the page heading, the titles and the footer.
 - The before/after images were regenerated against the current site.
+
+## Update: the name in one voice
+
+Nikos asked whether it makes sense for the first name and the surname to look different. It does
+not: the two-voice pattern gives the second part of a line its meaning, and a muted italic surname
+reads as secondary. The name is now "Nikos Oikonomou" in one voice on the About page and the home
+share image. The rule is in docs/design.md. Nikos then asked to merge what is left, so this PR goes
+in.
