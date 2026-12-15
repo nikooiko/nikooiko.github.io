@@ -10,3 +10,6 @@
 - **Lesson:** a stem plus a bowl always reads as D. The studio's "One stem" works because D is
   one of its letters; for N plus O it does not.
 - **Next:** once Nikos picks, generate the favicon and app icons and record the decision.
+- **Round 2:** Nikos chose Bowed N and asked about combining N and O (Nikolaos Oikonomou).
+  I built three NO versions from Bowed N: a ligature, a nested o ("№") and side by side. I
+  recommended the ligature. The N laid over an O read as Ø, so it was dropped.

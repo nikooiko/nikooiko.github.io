@@ -39,3 +39,20 @@ maskable icon from the chosen SVG with `tools/make-images.mjs`. Then record the 
 
 Files: `make-logos.py` (the generator, `python3 make-logos.py <out-dir>`), `sheet.mjs`
 (the contact sheet, needs Playwright) and `svg/`.
+
+## Round 2: NO (Nikolaos Oikonomou) (`no.png`)
+
+Nikos chose Bowed N and asked whether the mark could combine N and O. These are built from Bowed N:
+
+- **NO ligature (e):** the bowed diagonal lands on the O's left side, so N and O share a stem,
+  the way T, D and P share one in the studio's mark. It reads as "NO" at 32 px and stays
+  distinct at 16 px. This one is recommended.
+- **Nested o (c):** a small o inside the N's upper counter, the way the studio nests P inside D.
+  Together they look like "№", the numero sign, which is itself an N and o ligature. It is
+  playful, but the o is about 2 px at 16 px.
+- **Side by side (d):** N and O next to each other. It is the clearest, but it is just two
+  letters, and it reads as the word "NO".
+- Dropped: the N laid over the O read as Ø or a globe.
+
+Every NO version can also be read as the English word "no". That matters most for (d), less for
+the ligature (e).
