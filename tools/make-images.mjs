@@ -1,4 +1,4 @@
-// Regenerates the Open Graph share images and the favicons, in the dtptech.studio visual language
+// Regenerates the Open Graph share images and the larger icons, in the dtptech.studio visual language
 // (paper and ink, Newsreader and Schibsted Grotesk). Needs Playwright + Chromium and ImageMagick.
 // Run: node tools/make-images.mjs   (writes into static/)
 import { execFileSync } from "node:child_process";
@@ -38,10 +38,6 @@ p{font-size:26px;line-height:1.35;color:#1b1a17;max-width:640px}
 <div class="f"><span>nikooiko.com</span><span>Greece</span></div></div>
 <div class="r"></div></body></html>`;
 
-const icon = `<html><head><style>${fonts}
-*{margin:0}body{width:512px;height:512px;background:#1b1a17;color:#f2eee6;display:grid;place-items:center;font:400 400px/1 S}
-span{transform:translateY(-14px)}</style></head><body><span>N</span></body></html>`;
-
 mkdirSync(join(out, "og"), { recursive: true });
 const browser = await launch();
 const page = await browser.newPage({ deviceScaleFactor: 1 });
@@ -54,14 +50,14 @@ for (const [name, p] of Object.entries(pages)) {
   execFileSync("convert", [png, "-strip", "-quality", "86", join(out, "og", `${name}.jpg`)]);
   rmSync(png);
 }
-await page.setViewportSize({ width: 512, height: 512 });
-await page.setContent(icon, { waitUntil: "load" });
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: join(out, "icon-512.png") });
 await browser.close();
 
+// Icons: Nikos's original 16x16 pixel "N" (static/favicon.ico, kept as is), scaled up with
+// nearest-neighbour so the larger sizes keep the same pixels. The Apple touch icon gets a white
+// background because iOS fills transparency with black.
 const im = (...a) => execFileSync("convert", a);
-im(join(out, "icon-512.png"), "-resize", "192x192", join(out, "icon-192.png"));
-im(join(out, "icon-512.png"), "-resize", "180x180", join(out, "apple-touch-icon.png"));
-im(join(out, "icon-512.png"), "-define", "icon:auto-resize=48,32,16", join(out, "favicon.ico"));
-console.log("Wrote static/og/*.jpg, favicon.ico, icon-192.png, icon-512.png, apple-touch-icon.png");
+const ico = `${join(out, "favicon.ico")}[0]`;
+im(ico, "-filter", "point", "-resize", "512x512", join(out, "icon-512.png"));
+im(ico, "-filter", "point", "-resize", "192x192", join(out, "icon-192.png"));
+im(ico, "-filter", "point", "-resize", "176x176", "-background", "white", "-gravity", "center", "-extent", "180x180", "-flatten", join(out, "apple-touch-icon.png"));
+console.log("Wrote static/og/*.jpg, icon-192.png, icon-512.png, apple-touch-icon.png (from static/favicon.ico)");
