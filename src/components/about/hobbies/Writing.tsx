@@ -12,7 +12,7 @@ export const Writing: React.FC = () => {
           </a>
         </h3>
       </div>
-      <p className="text-sm text-muted-foreground mt-1 px-1">
+      <p className="text-sm text-muted-foreground mt-1">
         Sharing insights on software engineering, leadership, and technology
         through technical articles.
       </p>

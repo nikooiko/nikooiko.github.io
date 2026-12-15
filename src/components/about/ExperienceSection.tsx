@@ -63,7 +63,7 @@ export const experience: TimelineEntryProps[] = [
       {
         link: "https://nextjs.org/",
         icon: (
-          <div className="dark:m-2 dark:bg-stone-100 rounded-full">
+          <div className="dark:m-2 dark:bg-[#f2eee6] rounded-full">
             <StaticImage
               src="../../images/technologies/nextjs_logo.png"
               alt="nextjs"
@@ -80,7 +80,7 @@ export const experience: TimelineEntryProps[] = [
       {
         link: "https://kafka.apache.org/",
         icon: (
-          <div className="dark:m-2 dark:p-1 dark:bg-stone-100 rounded-full">
+          <div className="dark:m-2 dark:p-1 dark:bg-[#f2eee6] rounded-full">
             <StaticImage
               src="../../images/technologies/kafka_logo.png"
               alt="kafka"
@@ -370,7 +370,7 @@ export const experience: TimelineEntryProps[] = [
       {
         link: "https://loopback.io/lb3",
         icon: (
-          <div className="dark:m-2 dark:bg-stone-100 rounded-full">
+          <div className="dark:m-2 dark:bg-[#f2eee6] rounded-full">
             <StaticImage
               src="../../images/technologies/lb_logo.png"
               alt="loopback"
@@ -387,7 +387,7 @@ export const experience: TimelineEntryProps[] = [
       {
         link: "https://www.mongodb.com/",
         icon: (
-          <div className="dark:m-2 dark:bg-stone-100 rounded-full">
+          <div className="dark:m-2 dark:bg-[#f2eee6] rounded-full">
             <StaticImage
               src="../../images/technologies/mongodb_logo.png"
               alt="mongodb"
@@ -648,7 +648,7 @@ export const ExperienceSection: React.FC = () => {
           .map((e) => ({ ...e, history: e.history.slice().reverse() }));
   }, [experienceOrder]);
   return (
-    <section className="px-4 mt-4 max-w-2xl">
+    <section className="px-4 mt-10 sm:mt-14 max-w-2xl">
       <div className="flex flex-row justify-between items-center">
         <h2 className="text-3xl sm:text-4xl py-2">Work Experience</h2>
         <OrderByButton

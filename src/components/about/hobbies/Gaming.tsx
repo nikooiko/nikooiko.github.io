@@ -38,7 +38,7 @@ export const Gaming: React.FC = () => {
         <Gamepad2 className="w-8" />
         <h3 className="font-serif text-2xl pr-1">Gaming</h3>
       </div>
-      <p className="text-sm text-muted-foreground mt-1 px-1">
+      <p className="text-sm text-muted-foreground mt-1">
         Passionate about challenging RPGs and immersive storytelling
         experiences. Now also making games at{" "}
         <Link to="/projects/#studio" className="underline hover:text-primary">
@@ -46,7 +46,7 @@ export const Gaming: React.FC = () => {
         </Link>
         .
       </p>
-      <div className="grid grid-cols-2 gap-2 px-1 mt-2 text-sm">
+      <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
         {items.map((item) => (
           <div key={item.title} className="flex flex-col">
             <div className="flex gap-2 items-center">

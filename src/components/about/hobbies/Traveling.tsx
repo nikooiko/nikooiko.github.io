@@ -155,12 +155,12 @@ export const Traveling: React.FC = () => {
           Traveling ({countries.length} of 195)
         </h3>
       </div>
-      <p className="text-sm text-muted-foreground mt-1 px-1">
+      <p className="text-sm text-muted-foreground mt-1">
         Exploring diverse cultures and landscapes across Europe and North
         America.
       </p>
       <WorldMap selected={selected} onSelect={setSelected} />
-      <div className="flex flex-wrap gap-1 mt-1 px-1">
+      <div className="flex flex-wrap gap-1 mt-1">
         {countries.map(({ name, id, Flag }) => (
           <div key={name} className="relative">
             <button
@@ -178,7 +178,7 @@ export const Traveling: React.FC = () => {
               <Flag className="h-6 block" />
             </button>
             {selected === id && (
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 rounded text-xs font-medium bg-popover text-popover-foreground border shadow-xs whitespace-nowrap pointer-events-none">
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 rounded text-xs font-medium bg-popover text-popover-foreground border whitespace-nowrap pointer-events-none">
                 {name}
               </div>
             )}

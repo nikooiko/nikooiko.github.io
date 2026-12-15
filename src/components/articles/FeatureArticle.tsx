@@ -1,6 +1,6 @@
 import { Article } from "@/lib/types";
 import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import * as React from "react";
 import { Button } from "../ui/button";
 
@@ -22,10 +22,10 @@ export const FeaturedArticle: React.FC<{ article: Article }> = ({
             className="text-xl text-muted-foreground mb-4"
             dangerouslySetInnerHTML={{ __html: article.shortHTML }}
           />
-          <Button size="lg" asChild>
+          <Button variant="cta" size={null} asChild>
             <a href={article.link} target="_blank" rel="noopener noreferrer">
               Read full article
-              <ChevronRight className="w-5 h-5 ml-2" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </Button>
         </div>

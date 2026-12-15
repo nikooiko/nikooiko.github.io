@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import * as React from "react";
 
 export type GameProps = {
@@ -38,12 +38,12 @@ const GameCard: React.FC<GameProps> = ({
   image,
 }) => {
   return (
-    <article className="flex flex-col rounded-sm border border-border overflow-hidden bg-background">
+    <article className="flex flex-col border border-border overflow-hidden">
       <figure
         className={cn(
           "relative aspect-video overflow-hidden",
           image.variant === "phone" &&
-            "bg-linear-to-b from-stone-800 to-stone-950 flex justify-center pt-4",
+            "bg-linear-to-b from-[#0d1420] to-[#070b12] flex justify-center pt-4",
         )}
       >
         <img
@@ -57,18 +57,18 @@ const GameCard: React.FC<GameProps> = ({
           )}
         />
         {image.caption && (
-          <figcaption className="absolute bottom-1.5 right-2 text-[10px] uppercase tracking-wide text-white/80 bg-black/40 rounded px-1.5 py-0.5">
+          <figcaption className="absolute bottom-1.5 right-2 font-mono text-[10px] uppercase tracking-wider text-white/85 bg-black/45 px-1.5 py-0.5">
             {image.caption}
           </figcaption>
         )}
       </figure>
       <div className="flex flex-col gap-2 p-4 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
             {kicker}
           </p>
-          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 px-2 py-0.5 text-[11px] font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none" />
+          <span className="shrink-0 inline-flex items-center gap-2 border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-amber-500" />
             {status}
           </span>
         </div>
@@ -104,7 +104,7 @@ export const StudioCard: React.FC<StudioCardProps> = ({
   return (
     <div className="border-t border-border py-6 flex flex-col gap-5">
       <div className="flex items-start gap-4">
-        <div className="shrink-0 w-14 h-14 rounded-sm overflow-hidden bg-[#1b1a17]">
+        <div className="shrink-0 w-14 h-14 rounded-sm overflow-hidden bg-[#1b1a17] ring-1 ring-border">
           <img
             src={logo}
             alt={`${name} logo`}
@@ -112,7 +112,9 @@ export const StudioCard: React.FC<StudioCardProps> = ({
           />
         </div>
         <div>
-          <h3 className="font-serif text-3xl leading-tight">{name}</h3>
+          <h3 className="font-serif text-2xl sm:text-3xl leading-tight">
+            {name}
+          </h3>
           <p className="text-sm text-primary">{tagline}</p>
         </div>
       </div>
@@ -130,10 +132,10 @@ export const StudioCard: React.FC<StudioCardProps> = ({
         </div>
       </div>
       <div>
-        <Button size="sm" asChild>
+        <Button variant="cta" size={null} asChild>
           <a href={url} target="_blank" rel="noopener noreferrer">
             Visit {url.replace(/^https?:\/\//, "")}
-            <ExternalLink className="w-3.5 h-3.5 ml-1" />
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         </Button>
       </div>

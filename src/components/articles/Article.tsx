@@ -3,20 +3,17 @@ import { formatDate } from "date-fns";
 import { GatsbyImage } from "gatsby-plugin-image";
 import * as React from "react";
 import Placeholder from "../../images/article-placeholder.svg";
-import { badgeVariants } from "../ui/badge";
 
 const ArticleCategories: React.FC<{ article: ArticleType }> = ({ article }) => {
   if (!article.categories.length) {
     return null;
   }
   return (
-    <div className="flex gap-1 mt-2 flex-wrap">
+    <div className="flex gap-x-3 gap-y-1 mt-2 flex-wrap">
       {article.categories.map((category) => (
         <p
           key={category.name}
-          className={`${badgeVariants({
-            variant: "outline",
-          })} hover:bg-secondary hover:text-secondary-foreground shrink-0`}
+          className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -33,7 +30,7 @@ const ArticleCategories: React.FC<{ article: ArticleType }> = ({ article }) => {
 const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
   return (
     <article
-      className="group border-t border-border pt-4"
+      className="group border-t border-border pt-4 max-md:first:border-t-0 max-md:first:pt-0"
       id={article.id}
       data-external-content="medium"
     >

@@ -17,7 +17,7 @@ export const ArticleList: React.FC<{
   return (
     <>
       {featuredArticle && <FeaturedArticle article={featuredArticle} />}
-      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 container py-4 px-2 md:p-8">
+      <section className="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3 container py-4 px-4 md:p-8">
         {filteredArticles.map((article) => (
           <Article article={article} key={article.id} />
         ))}

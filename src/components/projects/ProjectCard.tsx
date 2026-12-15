@@ -46,7 +46,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         ))}
       </ul>
       <div>
-        <Button variant="outline" size="sm" asChild>
+        <Button variant="cta" size={null} asChild>
           <a href={url} target="_blank" rel="noopener noreferrer">
             Visit {name}
             <ExternalLink className="w-3.5 h-3.5 ml-1" />

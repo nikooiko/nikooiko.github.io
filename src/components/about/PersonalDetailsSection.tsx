@@ -31,7 +31,7 @@ export const PersonalDetailsSection: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Navigate to medium.com page"
-            className="w-8 h-8 dark:text-white"
+            className="w-8 h-8 dark:text-foreground"
           >
             <svg
               viewBox="0 0 1043.63 592.71"
@@ -84,7 +84,7 @@ export const PersonalDetailsSection: React.FC = () => {
           </Link>
           , an independent game studio.
         </p>
-        <div className="flex flex-col sm:flex-row gap-2 mt-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
             <a
               href="https://www.linkedin.com/in/nikos-oikonomou/"
@@ -95,9 +95,9 @@ export const PersonalDetailsSection: React.FC = () => {
               Connect on LinkedIn
             </a>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="cta" size={null}>
             <a href="/CV.pdf" download>
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4" />
               Download CV
             </a>
           </Button>

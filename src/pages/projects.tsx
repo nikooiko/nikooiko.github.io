@@ -123,7 +123,7 @@ const ProjectsPage: React.FC<PageProps> = ({ location }) => {
   return (
     <Layout activePath={location.pathname}>
       <section className="px-4 mt-6 max-w-2xl w-full">
-        <h1 className="text-3xl sm:text-4xl">Projects</h1>
+        <h1 className="text-4xl sm:text-5xl">Projects</h1>
         <p className="text-muted-foreground mt-1">
           Things I build outside my day job: a game studio and a few products.
         </p>

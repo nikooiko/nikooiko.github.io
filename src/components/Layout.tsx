@@ -19,31 +19,37 @@ export const Layout: React.FC<{
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <header className="w-full max-w-2xl px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border">
+          <header className="w-full max-w-2xl px-4 pt-4 pb-2 flex flex-wrap items-center gap-x-6 border-b border-border">
             <Link
               to="/"
-              className="font-serif text-xl leading-none tracking-tight"
+              className="order-1 mr-auto py-2 font-serif text-xl leading-none tracking-tight"
             >
               Nikos <em className="text-muted-foreground">Oikonomou</em>
             </Link>
-            <nav aria-label="Main" className="flex items-center gap-4">
+            <nav
+              aria-label="Main"
+              className="order-3 sm:order-2 w-full sm:w-auto flex items-center gap-5"
+            >
               {links.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
                   aria-current={activePath === link.href ? "page" : undefined}
                   className={cn(
-                    "font-mono text-xs uppercase tracking-wider py-2 underline-offset-[6px] decoration-1",
+                    "relative py-3 font-mono text-xs uppercase tracking-wider transition-colors",
+                    "after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-current after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-[cubic-bezier(.2,.7,.2,1)] hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
                     activePath === link.href
-                      ? "text-foreground underline"
-                      : "text-muted-foreground transition-colors hover:text-foreground hover:underline",
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
-              <ChangeTheme />
             </nav>
+            <div className="order-2 sm:order-3">
+              <ChangeTheme />
+            </div>
           </header>
           <div className="flex-1 w-full flex flex-col items-center">
             {children}

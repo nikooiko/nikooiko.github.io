@@ -30,7 +30,7 @@ export const OrderByButton: React.FC<OrderByButtonProps> = ({
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Sort by date">
+        <Button variant="ghost" size="icon" aria-label="Sort by date">
           {orderDirection === "desc" ? (
             <CalendarArrowDown className="h-4 w-4" />
           ) : (
