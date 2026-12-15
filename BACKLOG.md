@@ -8,6 +8,14 @@
 
 ## Ανοιχτά
 
+- [ ] (2026-12-15) **Δες την πρόταση για νέο design (PR #20).** Το site στο ύφος του
+      dtptech.studio (χαρτί/μελάνι, Newsreader, λεπτές γραμμές). Έχει εικόνες πριν/μετά μέσα στο PR.
+      Απάντησε στο PR: ναι, όχι ή τι να αλλάξει (και στις 3 ερωτήσεις στο τέλος).
+      https://github.com/nikooiko/nikooiko.github.io/pull/20
+- [ ] (2026-12-15) **Δες την πρόταση για νέα δομή περιεχομένου (PR #21).** Home με "Now" και
+      τελευταία άρθρα, ξεχωριστή σελίδα /cv/ με όλο το βιογραφικό, μενού Home, CV, Projects,
+      Writing. Εικόνες πριν/μετά μέσα στο PR. Απάντησε στο PR.
+      https://github.com/nikooiko/nikooiko.github.io/pull/21
 - [ ] (2026-12-15) **Δώσε στον Claude πρόσβαση στο repo `nikooiko/mycv`.** Χωρίς αυτό δεν
       μπορώ να συγχρονίζω το site με το πραγματικό CV (προς το παρόν συγκρίνω με το `static/CV.pdf`).
       Πώς: στο https://github.com/apps/claude/installations/select_target πρόσθεσε το `mycv`
