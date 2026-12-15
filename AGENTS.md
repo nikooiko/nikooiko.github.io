@@ -101,3 +101,10 @@ the privacy page and BACKLOG must change with it.
 - Claude cloud sessions: run the build with `NODE_USE_ENV_PROXY=1` so remote Medium images go
   through the proxy, and set `CHROMIUM_PATH=/opt/pw-browsers/chromium` for the browser tools.
 - Hosting: GitHub Pages, custom domain `nikooiko.com` (`public-extra/CNAME`).
+- npm 11 runs install scripts only for packages approved in `package.json` `allowScripts`. The
+  approvals for native modules (sharp, lmdb, msgpackr-extract, @parcel/watcher) are pinned to exact
+  versions: when a bump changes one of those versions, update `allowScripts` in the same PR, or the
+  native module is silently not built and the build fails with a confusing error. Packages whose
+  scripts only print banners or telemetry notices are listed as `false`.
+- The Gatsby build on Node 24 prints a red ` ERROR  UNKNOWN` line followed by the `punycode`
+  deprecation warning. It is harmless; the exit code is what counts.
