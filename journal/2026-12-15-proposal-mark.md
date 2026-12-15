@@ -20,3 +20,4 @@
   as N0.
 - **Round 5:** Nikos prefers the stock slash example. I drew the concept from scratch (A to D) and kept the stock design itself out.
 - **Round 6:** Nikos pointed out that in B the O crossed the cut. Now the cut is a border: N on the left, O on the right (B2 to B5).
+- **Round 7:** B-cut kept; the top piece left of the cut is now the N's right stem (square), not the O's corner.

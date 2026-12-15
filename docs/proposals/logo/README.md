@@ -122,3 +122,14 @@ runs up to the cut, so the cut is the N's right edge.
 - **B3:** a steeper cut, so the O keeps more of its left side.
 - **B4:** a cut leaning more, so the N's diagonal reads stronger.
 - **B5:** a rounder O.
+
+## Round 7: B-cut with a correct N (`round7/`)
+
+Nikos prefers B-cut's look but its N was wrong: the piece left of the cut, at the top, was the
+O's rounded corner. Now the N has all three parts: the left stem, the diagonal, and a right stem
+that is also the O's left side. The cut runs through that shared stem. Left of the cut, the top
+piece is the N's stem, square like its left stem; right of the cut, the O keeps its round corners.
+Everything else is B-cut unchanged.
+
+- **B7-cut:** stem corners match the N's left stem (radius 8).
+- **B7-sharp:** square stem corners.
