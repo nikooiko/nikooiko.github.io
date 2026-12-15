@@ -13,3 +13,10 @@
   widths, x positions, font sizes and margins are identical; Tailwind 4 writes line heights as
   ratios (`31.9999px` instead of `32px`), which shifts content below by 1 to 2px in total on long
   pages. That shift is the whole diff; logos also re-rasterize slightly. Checked by eye.
+- **Review:** QA reviewer found one blocker the screenshots cannot show: Tailwind 4's preflight no
+  longer gives buttons `cursor: pointer`. Restored with the documented compatibility rule in
+  `global.css`. Also: class scanning limited to `src/components`, `src/pages` and `src/lib`
+  (`source(none)` plus `@source`), which removes utilities matched from SVG path data and Markdown
+  (`m-26`, `m-178`, ...; checked that none of the removed classes is used). Browser floor recorded in
+  docs/design.md. Visual diff after the fixes: 0.000% against the first Tailwind 4 build.
+- **Lesson:** Gatsby caches CSS between builds; compare CSS only after `npm run clean`.

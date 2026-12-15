@@ -19,6 +19,14 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Later
 
+- Timeline durations ("Present (3 yrs 11 mos)") are computed at render time, so the client
+  re-renders when the month changes after a build (hydration mismatch). Compute after mount.
+- Travel map: 177 country paths are keyboard tab stops with no focus style and no action; set
+  `tabIndex={-1}` (the flag buttons already cover keyboard use).
+- Replace `gatsby-plugin-react-svg` (its loader breaks with React's automatic JSX runtime), then
+  switch to the automatic runtime.
+- Framework: Gatsby 5 supports Node up to 24, while Node 26 is the current LTS. Decide before Node 24
+  leaves support (April 2028) whether to stay, or move to Astro or Next.js static export.
 - Experience copy: fewer bold/underlined fragments, outcome-first bullets matching the CV.
 - Skills section derived from the CV stacks.
 - Articles: reading time, category filter.

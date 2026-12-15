@@ -34,3 +34,9 @@ target language (hairlines over shadows, text links over heavy buttons).
 
 dtptech.studio is light only. This site keeps light and dark. Dark is "ink paper": warm near-black
 background, paper-colored text, same hierarchy.
+
+## Browser support
+
+Tailwind CSS 4 needs Safari 16.4+, Chrome 111+ and Firefox 128+ (it uses `@property`,
+`color-mix()` and oklch). Older browsers get degraded styles. Tailwind adds vendor prefixes itself,
+so there is no autoprefixer.

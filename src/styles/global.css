@@ -1,4 +1,8 @@
-@import 'tailwindcss';
+/* Scan only source code for class names: SVG path data and Markdown otherwise add junk utilities. */
+@import 'tailwindcss' source(none);
+@source '../components';
+@source '../pages';
+@source '../lib';
 
 @import 'tw-animate-css';
 
@@ -136,6 +140,14 @@
     --border: 12 6.5% 15.1%;
     --input: 12 6.5% 15.1%;
     --ring: 24 5.7% 82.9%;
+  }
+}
+
+/* Tailwind 4 dropped cursor: pointer on buttons from its preflight; keep Tailwind 3 behaviour. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }
 
