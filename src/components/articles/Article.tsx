@@ -33,7 +33,7 @@ const ArticleCategories: React.FC<{ article: ArticleType }> = ({ article }) => {
 const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
   return (
     <article
-      className="group rounded-lg bg-card shadow-sm dark:shadow-lg transition-all hover:shadow-2xl"
+      className="group rounded-lg bg-card shadow-xs dark:shadow-lg transition-all hover:shadow-2xl"
       id={article.id}
       data-external-content="medium"
     >
@@ -49,7 +49,7 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
               image={article.image}
               alt="Article Image"
               objectFit="cover"
-              className="h-full w-full object-cover transition-all group-hover:scale-105 aspect-[600/400]"
+              className="h-full w-full object-cover transition-all group-hover:scale-105 aspect-600/400"
             />
           ) : (
             <img
@@ -57,7 +57,7 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
               alt="Article image"
               width={600}
               height={400}
-              className="h-full w-full object-cover transition-all group-hover:scale-105 aspect-[600/400]"
+              className="h-full w-full object-cover transition-all group-hover:scale-105 aspect-600/400"
             />
           )}
         </div>

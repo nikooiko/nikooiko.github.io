@@ -39,7 +39,8 @@ so visitors never load anything from Medium. `articles.tsx` queries it with a pa
 
 ### Styling system
 
-- Tailwind CSS with class-based dark mode.
+- Tailwind CSS 4, configured in CSS (`src/styles/global.css`: `@theme`, `@custom-variant dark`);
+  there is no `tailwind.config.js`. PostCSS uses `@tailwindcss/postcss`.
 - Theme colors are CSS variables (HSL) in `src/styles/global.css` under `:root` and `.dark`.
 - shadcn/ui components live in `src/components/ui/` and use those variables.
 - `ThemeProvider.tsx` manages light/dark/system via React context and `localStorage` (`ui-theme`).

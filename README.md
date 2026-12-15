@@ -77,7 +77,7 @@ The site uses a custom theme system with CSS variables. Modify colors in `src/st
 
 ### Styling
 
-Tailwind CSS is used for styling. Configuration is in `tailwind.config.js`.
+Tailwind CSS 4 is used for styling. Configuration lives in `src/styles/global.css`.
 
 ## 🚀 Deployment
 

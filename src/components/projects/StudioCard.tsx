@@ -43,7 +43,7 @@ const GameCard: React.FC<GameProps> = ({
         className={cn(
           "relative aspect-video overflow-hidden",
           image.variant === "phone" &&
-            "bg-gradient-to-b from-stone-800 to-stone-950 flex justify-center pt-4"
+            "bg-linear-to-b from-stone-800 to-stone-950 flex justify-center pt-4"
         )}
       >
         <img
@@ -67,7 +67,7 @@ const GameCard: React.FC<GameProps> = ({
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {kicker}
           </p>
-          <span className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 px-2 py-0.5 text-[11px] font-semibold">
+          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 px-2 py-0.5 text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none" />
             {status}
           </span>
@@ -102,9 +102,9 @@ export const StudioCard: React.FC<StudioCardProps> = ({
   games,
 }) => {
   return (
-    <div className="border border-stone-200 dark:border-stone-700 rounded-xl p-6 flex flex-col gap-5 bg-card shadow-sm">
+    <div className="border border-stone-200 dark:border-stone-700 rounded-xl p-6 flex flex-col gap-5 bg-card shadow-xs">
       <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 w-14 h-14 rounded-xl overflow-hidden bg-stone-900">
+        <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden bg-stone-900">
           <img
             src={logo}
             alt={`${name} logo`}
