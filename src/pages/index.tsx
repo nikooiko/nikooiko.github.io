@@ -1,23 +1,38 @@
-import { EducationSection } from "@/components/about/EducationSection";
-import { ExperienceSection } from "@/components/about/ExperienceSection";
 import { HobbiesSection } from "@/components/about/HobbiesSection";
 import { PersonalDetailsSection } from "@/components/about/PersonalDetailsSection";
+import { LatestWriting, type LatestArticle } from "@/components/home/LatestWriting";
+import { NowSection } from "@/components/home/NowSection";
 import { Layout } from "@/components/Layout";
 import { Seo } from "@/components/Seo";
 import { person, personId, siteUrl, website, websiteId } from "@/lib/site";
-import { type HeadProps, type PageProps } from "gatsby";
+import { graphql, type HeadProps, type PageProps } from "gatsby";
 import * as React from "react";
 
-const IndexPage: React.FC<PageProps> = ({ location }) => {
+type Data = { allArticlesJson: { nodes: LatestArticle[] } };
+
+const IndexPage: React.FC<PageProps<Data>> = ({ location, data }) => {
   return (
     <Layout activePath={location.pathname}>
       <PersonalDetailsSection />
-      <ExperienceSection />
-      <EducationSection />
+      <NowSection />
+      <LatestWriting articles={data.allArticlesJson.nodes} />
       <HobbiesSection />
     </Layout>
   );
 };
+
+export const query = graphql`
+  query {
+    allArticlesJson(sort: { publishedAt: DESC }, limit: 3) {
+      nodes {
+        id
+        title
+        link
+        publishedAt
+      }
+    }
+  }
+`;
 
 export default IndexPage;
 
