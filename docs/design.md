@@ -22,6 +22,13 @@ The language, as shipped on dtptech.studio (December 2026):
 - **Motion.** Subtle, eased (`cubic-bezier(.2,.7,.2,1)`), and none with `prefers-reduced-motion`.
 - **Quality bar.** WCAG 2.1 AA, no overflow at 320px, no third-party requests.
 
+## The studio's mark
+
+DTP Tech's mark is "One stem" (studio decision 0005, approved by Nikos on 2026-12-15): T, D and
+P share one vertical stem, paper on an ink tile, drawn on a 512 grid with a live area of 96 to
+416. The Projects page shows it from `src/images/projects/dtp/dtptech-icon.png`, a copy of the
+studio's `src/icon-512.png`. When the studio changes its mark, copy the new icon here.
+
 ## This site today
 
 Still the original shadcn/ui "stone" look (Inter-like system sans, white cards, dark buttons).
