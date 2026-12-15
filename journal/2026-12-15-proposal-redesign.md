@@ -28,3 +28,14 @@
     hairline; leftover stone and shadow classes replaced; studio logo visible in dark mode.
 - **Open questions for Nikos:** keep the narrow column, or move to dtptech's wide editorial grid?
   Keep one filled button ("Connect on LinkedIn") or make it a text link too?
+
+## Update: rebased onto master (after #32)
+
+- The branch now carries everything merged since the first round: the "Cut" mark, the paper
+  illustration, "I founded DTP Tech", the upgrades.
+- **Header:** the "Cut" mark stands alone in the header, the way the studio now shows its mark
+  (studio PR #4). It is inline (`src/components/BrandMark.tsx`, with its shapes in
+  `src/data/mark.json` from `tools/make-logo.py`), follows the text colour in both themes, is 28 px
+  (24 px on phones), and sits in a 44 by 44 px link named "Nikos Oikonomou, home". The name stays
+  in the page heading, the titles and the footer.
+- The before/after images were regenerated against the current site.
