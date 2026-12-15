@@ -74,7 +74,8 @@ export const Seo: React.FC<SeoProps> = ({
 
       {/* The site opens in light mode whatever the OS setting, so one colour. */}
       <meta name="theme-color" content="#fafaf9" />
-      <link rel="icon" href="/favicon.ico" sizes="16x16" />
+      <link rel="icon" href="/favicon.ico" sizes="48x48" />
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/site.webmanifest" />

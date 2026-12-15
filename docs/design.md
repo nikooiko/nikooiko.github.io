@@ -22,6 +22,22 @@ The language, as shipped on dtptech.studio (December 2026):
 - **Motion.** Subtle, eased (`cubic-bezier(.2,.7,.2,1)`), and none with `prefers-reduced-motion`.
 - **Quality bar.** WCAG 2.1 AA, no overflow at 320px, no third-party requests.
 
+## The mark: "Cut"
+
+Chosen by Nikos on 2026-12-15 (B7-sharp, after seven rounds in PR #26). An N and an O on the
+studio's 512 grid (live area 96 to 416), split by one slanted cut:
+
+- Left of the cut is only N: its left stem, its diagonal, and the top of its right stem. Right of
+  the cut is only O. The N's right stem is the O's left side, and the cut runs through it.
+- The N is square-cornered; the O is round (outer radius 62, stroke 60). The cut runs from
+  (230, 416) to (292, 96), 22 units wide.
+- `tools/make-logo.py` writes `static/favicon.svg` (ink tile, rounded) and `docs/brand/`:
+  `mark.svg` (paper on ink), `mark-light.svg` (ink on paper), `mark-ink.svg` and
+  `mark-paper.svg` (no tile, for the header) and `mark-maskable.svg`.
+  `tools/make-images.mjs` rasterises `favicon.ico` (16, 32, 48), the app icons and
+  `docs/brand/avatar-dark.png` and `avatar-light.png` (1024 px, for GitHub and social profiles).
+- At 16 px the cut softens to a grey line, but the mark still reads as NO.
+
 ## The studio's mark
 
 DTP Tech's mark is "One line" (studio decision 0006, approved by Nikos on 2026-12-15; it replaces

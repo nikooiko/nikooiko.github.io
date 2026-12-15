@@ -50,14 +50,25 @@ for (const [name, p] of Object.entries(pages)) {
   execFileSync("convert", [png, "-strip", "-quality", "86", join(out, "og", `${name}.jpg`)]);
   rmSync(png);
 }
+// Icons: the mark ("Cut", docs/design.md), drawn by tools/make-logo.py. Chromium rasterises each
+// size from the SVG, the same way a browser draws the favicon.
+const icon = async (svgRel, size, file) => {
+  await page.setViewportSize({ width: size, height: size });
+  const svg = Buffer.from(readFileSync(join(root, svgRel))).toString("base64");
+  await page.setContent(`<style>*{margin:0}img{display:block}</style><img width=${size} height=${size} src="data:image/svg+xml;base64,${svg}">`, { waitUntil: "load" });
+  await page.screenshot({ path: file, omitBackground: true });
+};
+const tmp = join(out, ".ico");
+mkdirSync(tmp, { recursive: true });
+for (const size of [16, 32, 48]) await icon("static/favicon.svg", size, join(tmp, `${size}.png`));
+await icon("docs/brand/mark.svg", 512, join(out, "icon-512.png"));
+await icon("docs/brand/mark.svg", 192, join(out, "icon-192.png"));
+await icon("docs/brand/mark.svg", 180, join(out, "apple-touch-icon.png"));
+await icon("docs/brand/mark-maskable.svg", 512, join(out, "icon-maskable-512.png"));
+// Avatars for GitHub and social profiles (in docs/brand, not deployed).
+await icon("docs/brand/mark.svg", 1024, join(root, "docs/brand/avatar-dark.png"));
+await icon("docs/brand/mark-light.svg", 1024, join(root, "docs/brand/avatar-light.png"));
 await browser.close();
-
-// Icons: Nikos's original 16x16 pixel "N" (static/favicon.ico, kept as is), scaled up with
-// nearest-neighbour so the larger sizes keep the same pixels. The Apple touch icon gets a white
-// background because iOS fills transparency with black.
-const im = (...a) => execFileSync("convert", a);
-const ico = `${join(out, "favicon.ico")}[0]`;
-im(ico, "-filter", "point", "-resize", "512x512", join(out, "icon-512.png"));
-im(ico, "-filter", "point", "-resize", "192x192", join(out, "icon-192.png"));
-im(ico, "-filter", "point", "-resize", "176x176", "-background", "white", "-gravity", "center", "-extent", "180x180", "-flatten", join(out, "apple-touch-icon.png"));
-console.log("Wrote static/og/*.jpg, icon-192.png, icon-512.png, apple-touch-icon.png (from static/favicon.ico)");
+execFileSync("convert", [16, 32, 48].map((s) => join(tmp, `${s}.png`)).concat(join(out, "favicon.ico")));
+rmSync(tmp, { recursive: true });
+console.log("Wrote static/og/*.jpg, favicon.ico, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, docs/brand/avatar-*.png");
