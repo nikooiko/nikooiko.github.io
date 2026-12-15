@@ -35,7 +35,7 @@ p{font-size:26px;line-height:1.35;color:#1b1a17;max-width:640px}
 .r{background:url(${data("src/images/me.jpeg", "image/jpeg")}) 50% 35%/cover;filter:saturate(.85)}
 </style></head><body>
 <div class="l"><div class="k">${kicker}</div><div><h1>${title}</h1><p style="margin-top:28px">${line}</p></div>
-<div class="f"><span>nikooiko.com</span><span>Volos, Greece</span></div></div>
+<div class="f"><span>nikooiko.com</span><span>Greece</span></div></div>
 <div class="r"></div></body></html>`;
 
 const icon = `<html><head><style>${fonts}

@@ -4,7 +4,7 @@ import { Article } from "@/lib/types";
 import { graphql, type HeadProps, type PageProps } from "gatsby";
 import { getImage } from "gatsby-plugin-image";
 import { Seo } from "@/components/Seo";
-import { absoluteUrl, personId, websiteId } from "@/lib/site";
+import { absoluteUrl, cleanUrl, personId, personRef, website, websiteId } from "@/lib/site";
 import * as React from "react";
 
 const ArticlesPage: React.FC<
@@ -53,6 +53,8 @@ export const Head = ({
     image="/og/articles.jpg"
     imageAlt="Articles by Nikos Oikonomou: backend engineering with Node.js and NestJS."
     jsonLd={[
+      website,
+      personRef,
       {
         "@type": "CollectionPage",
         "@id": absoluteUrl(location.pathname),
@@ -70,7 +72,7 @@ export const Head = ({
               item: {
                 "@type": "BlogPosting",
                 headline: article.title,
-                url: article.link,
+                url: cleanUrl(article.link),
                 datePublished: new Date(article.publishedAt).toISOString(),
                 image: article.imageURL || undefined,
                 keywords: article.categories.map((c) => c.name).join(", "),

@@ -12,6 +12,12 @@ export const social = {
 
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
 
+/**
+ * URL of a bundled asset for structured data. Webpack inlines small files as data: URIs,
+ * which are not valid in JSON-LD, so those are left out (undefined is dropped by JSON.stringify).
+ */
+export const assetUrl = (src: string) => (src.startsWith("data:") ? undefined : absoluteUrl(src));
+
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 
@@ -34,18 +40,12 @@ export const person = {
     name: "University of Thessaly",
     url: "https://uth.gr",
   },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Volos",
-    addressCountry: "GR",
-  },
+  // Only what the About page says. Location is left out until Nikos confirms it (BACKLOG).
   knowsAbout: [
-    "Distributed systems",
     "Backend engineering",
-    "Platform architecture",
+    "Distributed platforms",
     "Search and indexing",
-    "SEO and web performance",
-    "Event-driven architecture",
+    "SEO",
     "Kubernetes",
     "IoT",
     "Engineering leadership",
@@ -60,4 +60,18 @@ export const website = {
   name: siteName,
   inLanguage: "en",
   publisher: { "@id": personId },
+};
+
+/** Short Person node for pages other than About, so references resolve within each page's graph. */
+export const personRef = {
+  "@type": "Person",
+  "@id": personId,
+  name: person.name,
+  url: person.url,
+};
+
+/** Strips tracking query strings (e.g. Medium's ?source=rss...) from outside links. */
+export const cleanUrl = (link: string) => {
+  const u = new URL(link);
+  return u.origin + u.pathname;
 };

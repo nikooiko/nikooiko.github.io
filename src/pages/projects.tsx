@@ -10,7 +10,7 @@ import {
 } from "@/components/projects/StudioCard";
 import { type HeadProps, type PageProps } from "gatsby";
 import { Seo } from "@/components/Seo";
-import { absoluteUrl, personId, websiteId } from "@/lib/site";
+import { absoluteUrl, assetUrl, personId, personRef, website, websiteId } from "@/lib/site";
 import * as React from "react";
 import brandoorLogo from "../images/projects/brandoor.svg";
 import gsatelierLogo from "../images/projects/gsatelier.png";
@@ -146,7 +146,7 @@ const game = (g: GameProps, genre: string, platform?: string) => ({
   genre,
   ...(platform ? { gamePlatform: platform } : {}),
   ...(g.url ? { url: g.url } : {}),
-  image: absoluteUrl(g.image.src),
+  image: assetUrl(g.image.src),
   creativeWorkStatus: g.status,
   author: { "@id": studioId },
   publisher: { "@id": studioId },
@@ -160,12 +160,14 @@ export const Head = ({ location }: HeadProps) => (
     image="/og/projects.jpg"
     imageAlt="Projects by Nikos Oikonomou: the DTP Tech game studio and side projects."
     jsonLd={[
+      website,
+      personRef,
       {
         "@type": "Organization",
         "@id": studioId,
         name: studio.name,
         url: studio.url,
-        logo: absoluteUrl(studio.logo),
+        logo: assetUrl(studio.logo),
         description: "Independent game and technology studio in Greece.",
         member: { "@id": personId },
       },
@@ -187,7 +189,7 @@ export const Head = ({ location }: HeadProps) => (
               name: p.name,
               url: p.url,
               description: p.tagline,
-              image: absoluteUrl(p.logo),
+              image: assetUrl(p.logo),
               creator: { "@id": personId },
             })),
           ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),

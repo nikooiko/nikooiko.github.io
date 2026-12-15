@@ -29,6 +29,7 @@ const isFile = (f) => existsSync(f) && statSync(f).isFile();
 
 const SITE = "https://nikooiko.com";
 const seen = { title: new Map(), desc: new Map() };
+const canonicals = new Set();
 const metaContent = (head, key) =>
   (head.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`)) || [])[1];
 
@@ -91,15 +92,36 @@ for (const file of htmlFiles) {
 
   // Structured data must parse.
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(m[1]); } catch (e) { fail(rel, `invalid JSON-LD: ${e.message}`); }
+    let data;
+    try { data = JSON.parse(m[1]); } catch (e) { fail(rel, `invalid JSON-LD: ${e.message}`); continue; }
+    // Every link in structured data is an absolute https URL (no inlined data: URIs, no relative paths),
+    // and every {"@id": ...} reference points to a node defined in the same graph.
+    const defined = new Set(), refs = [];
+    const walk = (node, key) => {
+      if (Array.isArray(node)) return node.forEach((n) => walk(n, key));
+      if (typeof node === "string") {
+        if (["url", "image", "logo", "sameAs"].includes(key) && !node.startsWith("https://")) fail(rel, `JSON-LD ${key} is not an https URL: ${node.slice(0, 60)}`);
+        return;
+      }
+      if (!node || typeof node !== "object") return;
+      const keys = Object.keys(node);
+      if (node["@id"] && keys.length === 1) refs.push(node["@id"]);
+      else if (node["@id"]) defined.add(node["@id"]);
+      for (const k of keys) if (k !== "@id") walk(node[k], k);
+    };
+    walk(data);
+    for (const id of refs) if (!defined.has(id)) fail(rel, `JSON-LD references ${id} but does not define it`);
   }
+  if (!is404) canonicals.add(SITE + urlPath);
 }
 
 if (!existsSync(join(pub, "sitemap-index.xml"))) fail("public", "missing sitemap-index.xml");
 else {
   const sitemap = readFileSync(join(pub, "sitemap-0.xml"), "utf8");
-  if (/404/.test(sitemap)) fail("sitemap-0.xml", "lists a 404 page");
-  for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!m[1].startsWith(SITE + "/")) fail("sitemap-0.xml", `URL not on ${SITE}: ${m[1]}`);
+  // The sitemap lists exactly the indexable pages, with the same URLs as their canonicals.
+  const locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  for (const u of locs) if (!canonicals.has(u)) fail("sitemap-0.xml", `lists ${u}, which is not an indexable page`);
+  for (const u of canonicals) if (!locs.has(u)) fail("sitemap-0.xml", `missing ${u}`);
 }
 if (!isFile(join(pub, "robots.txt")) || !/Sitemap: https:\/\/nikooiko\.com\/sitemap-index\.xml/.test(readFileSync(join(pub, "robots.txt"), "utf8"))) fail("public", "robots.txt missing or without the sitemap");
 for (const f of ["favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) if (!isFile(join(pub, f))) fail("public", `missing ${f}`);

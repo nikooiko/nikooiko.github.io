@@ -37,9 +37,9 @@
       άλλους που θες να συνδέονται με το όνομά σου (X/Twitter, Bluesky, Mastodon, Instagram, Steam, itch.io);
 - [ ] (2026-12-15) **Βάλε το `https://nikooiko.com` ως website** στα προφίλ σου σε LinkedIn, GitHub και
       Medium. Βοηθάει το Google να συνδέσει τα προφίλ με το site (στο GitHub και στο Medium επιβεβαιώνει και τα `rel="me"`).
-- [ ] (2026-12-15) **Δημόσια στοιχεία στα structured data: ΟΚ;** Δηλώνω τοποθεσία "Volos, Greece" (υπάρχει
-      ήδη στο CV.pdf που κατεβαίνει από το site) και jobTitle "VP of Engineering". Θες και δημόσιο
-      email; (τώρα δεν δείχνω κανένα)
+- [ ] (2026-12-15) **Δημόσια στοιχεία στα structured data: ΟΚ;** Δηλώνω jobTitle "VP of Engineering". Την
+      τοποθεσία (Volos) την έβγαλα μέχρι να μου πεις: θες να φαίνεται στη σελίδα About και στα
+      structured data; (υπάρχει ήδη στο CV.pdf). Θες και δημόσιο email; (τώρα δεν δείχνω κανένα)
 
 ## Done
 

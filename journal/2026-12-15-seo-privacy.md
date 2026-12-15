@@ -27,3 +27,14 @@
   identical to before by eye. Lesson: always look at the screenshots; smoke does not catch layout.
 - **Follow-ups (BACKLOG):** Search Console and Bing, a larger photo, other profiles, website field on
   profiles, confirm public facts.
+- **Review:** content reviewer had no blockers; QA/SEO reviewer found two. Fixed:
+  - Small images were inlined by webpack as `data:` URIs inside JSON-LD `image`; `assetUrl()` now
+    drops them, and `check.mjs` rejects any non-https `url`/`image`/`logo`/`sameAs`.
+  - `@id` references with no node on the page (Google does not resolve across pages): Articles and
+    Projects now carry a short `Person` and the `WebSite` node; `check.mjs` fails on dangling refs.
+  - Also: sitemap must equal the set of canonical URLs, home title carries the role, no share tags
+    on noindex pages, one theme colour, tracking query stripped from article URLs, location left out
+    of structured data and the share image until Nikos confirms it, `knowsAbout` trimmed to what the
+    page says, footer year no longer causes a hydration warning, privacy wording.
+  - Left for later: unused `ui/avatar.tsx` and its dependency (with the deps chain), Rich Results
+    Test after deploy (VideoGame may be reported as a Software App without offers: expected).
