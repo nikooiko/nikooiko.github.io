@@ -13,3 +13,5 @@
 - **Round 2:** Nikos chose Bowed N and asked about combining N and O (Nikolaos Oikonomou).
   I built three NO versions from Bowed N: a ligature, a nested o ("№") and side by side. I
   recommended the ligature. The N laid over an O read as Ø, so it was dropped.
+- **Round 3:** the studio moved to One line. The NO ligature can already be traced in one line.
+  Literal stroke versions spiked at the N's sharp joins, so the filled shapes stay.

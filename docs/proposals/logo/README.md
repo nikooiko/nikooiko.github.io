@@ -56,3 +56,13 @@ Nikos chose Bowed N and asked whether the mark could combine N and O. These are 
 
 Every NO version can also be read as the English word "no". That matters most for (d), less for
 the ligature (e).
+
+## Round 3: the studio moved to "One line" (`one-line.png`)
+
+The studio replaced One stem with One line (studio decision 0006): T, D and P drawn in one stroke
+without lifting the pen. I checked whether this mark should follow.
+
+- The **NO ligature (e)** already is one line: up the N's stem, the bowed diagonal down, up the
+  shared stem, round the O and back to the stem. It follows the studio's new principle as it is.
+- Drawing it literally as a 56-unit stroke (`ol-*`) puts spikes or bevels at the N's sharp turns,
+  and the round-O variant reads as "lo". The filled versions stay.
