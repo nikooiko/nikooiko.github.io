@@ -4,7 +4,7 @@ import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import { Download } from "lucide-react";
 import { careerStart, yearsOfExperience } from "@/lib/career";
 import * as React from "react";
-import Me from "../../images/me.jpeg";
+import Me from "../../images/nikos.webp";
 
 export const PersonalDetailsSection: React.FC = () => {
   return (
@@ -12,7 +12,7 @@ export const PersonalDetailsSection: React.FC = () => {
       <div className="flex flex-col justify-center w-fit h-fit shrink-0">
         <img
           src={Me}
-          alt="Nikos Oikonomou"
+          alt="Paper illustration of Nikos Oikonomou"
           width={144}
           height={144}
           className="h-36 w-36 shrink-0 rounded-full object-cover"
