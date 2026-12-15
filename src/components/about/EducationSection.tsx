@@ -8,6 +8,7 @@ const education: TimelineEntryProps[] = [
     logo: (
       <StaticImage
         src="../../images/ece_uth_logo.png"
+        loading="eager"
         alt="ece_uth"
         className="rounded-full"
         width={48}

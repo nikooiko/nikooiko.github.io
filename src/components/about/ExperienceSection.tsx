@@ -651,11 +651,13 @@ export const ExperienceSection: React.FC = () => {
     <section className="px-4 mt-10 sm:mt-14 max-w-2xl">
       <div className="flex flex-row justify-between items-center">
         <h2 className="text-3xl sm:text-4xl py-2">Work Experience</h2>
-        <OrderByButton
-          onOrderChange={(order) => {
-            setExperienceOrder(order);
-          }}
-        />
+        <div className="print:hidden">
+          <OrderByButton
+            onOrderChange={(order) => {
+              setExperienceOrder(order);
+            }}
+          />
+        </div>
       </div>
       <ol className={"relative border-s border-border ml-4 pr-4 sm:pr-0"}>
         {finalExperience.map((e, i) => (

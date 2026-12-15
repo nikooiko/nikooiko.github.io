@@ -129,7 +129,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
       {rest.length > 0 && (
         <button
           onClick={() => setExpanded((v) => !v)}
-          className="mt-3 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="print:hidden mt-3 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           {expanded ? (
             <>

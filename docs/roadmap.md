@@ -17,7 +17,6 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - Experience copy: fewer bold/underlined fragments, outcome-first bullets matching the CV.
 - Skills section derived from the CV stacks.
 - Articles: reading time, category filter.
-- Print stylesheet for the About page.
 - README refresh.
 
 ## Done
@@ -39,3 +38,4 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - `gatsby-plugin-react-svg` removed; flags are plain images, no critical audit finding left (#34).
 - Travel map out of the Tab order: 19 Tab presses to the first flag instead of more than 80 (#39).
 - Durations, years and the footer year follow the visitor's clock after mount, with no hydration mismatch (#40).
+- Print styles: black on white A4, no navigation or buttons, full width; the CV prints on 2 pages (#42).

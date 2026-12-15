@@ -23,7 +23,7 @@ export const Layout: React.FC<{
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <header className="w-full max-w-2xl px-4 py-2 sm:pt-4 flex items-center gap-x-3 sm:gap-x-6 border-b border-border">
+          <header className="print:hidden w-full max-w-2xl px-4 py-2 sm:pt-4 flex items-center gap-x-3 sm:gap-x-6 border-b border-border">
             <Link
               to="/"
               aria-label="Nikos Oikonomou, home"
@@ -60,7 +60,7 @@ export const Layout: React.FC<{
           <div className="flex-1 w-full flex flex-col items-center">
             {children}
           </div>
-          <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
+          <footer className="print:hidden w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
             <span>
               © <span>{now.getFullYear()}</span>{" "}
               Nikos Oikonomou ·{" "}
