@@ -67,7 +67,7 @@ export const PersonalDetailsSection: React.FC = () => {
           Nikos Oikonomou
         </h1>
         <p>
-          <b>VP of Engineering</b> at Kariera Group and a software engineer with{" "}
+          I'm a software engineer and an engineering leader. I've spent{" "}
           {/* Computed from the experience dates; check.mjs verifies it. */}
           <span
             data-career-start={careerStart.toISOString().slice(0, 10)}
@@ -75,14 +75,18 @@ export const PersonalDetailsSection: React.FC = () => {
           >
             {`${yearsOfExperience()}+ years`}
           </span>{" "}
-          building scalable <b>backend systems</b> and{" "}
-          <b>distributed platforms</b>. At Kariera Group I focus on technical
-          strategy and team excellence, and I'm passionate about <b>IoT</b> and{" "}
-          <b>cloud infrastructure</b>. Outside work, I make games at{" "}
+          building backend systems and distributed platforms that have to
+          scale, and I still think architecture first. Over time my work grew
+          from the systems to the people around them: shaping technical
+          direction and building teams that do their best work.
+        </p>
+        <p>
+          I'm happiest when I'm making something, following an idea until it
+          becomes a real product. That's why I founded{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech Studio
           </Link>
-          , which I founded.
+          , where I make independent games.
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
