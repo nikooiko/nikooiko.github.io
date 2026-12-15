@@ -1,5 +1,5 @@
 // Browser checks on the built site (public/): accessibility (axe, WCAG 2.1 AA), no horizontal
-// overflow, no cookies, no requests to other hosts, no console or script errors, in light and dark.
+// overflow, a one-row header, the stored theme applied, no cookies, no requests to other hosts, no console or script errors, in light and dark.
 // Usage: npm run build && npm run smoke
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -54,6 +54,19 @@ for (const path of pages) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 0) errors.push(`${where}: page is ${overflow}px wider than the screen`);
 
+      // The stored theme is applied once React has hydrated (catches a page that stops hydrating).
+      const dark = await page.evaluate(() => document.documentElement.classList.contains("dark"));
+      if (dark !== (theme === "dark")) errors.push(`${where}: stored theme "${theme}" was not applied`);
+
+      // The header stays on one row: mark, nav and theme button share a vertical centre.
+      const rows = await page.evaluate(() =>
+        [...(document.querySelector("header")?.children ?? [])]
+          .map((el) => el.getBoundingClientRect())
+          .filter((r) => r.width > 0 && r.height > 0)
+          .map((r) => Math.round(r.top + r.height / 2))
+      );
+      if (rows.length && Math.max(...rows) - Math.min(...rows) > 6) errors.push(`${where}: header wraps onto more than one row`);
+
       if (width === 390 || width === 1280) {
         await page.addScriptTag({ content: axeSource });
         const violations = await page.evaluate(async () =>
@@ -79,4 +92,4 @@ if (unique.length) {
   console.error(`✗ ${unique.length} problem(s):\n` + unique.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ ${pages.length} pages, ${themes.length} themes, ${widths.join("/")}px: no a11y violations, overflow, cookies, outside requests or errors`);
+console.log(`✓ ${pages.length} pages, ${themes.length} themes, ${widths.join("/")}px: no a11y violations, overflow, header wrap, cookies, outside requests or errors; theme applied`);
