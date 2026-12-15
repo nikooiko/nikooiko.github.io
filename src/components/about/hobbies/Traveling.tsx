@@ -91,7 +91,7 @@ const WorldMap: React.FC<WorldMapProps> = ({ selected = null, onSelect }) => {
   const [hovered, setHovered] = React.useState<string | null>(null);
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full" aria-hidden="true">
       <ComposableMap
         projectionConfig={{ rotate: [-10, 0, 0], scale: 147 }}
         width={800}
@@ -117,6 +117,8 @@ const WorldMap: React.FC<WorldMapProps> = ({ selected = null, onSelect }) => {
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
+                  // The flag buttons below are the keyboard and screen reader way in.
+                  tabIndex={-1}
                   fill={fill}
                   stroke="hsl(var(--background))"
                   strokeWidth={0.5}
