@@ -8,14 +8,6 @@
 
 ## Ανοιχτά
 
-- [ ] (2026-12-15) **Δες την πρόταση για νέο design (PR #20).** Το site στο ύφος του
-      dtptech.studio (χαρτί/μελάνι, Newsreader, λεπτές γραμμές). Έχει εικόνες πριν/μετά μέσα στο PR.
-      Απάντησε στο PR: ναι, όχι ή τι να αλλάξει (και στις 3 ερωτήσεις στο τέλος).
-      https://github.com/nikooiko/nikooiko.github.io/pull/20
-- [ ] (2026-12-15) **Δες την πρόταση για νέα δομή περιεχομένου (PR #21).** Home με "Now" και
-      τελευταία άρθρα, ξεχωριστή σελίδα /cv/ με όλο το βιογραφικό, μενού Home, CV, Projects,
-      Writing. Εικόνες πριν/μετά μέσα στο PR. Απάντησε στο PR.
-      https://github.com/nikooiko/nikooiko.github.io/pull/21
 - [ ] (2026-12-15) **Google Search Console και Bing (10 λεπτά, σημαντικό για SEO).** Πρόσθεσε το
       `nikooiko.com` στο https://search.google.com/search-console (επιλογή "Domain", επιβεβαίωση με
       DNS TXT record στον registrar σου) και κάνε submit το `https://nikooiko.com/sitemap-index.xml`.
@@ -32,6 +24,9 @@
 
 ## Done
 
+- [x] (2026-12-15) **Πρόταση για νέο design (PR #20).** Εγκρίθηκε, με το όνομα σε μία φωνή
+      (χωρίς italic στο επώνυμο) και το "Cut" στο header. Έγινε merge.
+- [x] (2026-12-15) **Πρόταση για νέα δομή περιεχομένου (PR #21).** Εγκρίθηκε, έγινε merge.
 - [x] (2026-12-15) **Φωτογραφία.** Μπήκε η εικονογράφηση από το dtptech.studio (887x887) στη
       σελίδα About, στις εικόνες κοινοποίησης και στα structured data.
 - [x] (2026-12-15) **Πρόσβαση στο `mycv`.** Υπάρχει. Το CV.md γράφει ακόμα "9+" και "Principal

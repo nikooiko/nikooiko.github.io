@@ -51,9 +51,9 @@ so visitors never load anything from Medium. `articles.tsx` queries it with a pa
 
 ### Image imports
 
-SVGs ending in `.inline.svg` are inlined as React components (`gatsby-plugin-react-svg`); other
-image imports (`.png`, `.jpg`, `.webp`, `.svg`) resolve to URLs, declared in
-`src/types/images.d.ts`. Flags are in `src/images/countries/`, tech logos in
+Image imports (`.png`, `.jpg`, `.webp`, `.svg`) resolve to URLs, declared in
+`src/types/images.d.ts`; render them with `<img>`. Inline SVG that needs `currentColor` is
+written as a component (see `BrandMark.tsx`). Flags are in `src/images/countries/`, tech logos in
 `src/images/technologies/`, project art in `src/images/projects/`.
 
 ### Deployment

@@ -6,7 +6,6 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 ## Next
 
 1. **CV sync pass** against `mycv/CV.md` (docs/cv-sync.md).
-2. Replace `gatsby-plugin-react-svg` (see Later).
 
 ## Later
 
@@ -14,9 +13,9 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
   re-renders when the month changes after a build (hydration mismatch). Compute after mount.
 - Travel map: 177 country paths are keyboard tab stops with no focus style and no action; set
   `tabIndex={-1}` (the flag buttons already cover keyboard use).
-- Replace `gatsby-plugin-react-svg` (its loader breaks with React's automatic JSX runtime, and its
-  `svg-react-loader` carries the one critical `npm audit` finding), then switch to the automatic
-  runtime. Next up.
+- React's automatic JSX runtime: tried with the SVG plugin removal (#34); the build passes but the
+  pages stop hydrating (the dark theme never applies, and smoke did not notice). Find the cause,
+  and teach smoke to check that the stored theme is applied.
 - Framework: Gatsby 5 supports Node up to 24, while Node 26 is the current LTS. Decide before Node 24
   leaves support (April 2028) whether to stay, or move to Astro or Next.js static export.
 - Experience copy: fewer bold/underlined fragments, outcome-first bullets matching the CV.
@@ -41,3 +40,4 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - Redesign in the dtptech.studio language, with the "Cut" mark in the header (#20).
 - Information architecture: Home with Now and latest articles, a /cv/ page, Home, CV, Projects,
   Articles navigation (#21).
+- `gatsby-plugin-react-svg` removed; flags are plain images, no critical audit finding left (#34).
