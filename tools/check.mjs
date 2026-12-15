@@ -18,8 +18,14 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); 
 const files = walk(pub);
 const htmlFiles = files.filter((f) => f.endsWith(".html") && !/^(dev-404-page|_gatsby)/.test(relative(pub, f)));
 
-const visibleText = (html) =>
-  html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+// Text an agent is responsible for: everything except non-JSON-LD scripts, styles and third-party
+// content (Medium article text, marked data-external-content), which is shown verbatim.
+const ownText = (html) =>
+  html
+    .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g, "")
+    .replace(/<style[\s\S]*?<\/style>/g, "")
+    .replace(/<(article|section|div)\b[^>]*data-external-content[^>]*>[\s\S]*?<\/\1>/g, "");
+const isFile = (f) => existsSync(f) && statSync(f).isFile();
 
 for (const file of htmlFiles) {
   const rel = relative(pub, file);
@@ -33,13 +39,17 @@ for (const file of htmlFiles) {
   if (!rel.startsWith("404") && (!desc || desc.length < 50 || desc.length > 170)) fail(rel, `meta description should be 50 to 170 characters (is ${desc?.length ?? 0})`);
 
   // Writing rules (AGENTS.md): no em dashes in anything a visitor reads, metadata included.
-  if (/—|&mdash;|&#8212;/.test(visibleText(html)) || /content="[^"]*—/.test(head)) fail(rel, "contains an em dash (—)");
+  if (/—|&mdash;|&#8212;|&#x2014;/i.test(ownText(html))) fail(rel, "contains an em dash (—)");
 
   // Privacy: no trackers, analytics or third-party embeds.
   if (/googletagmanager|google-analytics|gtag\(|fbq\(|hotjar|plausible|clarity\.ms|segment\.com/i.test(html)) fail(rel, "contains tracking code");
 
   // Images need alt text.
-  for (const tag of html.match(/<img\b[^>]*>/g) || []) if (!/\salt="/.test(tag)) fail(rel, `image without alt: ${tag.slice(0, 80)}`);
+  for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+    if (!/\salt="/.test(tag)) fail(rel, `image without alt: ${tag.slice(0, 80)}`);
+    const src = (tag.match(/\ssrc="(\/[^"]+)"/) || [])[1];
+    if (src && !src.startsWith("//") && !isFile(join(pub, decodeURIComponent(src.split("?")[0])))) fail(rel, `image file missing: ${src}`);
+  }
 
   // External links opened in a new tab must not leak window.opener.
   for (const tag of html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || []) if (!/rel="[^"]*noopener/.test(tag)) fail(rel, `target=_blank without rel=noopener: ${tag.slice(0, 100)}`);
@@ -50,7 +60,7 @@ for (const file of htmlFiles) {
     if (p.startsWith("//")) continue;
     let f = join(pub, decodeURIComponent(p));
     if (p.endsWith("/")) f = join(f, "index.html");
-    if (!existsSync(f) && !existsSync(f + ".html") && !existsSync(join(f, "index.html"))) fail(rel, `broken internal link: ${p}`);
+    if (!isFile(f) && !isFile(f + ".html") && !isFile(join(f, "index.html"))) fail(rel, `broken internal link: ${p}`);
   }
 
   // Structured data must parse.

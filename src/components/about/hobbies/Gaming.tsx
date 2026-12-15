@@ -1,3 +1,4 @@
+import { Link } from "gatsby";
 import {
   BuildingIcon,
   ClockIcon,
@@ -39,10 +40,10 @@ export const Gaming: React.FC = () => {
       </div>
       <p className="text-sm text-muted-foreground mt-1 px-1">
         Passionate about challenging RPGs and immersive storytelling
-        experiences. Now also making games of my own at{" "}
-        <a href="/projects/" className="underline hover:text-primary">
+        experiences. Now also making games at{" "}
+        <Link to="/projects/#studio" className="underline hover:text-primary">
           DTP Tech
-        </a>
+        </Link>
         .
       </p>
       <div className="grid grid-cols-2 gap-2 px-1 mt-2 text-sm">

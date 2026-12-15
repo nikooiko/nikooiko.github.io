@@ -19,3 +19,12 @@
   unless `NODE_USE_ENV_PROXY=1`; without it, Articles fell back to hotlinking Medium images
   (a privacy leak, now caught by the smoke test). `nikooiko/mycv` is not readable yet (BACKLOG).
 - **Follow-ups:** dependency upgrades, SEO, privacy page, design and IA proposals (docs/roadmap.md).
+- **Review:** qa-reviewer (no blockers, 11 nits) and content-reviewer (1 blocker: the Articles
+  meta description claimed topics the articles do not cover). Applied: accurate meta descriptions,
+  neutral DTP Tech wording until Nikos answers, heading order on the studio card, smaller
+  Shuttered Hearth image (960px) in a 16:9 frame, Gatsby `Link` for internal links, `#studio`
+  anchor, article images never hotlink Medium (placeholder instead), em dash check covers
+  attributes and JSON-LD but not Medium text (`data-external-content`), image files must exist,
+  directory links no longer pass as resolved, smoke reports failed requests and broken lazy
+  images, page list comes from the sitemap, clearer skill and reviewer instructions, branch
+  protection asked in BACKLOG.

@@ -2,10 +2,9 @@
 // share of changed pixels per screenshot. Usage: node tools/visual-diff.mjs <before> <after> <diffOut> [maxPercent]
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const { PNG } = require("pngjs");
-const pixelmatch = require("pixelmatch").default ?? require("pixelmatch");
+import pngjs from "pngjs";
+import pixelmatch from "pixelmatch";
+const { PNG } = pngjs;
 
 const [before, after, out = "screens-diff", max = "0.5"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -23,6 +22,9 @@ for (const f of readdirSync(before).filter((f) => f.endsWith(".png"))) {
   worst = Math.max(worst, pct);
   if (n) writeFileSync(join(out, f), PNG.sync.write(diff));
   console.log(`${pct.toFixed(3).padStart(8)}%  ${f}`);
+}
+for (const f of readdirSync(after).filter((f) => f.endsWith(".png"))) {
+  try { readFileSync(join(before, f)); } catch { console.log(`${f}: new in after`); }
 }
 console.log(`worst: ${worst.toFixed(3)}%`);
 process.exit(worst > Number(max) ? 1 : 0);

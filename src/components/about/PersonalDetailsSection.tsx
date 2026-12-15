@@ -1,3 +1,4 @@
+import { Link } from "gatsby";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Download, Github, Linkedin } from "lucide-react";
@@ -63,11 +64,11 @@ export const PersonalDetailsSection: React.FC = () => {
           <b>backend systems</b> and <b>distributed platforms</b>. Passionate
           about <b>IoT</b> and <b>cloud infrastructure</b>. Currently VP of
           Engineering at Kariera Group, focused on technical strategy and team
-          excellence. On the side I run{" "}
-          <a href="/projects/" className="underline hover:text-primary">
+          excellence. I also run{" "}
+          <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech
-          </a>
-          , an independent studio making original games.
+          </Link>
+          , an independent game studio.
         </p>
         <div className="flex flex-col sm:flex-row gap-2 mt-2">
           <Button asChild>

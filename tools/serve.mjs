@@ -27,5 +27,10 @@ export function serve() {
   return { server, base: `http://localhost:${server.address().port}` };
 }
 
-// Pages every tool covers. Add new pages here.
-export const pages = ["/", "/articles/", "/projects/", "/this-page-does-not-exist/"];
+// Pages every tool covers: everything in the sitemap, plus a missing page to exercise the 404.
+export function pagesFromSitemap() {
+  const xml = readFileSync(join(publicDir, "sitemap-0.xml"), "utf8");
+  const paths = [...xml.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  return [...new Set(paths)].sort();
+}
+export const pages = existsSync(publicDir) ? [...pagesFromSitemap(), "/this-page-does-not-exist/"] : [];

@@ -19,9 +19,9 @@ The About page is a CV. It has to say what the real CV says.
 | --- | --- | --- | --- |
 | Years of experience | "10+ years" (bio) | "9+ years" (summary) | Asked in BACKLOG |
 | Headline title | "Software Engineer", currently VP of Engineering | "Principal Software Engineer, Distributed Systems & Platform Architecture" | Asked in BACKLOG |
-| Kariera Group roles | Four roles with dates: Senior Backend Engineer (Jan 2022), Tech Lead (Jul 2022), Principal Engineer (Nov 2023), VP of Engineering (Jan 2025) | One entry "Principal Software Engineer / VP of Engineering, Jan 2022 to Present", progression described in prose | Compatible (site has more detail). Keep unless the CV says otherwise |
-| Centaur Analytics roles | Intern (Jul 2016), Software Engineer (Sep 2016), Senior Software Engineer (Sep 2018), Director of Engineering (Mar 2021 to Jan 2022) | "Senior Software Engineer / Engineering Leadership, Jul 2016 to Jan 2022", progression in prose | Compatible |
+| Kariera Group roles | Four roles with dates: Senior Backend Engineer (Jan 2022), Tech Lead (Jul 2022), Principal Engineer (Nov 2023), VP of Engineering (Jan 2025) | One entry "Principal Software Engineer / VP of Engineering, Jan 2022 to Present", progression described in prose | Compatible (site has more detail). Note: the CV says "Progressed from Senior Software Engineer", the site's first role is "Senior Backend Engineer". Keep unless the CV says otherwise |
+| Centaur Analytics roles | Intern (Jul 2016), Software Engineer (Sep 2016), Senior Software Engineer (Sep 2018), Director of Engineering (Mar 2021 to Jan 2022) | "Senior Software Engineer / Engineering Leadership, Jul 2016 to Jan 2022", progression in prose | Compatible. Note: the CV says "Progressed from Software Engineer", the site starts at "Software Engineer Intern" (Jul 2016) |
 | Kariera stack | NodeJS, NestJS, PostgreSQL, NextJS, Kafka, Elastic, Kubernetes | Adds TypeScript, React, Tailwind, Redis, Azure (AKS), ArgoCD | Site may add these later; no conflict |
-| Centaur stack | NodeJS, Loopback, MongoDB, AngularJS, Kubernetes, ZephyrOS | Adds RabbitMQ, AWS, GitLab CI, C | No conflict |
+| Centaur stack | NodeJS, Loopback, MongoDB, AngularJS, Kubernetes, ZephyrOS | Adds JavaScript, RabbitMQ, AWS, GitLab CI, C | No conflict |
 | SEO and frontend architecture work at Kariera | Not mentioned | Prominent in CV | Candidate addition, wording from the CV |
 | DTP Tech | On the site (Projects, bio) | Not in CV.pdf | Owner to decide whether the CV gets it |

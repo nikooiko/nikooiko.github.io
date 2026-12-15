@@ -10,7 +10,8 @@ not from the code alone.
 1. Read docs/design.md (the language comes from dtptech.studio) and AGENTS.md.
 2. Build (`NODE_USE_ENV_PROXY=1 npm run build`) and take screenshots of the branch:
    `CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/screens.mjs /tmp/after`. If the PR changes
-   the look of existing pages, also take them on master (`git stash` or a worktree) into
+   the look of existing pages, also take them on master, from a worktree of `origin/master`
+   (`git worktree add /tmp/master-wt origin/master`, copy `node_modules`, build there), into
    `/tmp/before`. Open the PNGs with the Read tool and look at them: desktop and mobile, light and dark.
 3. Judge:
    - Hierarchy: is the most important thing on each page the most prominent?

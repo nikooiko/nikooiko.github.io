@@ -22,7 +22,8 @@ Work moves in small increments. One concern per pull request.
 1. **Pick** the next item from [docs/roadmap.md](docs/roadmap.md) (or the task you were given).
 2. **Branch** from `master`: `claude/<short-topic>`.
 3. **Build it**, keeping the diff small and focused.
-4. **QA locally**: `npm run qa` (typecheck, build, static checks, browser smoke tests).
+4. **QA locally**: `npm run qa` (typecheck, build, static checks, browser smoke tests; in Claude
+   cloud sessions `NODE_USE_ENV_PROXY=1 CHROMIUM_PATH=/opt/pw-browsers/chromium npm run qa`).
    For visual changes also take before/after screenshots (`node tools/screens.mjs <dir>`) and,
    for refactors and upgrades that should not change the look, compare them with
    `node tools/visual-diff.mjs before after diff`.
@@ -82,7 +83,8 @@ Everything merges on its own **except**:
   with best practices, no horizontal overflow, no cookies, no requests to other hosts, no console
   errors or failed requests.
 
-When you add a page, add it to `pages` in `tools/serve.mjs`.
+The tools cover every page in the sitemap automatically. Medium article text is shown verbatim
+and marked `data-external-content`; the writing rules do not apply to it.
 
 ### Privacy
 

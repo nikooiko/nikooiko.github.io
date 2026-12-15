@@ -43,11 +43,11 @@ jobs:
         run: npm run smoke
 
       - name: Screenshots
-        if: always()
+        if: ${{ !cancelled() && hashFiles('public/index.html') != '' }}
         run: node tools/screens.mjs screens
 
       - name: Upload screenshots
-        if: always()
+        if: ${{ !cancelled() && hashFiles('screens/*.png') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: screenshots

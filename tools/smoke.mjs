@@ -37,7 +37,19 @@ for (const path of pages) {
       });
       page.on("pageerror", (e) => errors.push(`${where}: script error: ${e.message}`));
 
+      page.on("requestfailed", (r) => errors.push(`${where}: request failed: ${r.url()} (${r.failure()?.errorText})`));
+
       await page.goto(base + path, { waitUntil: "networkidle" });
+      // Load lazy images too, then make sure every image actually decoded.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
+      const broken = await page.evaluate(() =>
+        [...document.images].filter((i) => i.loading !== "lazy" || i.getBoundingClientRect().height > 0).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src)
+      );
+      for (const b of broken) errors.push(`${where}: image did not load: ${b}`);
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 0) errors.push(`${where}: page is ${overflow}px wider than the screen`);

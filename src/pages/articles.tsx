@@ -46,7 +46,7 @@ export const Head = () => (
     <title>Articles by Nikos Oikonomou</title>
     <meta
       name="description"
-      content="Articles by Nikos Oikonomou on backend engineering with Node.js and NestJS, web development, engineering leadership and building products."
+      content="Articles by Nikos Oikonomou on backend engineering with Node.js and NestJS: security, Elasticsearch, Redis, logging and monitoring."
     />
   </>
 );

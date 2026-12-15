@@ -17,10 +17,15 @@
       [docs/cv-sync.md](docs/cv-sync.md).
 - [ ] (2026-12-15) **Κύριος τίτλος: "VP of Engineering" ή "Principal Software Engineer";** Το CV.pdf
       έχει headline "Principal Software Engineer, Distributed Systems & Platform Architecture",
-      ενώ το site σε παρουσιάζει ως VP of Engineering. Ποιο θέλεις να βγαίνει πρώτο (και στο Google);
-- [ ] (2026-12-15) **Διατύπωση για το DTP Tech.** Στο site γράφω "My independent studio" και "I lead
-      technical and creative direction". Θες να αναφέρεται η Chrisa (π.χ. "co-founded with Chrisa")
-      ή κάποιος τίτλος (Founder, Co-founder);
+      ενώ το site γράφει "Software Engineer" στο bio και "VP of Engineering" ως τρέχουσα θέση (το meta description της αρχικής αναφέρει και τα δύο). Ποιο θέλεις να βγαίνει πρώτο (και στο Google);
+- [ ] (2026-12-15) **Διατύπωση για το DTP Tech.** Στο site γράφω "An independent studio in Greece that I run
+      with Chrisa" και "I also run DTP Tech" στο bio. Είναι σωστό; Θες κάποιο τίτλο (Founder,
+      Co-founder) ή άλλη διατύπωση; Επίσης: το Shuttered Hearth το δείχνω "In development" όπως
+      είπες, αν και το dtptech.studio δεν του βάζει status.
+- [ ] (2026-12-15) **Προστασία του `master` (2 λεπτά, προαιρετικό αλλά συνιστάται).** Οι agents
+      κάνουν merge μόνο με πράσινο CI, αλλά το GitHub δεν το επιβάλλει. Πώς: Settings > Branches >
+      Add rule για `master` > "Require status checks to pass" > επίλεξε "Build and QA". Προαιρετικά
+      και Settings > General > "Automatically delete head branches".
 
 ## Done
 
