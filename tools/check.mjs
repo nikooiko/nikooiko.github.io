@@ -68,6 +68,30 @@ for (const file of htmlFiles) {
   // Writing rules (AGENTS.md): no em dashes in anything a visitor reads, metadata included.
   if (/—|&mdash;|&#8212;|&#x2014;/i.test(ownText(html))) fail(rel, "contains an em dash (—)");
 
+  // Dates and numbers: "N+ years" is computed from the first role's start date (src/lib/career.ts)
+  // and must still be right today, so a stale build fails here.
+  for (const m of html.matchAll(
+    /data-career-start="(\d{4}-\d{2}-\d{2})"[^>]*>(\d+)\+ years/g,
+  )) {
+    const start = new Date(m[1] + "T00:00:00Z"),
+      now = new Date();
+    let years = now.getUTCFullYear() - start.getUTCFullYear();
+    const anniversary = new Date(start);
+    anniversary.setUTCFullYear(now.getUTCFullYear());
+    if (now < anniversary) years -= 1;
+    if (Number(m[2]) !== years)
+      fail(rel, `says ${m[2]}+ years, but ${m[1]} is ${years} years ago`);
+  }
+  if (
+    /\d+\+ years/.test(
+      ownText(html).replace(/data-career-start="[^"]*"[^>]*>\d+\+ years/g, ""),
+    )
+  )
+    fail(
+      rel,
+      '"N+ years" typed by hand: compute it from the experience dates (src/lib/career.ts)',
+    );
+
   // Privacy: no trackers, analytics or third-party embeds.
   if (/googletagmanager|google-analytics|gtag\(|fbq\(|hotjar|plausible|clarity\.ms|segment\.com/i.test(html)) fail(rel, "contains tracking code");
 

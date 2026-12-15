@@ -18,6 +18,9 @@ more than style.
 5. Writing rules: no em dashes; English; specific, plain, first person on personal pages; no
    buzzword stacks; consistent names (DTP Tech, Shuttered Hearth, REMANENCE in capitals).
 6. Metadata copy (titles, descriptions, Open Graph, JSON-LD) must match the visible page.
+7. Numbers that depend on time (years of experience, durations, "since") must follow from the
+   experience dates in `src/components/about/ExperienceSection.tsx` (see AGENTS.md, "Dates and
+   numbers"). A typed number that the dates do not support is **blocking**.
 
 Answer with findings: file:line, the sentence, the problem, the source (CV line or URL), the
 suggested wording. Mark **blocking** or **nit**. Say "No findings" if the copy is accurate.

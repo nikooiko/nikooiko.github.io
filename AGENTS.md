@@ -67,6 +67,16 @@ Everything merges on its own **except**:
   Record each known difference in [docs/cv-sync.md](docs/cv-sync.md) and ask in BACKLOG.
 - When the CV changes, update `static/CV.pdf` and the About page in the same PR.
 
+### Dates and numbers
+
+- The experience dates in `src/components/about/ExperienceSection.tsx` are fixed facts. Anything
+  that depends on time is computed from them, never typed: years of experience come from
+  `src/lib/career.ts` (first professional role, Software Engineer at Centaur Analytics, September
+  2016; internships do not count), and role durations from the timeline itself.
+- `tools/check.mjs` fails if "N+ years" is typed by hand or no longer matches today. The deploy
+  workflow rebuilds the site monthly so the live numbers stay current.
+- Nikos's current title is **VP of Engineering** (Kariera Group). It leads wherever a title is shown.
+
 ### Design
 
 - Follow [docs/design.md](docs/design.md). When dtptech.studio changes its design, this site
