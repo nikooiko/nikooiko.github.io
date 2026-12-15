@@ -14,7 +14,7 @@ const NotFoundPage: React.FC<PageProps> = ({ location }) => {
           Sorry, I couldn't find what you were looking for.
         </p>
         <Button asChild variant="cta" size={null} className="mt-2 self-start">
-          <Link to="/">Back to About</Link>
+          <Link to="/">Back to Home</Link>
         </Button>
       </section>
     </Layout>
@@ -26,7 +26,7 @@ export default NotFoundPage;
 export const Head: HeadFC = ({ location }) => (
   <Seo
     title="Page not found"
-    description="This page does not exist on nikooiko.com. Go back to the About page of Nikos Oikonomou."
+    description="This page does not exist on nikooiko.com. Go back to the home page of Nikos Oikonomou."
     path={location.pathname}
     noindex
   />

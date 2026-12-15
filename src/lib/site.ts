@@ -62,6 +62,21 @@ export const website = {
   publisher: { "@id": personId },
 };
 
+/** Person as the home page shows it: no education or CV skills, which live on /cv/. */
+export const personSummary = {
+  "@type": "Person",
+  "@id": personId,
+  name: person.name,
+  givenName: person.givenName,
+  familyName: person.familyName,
+  url: person.url,
+  image: person.image,
+  jobTitle: person.jobTitle,
+  worksFor: person.worksFor,
+  knowsAbout: ["Backend engineering", "Distributed platforms", "IoT", "Cloud infrastructure"],
+  sameAs: person.sameAs,
+};
+
 /** Short Person node for pages other than About, so references resolve within each page's graph. */
 export const personRef = {
   "@type": "Person",

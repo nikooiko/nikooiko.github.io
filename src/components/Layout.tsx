@@ -12,9 +12,10 @@ export const Layout: React.FC<{
   activePath: string;
 }> = ({ children, activePath }) => {
   const links = [
-    { href: "/", label: "About" },
-    { href: "/articles/", label: "Articles" },
+    { href: "/", label: "Home" },
+    { href: "/cv/", label: "CV" },
     { href: "/projects/", label: "Projects" },
+    { href: "/articles/", label: "Articles" },
   ];
   return (
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">
