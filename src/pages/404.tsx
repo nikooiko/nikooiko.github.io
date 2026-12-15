@@ -1,6 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { HeadFC, Link, PageProps } from "gatsby";
+import { Seo } from "@/components/Seo";
 import * as React from "react";
 
 const NotFoundPage: React.FC<PageProps> = ({ location }) => {
@@ -24,10 +25,11 @@ const NotFoundPage: React.FC<PageProps> = ({ location }) => {
 
 export default NotFoundPage;
 
-export const Head: HeadFC = () => (
-  <>
-    <html lang="en" />
-    <title>Not found | Nikos Oikonomou</title>
-    <meta name="robots" content="noindex" />
-  </>
+export const Head: HeadFC = ({ location }) => (
+  <Seo
+    title="Page not found"
+    description="This page does not exist on nikooiko.com. Go back to the About page of Nikos Oikonomou."
+    path={location.pathname}
+    noindex
+  />
 );

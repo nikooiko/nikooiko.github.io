@@ -4,10 +4,13 @@ import {
   ProjectCardProps,
 } from "@/components/projects/ProjectCard";
 import {
+  GameProps,
   StudioCard,
   StudioCardProps,
 } from "@/components/projects/StudioCard";
-import { type PageProps } from "gatsby";
+import { type HeadProps, type PageProps } from "gatsby";
+import { Seo } from "@/components/Seo";
+import { absoluteUrl, assetUrl, personId, personRef, website, websiteId } from "@/lib/site";
 import * as React from "react";
 import brandoorLogo from "../images/projects/brandoor.svg";
 import gsatelierLogo from "../images/projects/gsatelier.png";
@@ -15,6 +18,8 @@ import mnemiLogo from "../images/projects/mnemi.png";
 import dtptechLogo from "../images/projects/dtp/dtptech-icon.png";
 import remanenceScreen from "../images/projects/dtp/remanence.webp";
 import shutteredHearthArt from "../images/projects/dtp/shuttered-hearth.webp";
+
+const studioId = "https://dtptech.studio/#organization";
 
 const studio: StudioCardProps = {
   name: "DTP Tech",
@@ -134,13 +139,62 @@ const ProjectsPage: React.FC<PageProps> = ({ location }) => {
 
 export default ProjectsPage;
 
-export const Head = () => (
-  <>
-    <html lang="en" />
-    <title>Projects by Nikos Oikonomou</title>
-    <meta
-      name="description"
-      content="Projects by Nikos Oikonomou: the DTP Tech game studio (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
-    />
-  </>
+const game = (g: GameProps, genre: string, platform?: string) => ({
+  "@type": "VideoGame",
+  name: g.name,
+  description: g.description,
+  genre,
+  ...(platform ? { gamePlatform: platform } : {}),
+  ...(g.url ? { url: g.url } : {}),
+  image: assetUrl(g.image.src),
+  creativeWorkStatus: g.status,
+  author: { "@id": studioId },
+  publisher: { "@id": studioId },
+});
+
+export const Head = ({ location }: HeadProps) => (
+  <Seo
+    title="Projects"
+    description="Projects by Nikos Oikonomou: the DTP Tech game studio (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
+    path={location.pathname}
+    image="/og/projects.jpg"
+    imageAlt="Projects by Nikos Oikonomou: the DTP Tech game studio and side projects."
+    jsonLd={[
+      website,
+      personRef,
+      {
+        "@type": "Organization",
+        "@id": studioId,
+        name: studio.name,
+        url: studio.url,
+        logo: assetUrl(studio.logo),
+        description: "Independent game and technology studio in Greece.",
+        member: { "@id": personId },
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": absoluteUrl(location.pathname),
+        url: absoluteUrl(location.pathname),
+        name: "Projects by Nikos Oikonomou",
+        isPartOf: { "@id": websiteId },
+        author: { "@id": personId },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: [
+            { "@id": studioId },
+            game(studio.games[0], "Adventure"),
+            game(studio.games[1], "Puzzle", "Mobile"),
+            ...projects.map((p) => ({
+              "@type": "WebSite",
+              name: p.name,
+              url: p.url,
+              description: p.tagline,
+              image: assetUrl(p.logo),
+              creator: { "@id": personId },
+            })),
+          ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
+        },
+      },
+    ]}
+  />
 );

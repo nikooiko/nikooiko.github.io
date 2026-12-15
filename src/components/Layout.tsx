@@ -48,7 +48,15 @@ export const Layout: React.FC<{
             {children}
           </div>
           <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-stone-200 dark:border-stone-700 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-stone-500 dark:text-stone-400">
-            <span>© {new Date().getFullYear()} Nikos Oikonomou</span>
+            <span>
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Nikos Oikonomou ·{" "}
+              <Link
+                to="/privacy/"
+                className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+              >
+                Privacy
+              </Link>
+            </span>
             <div className="flex gap-4 items-center">
               <a
                 href="https://github.com/nikooiko"

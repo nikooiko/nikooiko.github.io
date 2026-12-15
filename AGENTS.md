@@ -92,6 +92,14 @@ No cookies, analytics, trackers or third-party requests at runtime. Images and f
 from this site. The only storage is the theme choice in `localStorage`. If that ever changes,
 the privacy page and BACKLOG must change with it.
 
+### SEO
+
+Every page uses `src/components/Seo.tsx` in its `Head` (title, description, canonical, Open Graph,
+X cards, icons, JSON-LD). Facts about Nikos live in `src/lib/site.ts`; structured data must say
+only what the visible page says. Share images and favicons come from `node tools/make-images.mjs`
+(rerun when the name, title or design changes). `tools/check.mjs` enforces canonical URLs, share
+metadata, unique titles and descriptions, `noindex` on 404, sitemap and robots.txt.
+
 ### Articles
 
 `npm run fetch:articles` is run by Nikos only. Agents do not run or automate it.

@@ -27,6 +27,12 @@ const ownText = (html) =>
     .replace(/<(article|section|div)\b[^>]*data-external-content[^>]*>[\s\S]*?<\/\1>/g, "");
 const isFile = (f) => existsSync(f) && statSync(f).isFile();
 
+const SITE = "https://nikooiko.com";
+const seen = { title: new Map(), desc: new Map() };
+const canonicals = new Set();
+const metaContent = (head, key) =>
+  (head.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`)) || [])[1];
+
 for (const file of htmlFiles) {
   const rel = relative(pub, file);
   const html = readFileSync(file, "utf8");
@@ -37,6 +43,27 @@ for (const file of htmlFiles) {
   if (!/<title[^>]*>[^<]{10,}<\/title>/.test(head)) fail(rel, "missing or too short <title>");
   const desc = (head.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   if (!rel.startsWith("404") && (!desc || desc.length < 50 || desc.length > 170)) fail(rel, `meta description should be 50 to 170 characters (is ${desc?.length ?? 0})`);
+
+  // SEO: every indexable page has a canonical URL, share metadata and an image that exists.
+  const is404 = /^404/.test(rel);
+  const urlPath = "/" + rel.replace(/index\.html$/, "").replace(/\\/g, "/");
+  if (is404) {
+    if (!/<meta name="robots" content="noindex"/.test(head)) fail(rel, "404 page must be noindex");
+  } else {
+    const canonical = (head.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+    if (canonical !== SITE + urlPath) fail(rel, `canonical should be ${SITE + urlPath} (is ${canonical})`);
+    for (const key of ["og:title", "og:description", "og:url", "og:image", "og:image:alt", "twitter:card", "twitter:image"]) {
+      if (!metaContent(head, key)) fail(rel, `missing ${key}`);
+    }
+    const ogImage = metaContent(head, "og:image");
+    if (ogImage && (!ogImage.startsWith(SITE + "/") || !isFile(join(pub, ogImage.slice(SITE.length))))) fail(rel, `og:image must be a file on ${SITE}: ${ogImage}`);
+    if (metaContent(head, "og:url") !== SITE + urlPath) fail(rel, "og:url does not match the canonical URL");
+    const title = (head.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1];
+    for (const [kind, value] of [["title", title], ["desc", desc]]) {
+      if (value && seen[kind].has(value)) fail(rel, `same ${kind} as ${seen[kind].get(value)}`);
+      seen[kind].set(value, rel);
+    }
+  }
 
   // Writing rules (AGENTS.md): no em dashes in anything a visitor reads, metadata included.
   if (/—|&mdash;|&#8212;|&#x2014;/i.test(ownText(html))) fail(rel, "contains an em dash (—)");
@@ -65,11 +92,39 @@ for (const file of htmlFiles) {
 
   // Structured data must parse.
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(m[1]); } catch (e) { fail(rel, `invalid JSON-LD: ${e.message}`); }
+    let data;
+    try { data = JSON.parse(m[1]); } catch (e) { fail(rel, `invalid JSON-LD: ${e.message}`); continue; }
+    // Every link in structured data is an absolute https URL (no inlined data: URIs, no relative paths),
+    // and every {"@id": ...} reference points to a node defined in the same graph.
+    const defined = new Set(), refs = [];
+    const walk = (node, key) => {
+      if (Array.isArray(node)) return node.forEach((n) => walk(n, key));
+      if (typeof node === "string") {
+        if (["url", "image", "logo", "sameAs"].includes(key) && !node.startsWith("https://")) fail(rel, `JSON-LD ${key} is not an https URL: ${node.slice(0, 60)}`);
+        return;
+      }
+      if (!node || typeof node !== "object") return;
+      const keys = Object.keys(node);
+      if (node["@id"] && keys.length === 1) refs.push(node["@id"]);
+      else if (node["@id"]) defined.add(node["@id"]);
+      for (const k of keys) if (k !== "@id") walk(node[k], k);
+    };
+    walk(data);
+    for (const id of refs) if (!defined.has(id)) fail(rel, `JSON-LD references ${id} but does not define it`);
   }
+  if (!is404) canonicals.add(SITE + urlPath);
 }
 
 if (!existsSync(join(pub, "sitemap-index.xml"))) fail("public", "missing sitemap-index.xml");
+else {
+  const sitemap = readFileSync(join(pub, "sitemap-0.xml"), "utf8");
+  // The sitemap lists exactly the indexable pages, with the same URLs as their canonicals.
+  const locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  for (const u of locs) if (!canonicals.has(u)) fail("sitemap-0.xml", `lists ${u}, which is not an indexable page`);
+  for (const u of canonicals) if (!locs.has(u)) fail("sitemap-0.xml", `missing ${u}`);
+}
+if (!isFile(join(pub, "robots.txt")) || !/Sitemap: https:\/\/nikooiko\.com\/sitemap-index\.xml/.test(readFileSync(join(pub, "robots.txt"), "utf8"))) fail("public", "robots.txt missing or without the sitemap");
+for (const f of ["favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) if (!isFile(join(pub, f))) fail("public", `missing ${f}`);
 if (!existsSync(join(pub, "CNAME")) || readFileSync(join(pub, "CNAME"), "utf8").trim() !== "nikooiko.com") fail("public", "CNAME must be nikooiko.com");
 
 // Keep the shipped bundle honest: flag any single asset over 600 KB (CV.pdf excluded).
