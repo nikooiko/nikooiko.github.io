@@ -14,6 +14,7 @@ import {
   SparkleIcon,
 } from "lucide-react";
 import * as React from "react";
+import { useNow } from "@/lib/now";
 
 export type TimelineEntryProps = {
   link: string;
@@ -45,6 +46,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
   const { start, end, as, what, hightlights } = history[0];
   const rest = history.slice(1);
   const [expanded, setExpanded] = React.useState(true);
+  const now = useNow();
   return (
     <li className="mb-4 ms-8">
       <span
@@ -61,7 +63,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         {end ? format(end, "MMM. yyyy") : "Present"}
         {!skipDuration &&
           ` (${formatDuration(
-            intervalToDuration({ start: start, end: end ?? new Date() }),
+            intervalToDuration({ start: start, end: end ?? now }),
             { format: ["years", "months"] },
           )})`}
       </time>
@@ -153,7 +155,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
               {formatDuration(
                 intervalToDuration({
                   start: h.start,
-                  end: h.end ?? new Date(),
+                  end: h.end ?? now,
                 }),
                 { format: ["years", "months"] },
               )}
