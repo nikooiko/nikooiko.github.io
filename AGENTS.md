@@ -10,7 +10,7 @@ and ship it.
 
 1. **A living CV.** The About page must match the real CV (see [CV sync](#cv-sync)).
 2. **A writing archive.** Articles come from Medium (`src/data/articles.json`).
-3. **A portfolio** of the studio (DTP Tech, `dtptech.studio`) and side projects.
+3. **A portfolio** of the studio (DTP Tech Studio, `dtptech.studio`) and side projects.
 
 DTP Tech is Nikos's company. Its site (`dtp-tech-lp/dtptech.studio`) is the design reference:
 this site follows its visual language (see [docs/design.md](docs/design.md)).

@@ -16,7 +16,7 @@ more than style.
 4. Check claims about projects and the studio against their sources (dtptech.studio content,
    the projects' own sites). No invented features, dates or metrics.
 5. Writing rules: no em dashes; English; specific, plain, first person on personal pages; no
-   buzzword stacks; consistent names (DTP Tech, Shuttered Hearth, REMANENCE in capitals).
+   buzzword stacks; consistent names (DTP Tech Studio, Shuttered Hearth, REMANENCE in capitals).
 6. Metadata copy (titles, descriptions, Open Graph, JSON-LD) must match the visible page.
 7. Numbers that depend on time (years of experience, durations, "since") must follow from the
    experience dates in `src/components/about/ExperienceSection.tsx` (see AGENTS.md, "Dates and

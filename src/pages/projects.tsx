@@ -29,7 +29,7 @@ import shutteredHearthArt from "../images/projects/dtp/shuttered-hearth.webp";
 const studioId = "https://dtptech.studio/#organization";
 
 const studio: StudioCardProps = {
-  name: "DTP Tech",
+  name: "DTP Tech Studio",
   tagline: "Independent game & technology studio.",
   url: "https://dtptech.studio",
   logo: dtptechLogo,
@@ -166,10 +166,10 @@ const game = (g: GameProps, genre: string, platform?: string) => ({
 export const Head = ({ location }: HeadProps) => (
   <Seo
     title="Projects"
-    description="Projects by Nikos Oikonomou: the DTP Tech game studio (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
+    description="Projects by Nikos Oikonomou: DTP Tech Studio's games (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
     path={location.pathname}
     image="/og/projects.jpg"
-    imageAlt="Projects by Nikos Oikonomou: the DTP Tech game studio and side projects."
+    imageAlt="Projects by Nikos Oikonomou: DTP Tech Studio's games and side projects."
     jsonLd={[
       website,
       personRef,
@@ -177,6 +177,7 @@ export const Head = ({ location }: HeadProps) => (
         "@type": "Organization",
         "@id": studioId,
         name: studio.name,
+        alternateName: "DTP Tech",
         url: studio.url,
         logo: assetUrl(studio.logo),
         description: "Independent game and technology studio in Greece.",

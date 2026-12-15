@@ -19,9 +19,9 @@ const fonts = `
 
 // One share image per page. Keep titles short: they are read at thumbnail size.
 const pages = {
-  home: { kicker: "About", title: "Nikos Oikonomou", line: "VP of Engineering and software engineer. Founder of DTP Tech, an independent game studio." },
+  home: { kicker: "About", title: "Nikos Oikonomou", line: "VP of Engineering and software engineer. Founder of DTP Tech Studio, making independent games." },
   articles: { kicker: "Writing", title: "Articles by <em>Nikos Oikonomou</em>", line: "Backend engineering with Node.js and NestJS." },
-  projects: { kicker: "Projects", title: "Things I <em>build.</em>", line: "The DTP Tech game studio and side projects." },
+  projects: { kicker: "Projects", title: "Things I <em>build.</em>", line: "DTP Tech Studio's games and side projects." },
 };
 
 const og = ({ kicker, title, line }) => `<html><head><style>${fonts}

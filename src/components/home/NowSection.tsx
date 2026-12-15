@@ -13,8 +13,8 @@ const rows = [
   },
   {
     label: "Studio",
-    title: "DTP Tech, an independent game studio",
-    text: "Two games in development: Shuttered Hearth and REMANENCE.",
+    title: "DTP Tech Studio",
+    text: "Independent games. Two in development: Shuttered Hearth and REMANENCE.",
     to: "/projects/#studio",
     cta: "The games",
   },
