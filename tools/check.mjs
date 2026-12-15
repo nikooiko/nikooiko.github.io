@@ -1,0 +1,86 @@
+// Static checks on the built site (public/). No browser needed: `npm run check`.
+// Fails (exit 1) on anything that should never reach production.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const pub = join(root, "public");
+const errors = [];
+const fail = (file, msg) => errors.push(`${file}: ${msg}`);
+
+if (!existsSync(pub)) {
+  console.error("public/ is missing: run `npm run build` first");
+  process.exit(1);
+}
+
+const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const files = walk(pub);
+const htmlFiles = files.filter((f) => f.endsWith(".html") && !/^(dev-404-page|_gatsby)/.test(relative(pub, f)));
+
+// Text an agent is responsible for: everything except non-JSON-LD scripts, styles and third-party
+// content (Medium article text, marked data-external-content), which is shown verbatim.
+const ownText = (html) =>
+  html
+    .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g, "")
+    .replace(/<style[\s\S]*?<\/style>/g, "")
+    .replace(/<(article|section|div)\b[^>]*data-external-content[^>]*>[\s\S]*?<\/\1>/g, "");
+const isFile = (f) => existsSync(f) && statSync(f).isFile();
+
+for (const file of htmlFiles) {
+  const rel = relative(pub, file);
+  const html = readFileSync(file, "utf8");
+  const head = (html.match(/<head>([\s\S]*?)<\/head>/) || [])[1] || "";
+
+  // Metadata every page needs.
+  if (!/<html[^>]*\slang="en"/.test(html)) fail(rel, "missing <html lang=\"en\">");
+  if (!/<title[^>]*>[^<]{10,}<\/title>/.test(head)) fail(rel, "missing or too short <title>");
+  const desc = (head.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  if (!rel.startsWith("404") && (!desc || desc.length < 50 || desc.length > 170)) fail(rel, `meta description should be 50 to 170 characters (is ${desc?.length ?? 0})`);
+
+  // Writing rules (AGENTS.md): no em dashes in anything a visitor reads, metadata included.
+  if (/—|&mdash;|&#8212;|&#x2014;/i.test(ownText(html))) fail(rel, "contains an em dash (—)");
+
+  // Privacy: no trackers, analytics or third-party embeds.
+  if (/googletagmanager|google-analytics|gtag\(|fbq\(|hotjar|plausible|clarity\.ms|segment\.com/i.test(html)) fail(rel, "contains tracking code");
+
+  // Images need alt text.
+  for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+    if (!/\salt="/.test(tag)) fail(rel, `image without alt: ${tag.slice(0, 80)}`);
+    const src = (tag.match(/\ssrc="(\/[^"]+)"/) || [])[1];
+    if (src && !src.startsWith("//") && !isFile(join(pub, decodeURIComponent(src.split("?")[0])))) fail(rel, `image file missing: ${src}`);
+  }
+
+  // External links opened in a new tab must not leak window.opener.
+  for (const tag of html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || []) if (!/rel="[^"]*noopener/.test(tag)) fail(rel, `target=_blank without rel=noopener: ${tag.slice(0, 100)}`);
+
+  // Internal links must resolve to a built file.
+  for (const m of html.matchAll(/\shref="(\/[^"#?]*)/g)) {
+    const p = m[1];
+    if (p.startsWith("//")) continue;
+    let f = join(pub, decodeURIComponent(p));
+    if (p.endsWith("/")) f = join(f, "index.html");
+    if (!isFile(f) && !isFile(f + ".html") && !isFile(join(f, "index.html"))) fail(rel, `broken internal link: ${p}`);
+  }
+
+  // Structured data must parse.
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (e) { fail(rel, `invalid JSON-LD: ${e.message}`); }
+  }
+}
+
+if (!existsSync(join(pub, "sitemap-index.xml"))) fail("public", "missing sitemap-index.xml");
+if (!existsSync(join(pub, "CNAME")) || readFileSync(join(pub, "CNAME"), "utf8").trim() !== "nikooiko.com") fail("public", "CNAME must be nikooiko.com");
+
+// Keep the shipped bundle honest: flag any single asset over 600 KB (CV.pdf excluded).
+for (const f of files) {
+  const rel = relative(pub, f);
+  if (rel === "CV.pdf" || rel.endsWith(".map")) continue;
+  if (statSync(f).size > 600 * 1024) fail(rel, `asset is ${(statSync(f).size / 1024).toFixed(0)} KB (budget 600 KB)`);
+}
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => `  - ${e}`).join("\n"));
+  process.exit(1);
+}
+console.log(`✓ ${htmlFiles.length} HTML files: metadata, writing rules, privacy, links, images, structured data`);

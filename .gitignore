@@ -4,3 +4,5 @@ public
 src/gatsby-types.d.ts
 .DS_Store
 .claude/settings.local.json
+screens/
+screens-*/

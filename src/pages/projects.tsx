@@ -24,13 +24,13 @@ const studio: StudioCardProps = {
   description: (
     <>
       <p>
-        My independent studio, based in Greece, creating original games and
-        digital experiences through creative direction, engineering and
-        thoughtful design.
+        An independent studio in Greece that I run with Chrisa, creating
+        original games and digital experiences through creative direction,
+        engineering and thoughtful design.
       </p>
       <p>
-        I lead technical and creative direction: game architecture, engineering,
-        tooling and product vision.
+        My focus: technical and creative direction, game architecture,
+        engineering, tooling and product vision.
       </p>
     </>
   ),
@@ -116,7 +116,7 @@ const ProjectsPage: React.FC<PageProps> = ({ location }) => {
           Things I build outside my day job: a game studio and a few products.
         </p>
       </section>
-      <section className="px-4 mt-6 max-w-2xl w-full">
+      <section id="studio" className="px-4 mt-6 max-w-2xl w-full scroll-mt-4">
         <h2 className="text-lg font-semibold mb-3">Studio</h2>
         <StudioCard {...studio} />
       </section>
@@ -140,7 +140,7 @@ export const Head = () => (
     <title>Projects by Nikos Oikonomou</title>
     <meta
       name="description"
-      content="Projects by Nikos Oikonomou: DTP Tech, an independent game studio working on Shuttered Hearth and REMANENCE, plus side projects including Brandoor (curated remote job board), Mnemi (AI memory companion), and GS Atelier (handcrafted art shop)."
+      content="Projects by Nikos Oikonomou: the DTP Tech game studio (Shuttered Hearth, REMANENCE) and side projects Brandoor, Mnemi and GS Atelier."
     />
   </>
 );

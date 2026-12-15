@@ -41,7 +41,7 @@ const GameCard: React.FC<GameProps> = ({
     <article className="flex flex-col rounded-lg border border-stone-200 dark:border-stone-700 overflow-hidden bg-background">
       <figure
         className={cn(
-          "relative aspect-[16/10] overflow-hidden",
+          "relative aspect-video overflow-hidden",
           image.variant === "phone" &&
             "bg-gradient-to-b from-stone-800 to-stone-950 flex justify-center pt-4"
         )}
@@ -120,9 +120,9 @@ export const StudioCard: React.FC<StudioCardProps> = ({
         {description}
       </div>
       <div>
-        <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+        <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">
           Games in development
-        </h4>
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {games.map((game) => (
             <GameCard key={game.name} {...game} />

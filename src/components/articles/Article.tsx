@@ -35,6 +35,7 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
     <article
       className="group rounded-lg bg-card shadow-sm dark:shadow-lg transition-all hover:shadow-2xl"
       id={article.id}
+      data-external-content="medium"
     >
       <a
         href={article.link}
@@ -52,7 +53,7 @@ const ArticleCard: React.FC<{ article: ArticleType }> = ({ article }) => {
             />
           ) : (
             <img
-              src={article.imageURL || Placeholder}
+              src={Placeholder}
               alt="Article image"
               width={600}
               height={400}
