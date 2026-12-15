@@ -4,7 +4,7 @@ const config: GatsbyConfig = {
   siteMetadata: {
     title: `About | Nikos Oikonomou`,
     description: "Nikos Oikonomou Personal Site.",
-    siteUrl: `https://nikooiko.github.io`,
+    siteUrl: `https://nikooiko.com`,
     author: "Nikos Oikonomou",
     menuLinks: [
       {

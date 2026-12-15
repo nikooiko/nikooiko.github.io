@@ -39,7 +39,11 @@ export const Gaming: React.FC = () => {
       </div>
       <p className="text-sm text-muted-foreground mt-1 px-1">
         Passionate about challenging RPGs and immersive storytelling
-        experiences.
+        experiences. Now also making games of my own at{" "}
+        <a href="/projects/" className="underline hover:text-primary">
+          DTP Tech
+        </a>
+        .
       </p>
       <div className="grid grid-cols-2 gap-2 px-1 mt-2 text-sm">
         {items.map((item) => (
