@@ -3,6 +3,7 @@ import { Link } from "gatsby";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import * as React from "react";
 
+import { BrandMark } from "./BrandMark";
 import { ChangeTheme } from "./ChangeTheme";
 import { ThemeProvider } from "./ThemeProvider";
 
@@ -22,9 +23,10 @@ export const Layout: React.FC<{
           <header className="w-full max-w-2xl px-4 pt-4 pb-2 flex flex-wrap items-center gap-x-6 border-b border-border">
             <Link
               to="/"
-              className="order-1 mr-auto py-2 font-serif text-xl leading-none tracking-tight"
+              aria-label="Nikos Oikonomou, home"
+              className="order-1 mr-auto -ml-2 flex h-11 w-11 items-center justify-center text-foreground"
             >
-              Nikos <em className="text-muted-foreground">Oikonomou</em>
+              <BrandMark className="h-6 w-6 sm:h-7 sm:w-7" />
             </Link>
             <nav
               aria-label="Main"
