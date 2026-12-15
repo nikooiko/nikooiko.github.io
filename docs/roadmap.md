@@ -8,7 +8,7 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 1. **Dependency upgrades, in steps** (each with full QA and a visual diff):
    Node LTS and minor/patch bumps, TypeScript, React 19, lucide-react 1.x (brand icons removed),
    react-simple-maps, Tailwind 4 with tailwind-merge 3.
-2. **SEO foundation**: one `Seo` component (title, description, canonical, Open Graph, Twitter/X
+2. ~~**SEO foundation**~~ (in progress, PR "SEO foundation and privacy page"): one `Seo` component (title, description, canonical, Open Graph, Twitter/X
    cards, theme color), JSON-LD (`Person`, `ProfilePage`, `WebSite`, `Organization` for DTP Tech,
    `VideoGame` for the games, `Blog`/`ItemList` for articles), share image, `robots.txt`,
    web manifest and icons. Owner data requests go to BACKLOG.

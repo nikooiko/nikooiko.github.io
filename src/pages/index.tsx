@@ -3,7 +3,9 @@ import { ExperienceSection } from "@/components/about/ExperienceSection";
 import { HobbiesSection } from "@/components/about/HobbiesSection";
 import { PersonalDetailsSection } from "@/components/about/PersonalDetailsSection";
 import { Layout } from "@/components/Layout";
-import { type PageProps } from "gatsby";
+import { Seo } from "@/components/Seo";
+import { person, personId, siteUrl, website, websiteId } from "@/lib/site";
+import { type HeadProps, type PageProps } from "gatsby";
 import * as React from "react";
 
 const IndexPage: React.FC<PageProps> = ({ location }) => {
@@ -19,13 +21,25 @@ const IndexPage: React.FC<PageProps> = ({ location }) => {
 
 export default IndexPage;
 
-export const Head = () => (
-  <>
-    <html lang="en" />
-    <title>About Nikos Oikonomou</title>
-    <meta
-      name="description"
-      content="Nikos Oikonomou: software engineer, VP of Engineering at Kariera Group, and runs the DTP Tech game studio. Backend systems, distributed platforms and IoT."
-    />
-  </>
+export const Head = ({ location }: HeadProps) => (
+  <Seo
+    title="Nikos Oikonomou"
+    description="Nikos Oikonomou: software engineer, VP of Engineering at Kariera Group, and runs the DTP Tech game studio. Backend systems, distributed platforms and IoT."
+    path={location.pathname}
+    type="profile"
+    image="/og/home.jpg"
+    imageAlt="Nikos Oikonomou: engineering leader and software engineer, building games at DTP Tech."
+    jsonLd={[
+      website,
+      person,
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profile`,
+        url: `${siteUrl}/`,
+        name: "About Nikos Oikonomou",
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+      },
+    ]}
+  />
 );

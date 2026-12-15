@@ -1,0 +1,29 @@
+# SEO foundation and privacy page
+
+- **PR:** SEO foundation (branch `claude/seo-foundation`)
+- **Why:** Nikos wants SEO to be flawless (structured data, Open Graph, social) and asked whether
+  anything is needed for privacy.
+- **What changed:**
+  - `Seo` component on every page: title pattern `Page | Nikos Oikonomou`, description, canonical,
+    Open Graph (with image size and alt), X/Twitter large cards, theme color, icons, manifest,
+    `rel="me"` to GitHub and Medium, JSON-LD in one `@graph`.
+  - Structured data: `WebSite` + `Person` + `ProfilePage` (About), `CollectionPage` + `ItemList`
+    of `BlogPosting` (Articles), `Organization` (DTP Tech) + `VideoGame` x2 + `WebSite` per side
+    project (Projects). Built from the same data the pages render.
+  - Share images per page and favicons (there was no favicon at all) from `tools/make-images.mjs`,
+    in the dtptech.studio language (paper, Newsreader); fonts added under `src/fonts/` with their
+    OFL licenses.
+  - `robots.txt`, web manifest, `/privacy/` page with a footer link.
+  - About photo is a plain `<img>` so it is in the server HTML (Radix Avatar rendered it only after
+    hydration: invisible to crawlers, later LCP).
+  - `check.mjs`: canonical and `og:url` match the page, share tags present, `og:image` exists,
+    unique titles and descriptions, 404 is `noindex`, sitemap clean, robots.txt, icons.
+- **Privacy assessment:** no cookies, analytics, forms or third-party requests (the smoke test
+  enforces it); only `localStorage` for the theme, which is strictly functional and needs no
+  consent. GitHub Pages processes IPs as host. A short, factual privacy page covers it; no cookie
+  banner is needed.
+- **QA:** typecheck, build, check, smoke (5 pages now). The first screenshot pass showed the photo
+  squeezed into an oval on desktop after the `<img>` change; fixed with `shrink-0`, confirmed
+  identical to before by eye. Lesson: always look at the screenshots; smoke does not catch layout.
+- **Follow-ups (BACKLOG):** Search Console and Bing, a larger photo, other profiles, website field on
+  profiles, confirm public facts.

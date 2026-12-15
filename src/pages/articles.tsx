@@ -1,8 +1,10 @@
 import { ArticleList } from "@/components/articles/ArticleList";
 import { Layout } from "@/components/Layout";
 import { Article } from "@/lib/types";
-import { graphql, type PageProps } from "gatsby";
+import { graphql, type HeadProps, type PageProps } from "gatsby";
 import { getImage } from "gatsby-plugin-image";
+import { Seo } from "@/components/Seo";
+import { absoluteUrl, personId, websiteId } from "@/lib/site";
 import * as React from "react";
 
 const ArticlesPage: React.FC<
@@ -40,15 +42,45 @@ const ArticlesPage: React.FC<
 
 export default ArticlesPage;
 
-export const Head = () => (
-  <>
-    <html lang="en" />
-    <title>Articles by Nikos Oikonomou</title>
-    <meta
-      name="description"
-      content="Articles by Nikos Oikonomou on backend engineering with Node.js and NestJS: security, Elasticsearch, Redis, logging and monitoring."
-    />
-  </>
+export const Head = ({
+  location,
+  data,
+}: HeadProps<{ allArticlesJson: { nodes: Article[] } }>) => (
+  <Seo
+    title="Articles"
+    description="Articles by Nikos Oikonomou on backend engineering with Node.js and NestJS: security, Elasticsearch, Redis, logging and monitoring."
+    path={location.pathname}
+    image="/og/articles.jpg"
+    imageAlt="Articles by Nikos Oikonomou: backend engineering with Node.js and NestJS."
+    jsonLd={[
+      {
+        "@type": "CollectionPage",
+        "@id": absoluteUrl(location.pathname),
+        url: absoluteUrl(location.pathname),
+        name: "Articles by Nikos Oikonomou",
+        isPartOf: { "@id": websiteId },
+        author: { "@id": personId },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: [...data.allArticlesJson.nodes]
+            .sort((a, b) => b.publishedAt - a.publishedAt)
+            .map((article, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "BlogPosting",
+                headline: article.title,
+                url: article.link,
+                datePublished: new Date(article.publishedAt).toISOString(),
+                image: article.imageURL || undefined,
+                keywords: article.categories.map((c) => c.name).join(", "),
+                author: { "@id": personId },
+              },
+            })),
+        },
+      },
+    ]}
+  />
 );
 
 // GraphQL query to fetch data and remote images

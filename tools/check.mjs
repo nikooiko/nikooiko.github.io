@@ -27,6 +27,11 @@ const ownText = (html) =>
     .replace(/<(article|section|div)\b[^>]*data-external-content[^>]*>[\s\S]*?<\/\1>/g, "");
 const isFile = (f) => existsSync(f) && statSync(f).isFile();
 
+const SITE = "https://nikooiko.com";
+const seen = { title: new Map(), desc: new Map() };
+const metaContent = (head, key) =>
+  (head.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`)) || [])[1];
+
 for (const file of htmlFiles) {
   const rel = relative(pub, file);
   const html = readFileSync(file, "utf8");
@@ -37,6 +42,27 @@ for (const file of htmlFiles) {
   if (!/<title[^>]*>[^<]{10,}<\/title>/.test(head)) fail(rel, "missing or too short <title>");
   const desc = (head.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   if (!rel.startsWith("404") && (!desc || desc.length < 50 || desc.length > 170)) fail(rel, `meta description should be 50 to 170 characters (is ${desc?.length ?? 0})`);
+
+  // SEO: every indexable page has a canonical URL, share metadata and an image that exists.
+  const is404 = /^404/.test(rel);
+  const urlPath = "/" + rel.replace(/index\.html$/, "").replace(/\\/g, "/");
+  if (is404) {
+    if (!/<meta name="robots" content="noindex"/.test(head)) fail(rel, "404 page must be noindex");
+  } else {
+    const canonical = (head.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+    if (canonical !== SITE + urlPath) fail(rel, `canonical should be ${SITE + urlPath} (is ${canonical})`);
+    for (const key of ["og:title", "og:description", "og:url", "og:image", "og:image:alt", "twitter:card", "twitter:image"]) {
+      if (!metaContent(head, key)) fail(rel, `missing ${key}`);
+    }
+    const ogImage = metaContent(head, "og:image");
+    if (ogImage && (!ogImage.startsWith(SITE + "/") || !isFile(join(pub, ogImage.slice(SITE.length))))) fail(rel, `og:image must be a file on ${SITE}: ${ogImage}`);
+    if (metaContent(head, "og:url") !== SITE + urlPath) fail(rel, "og:url does not match the canonical URL");
+    const title = (head.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1];
+    for (const [kind, value] of [["title", title], ["desc", desc]]) {
+      if (value && seen[kind].has(value)) fail(rel, `same ${kind} as ${seen[kind].get(value)}`);
+      seen[kind].set(value, rel);
+    }
+  }
 
   // Writing rules (AGENTS.md): no em dashes in anything a visitor reads, metadata included.
   if (/—|&mdash;|&#8212;|&#x2014;/i.test(ownText(html))) fail(rel, "contains an em dash (—)");
@@ -70,6 +96,13 @@ for (const file of htmlFiles) {
 }
 
 if (!existsSync(join(pub, "sitemap-index.xml"))) fail("public", "missing sitemap-index.xml");
+else {
+  const sitemap = readFileSync(join(pub, "sitemap-0.xml"), "utf8");
+  if (/404/.test(sitemap)) fail("sitemap-0.xml", "lists a 404 page");
+  for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!m[1].startsWith(SITE + "/")) fail("sitemap-0.xml", `URL not on ${SITE}: ${m[1]}`);
+}
+if (!isFile(join(pub, "robots.txt")) || !/Sitemap: https:\/\/nikooiko\.com\/sitemap-index\.xml/.test(readFileSync(join(pub, "robots.txt"), "utf8"))) fail("public", "robots.txt missing or without the sitemap");
+for (const f of ["favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) if (!isFile(join(pub, f))) fail("public", `missing ${f}`);
 if (!existsSync(join(pub, "CNAME")) || readFileSync(join(pub, "CNAME"), "utf8").trim() !== "nikooiko.com") fail("public", "CNAME must be nikooiko.com");
 
 // Keep the shipped bundle honest: flag any single asset over 600 KB (CV.pdf excluded).

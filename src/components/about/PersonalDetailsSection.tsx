@@ -1,5 +1,4 @@
 import { Link } from "gatsby";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import { Download } from "lucide-react";
@@ -9,11 +8,14 @@ import Me from "../../images/me.jpeg";
 export const PersonalDetailsSection: React.FC = () => {
   return (
     <section className="p-4 flex flex-col sm:flex-row justify-start sm:justify-center items-center gap-4 sm:gap-8 max-w-2xl">
-      <div className="flex flex-col justify-center w-fit h-fit">
-        <Avatar className="h-36 w-36">
-          <AvatarImage src={Me} alt="Me" />
-          <AvatarFallback>Me</AvatarFallback>
-        </Avatar>
+      <div className="flex flex-col justify-center w-fit h-fit shrink-0">
+        <img
+          src={Me}
+          alt="Nikos Oikonomou"
+          width={144}
+          height={144}
+          className="h-36 w-36 shrink-0 rounded-full object-cover"
+        />
         <div className="flex flex-row justify-around mt-4">
           <a
             href="https://github.com/nikooiko"
