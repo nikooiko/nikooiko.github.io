@@ -21,17 +21,17 @@ export const Layout: React.FC<{
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <header className="w-full max-w-2xl px-4 pt-4 pb-2 flex flex-wrap items-center gap-x-6 border-b border-border">
+          <header className="w-full max-w-2xl px-4 py-2 sm:pt-4 flex items-center gap-x-3 sm:gap-x-6 border-b border-border">
             <Link
               to="/"
               aria-label="Nikos Oikonomou, home"
-              className="order-1 mr-auto -ml-2 flex h-11 w-11 items-center justify-center text-foreground"
+              className="mr-auto -ml-2 flex h-11 w-11 shrink-0 items-center justify-center text-foreground"
             >
               <BrandMark className="h-6 w-6 sm:h-7 sm:w-7" />
             </Link>
             <nav
               aria-label="Main"
-              className="order-3 sm:order-2 w-full sm:w-auto flex items-center gap-5"
+              className="flex items-center gap-4 sm:gap-5"
             >
               {links.map((link) => (
                 <Link
@@ -39,7 +39,8 @@ export const Layout: React.FC<{
                   to={link.href}
                   aria-current={activePath === link.href ? "page" : undefined}
                   className={cn(
-                    "relative py-3 font-mono text-xs uppercase tracking-wider transition-colors",
+                    "relative py-3 font-mono text-xs uppercase tracking-wide sm:tracking-wider transition-colors",
+                    link.href === "/" && "hidden sm:block",
                     "after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-current after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-[cubic-bezier(.2,.7,.2,1)] hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none",
                     activePath === link.href
                       ? "text-foreground"
@@ -50,7 +51,7 @@ export const Layout: React.FC<{
                 </Link>
               ))}
             </nav>
-            <div className="order-2 sm:order-3">
+            <div className="-mr-2 shrink-0">
               <ChangeTheme />
             </div>
           </header>
