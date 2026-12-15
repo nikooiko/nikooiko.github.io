@@ -24,10 +24,11 @@ The language, as shipped on dtptech.studio (December 2026):
 
 ## The studio's mark
 
-DTP Tech's mark is "One stem" (studio decision 0005, approved by Nikos on 2026-12-15): T, D and
-P share one vertical stem, paper on an ink tile, drawn on a 512 grid with a live area of 96 to
-416. The Projects page shows it from `src/images/projects/dtp/dtptech-icon.png`, a copy of the
-studio's `src/icon-512.png`. When the studio changes its mark, copy the new icon here.
+DTP Tech's mark is "One line" (studio decision 0006, approved by Nikos on 2026-12-15; it replaces
+"One stem", 0005): T, D and P drawn as one 56-unit stroke without lifting the pen, paper on an
+ink tile, on a 512 grid with a live area of 96 to 416. The Projects page shows it from
+`src/images/projects/dtp/dtptech-icon.png`, a copy of the studio's `src/icon-512.png`. When the
+studio changes its mark, copy the new icon here.
 
 ## This site today
 
