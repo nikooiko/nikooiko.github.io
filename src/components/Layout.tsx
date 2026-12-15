@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { Link } from "gatsby";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import * as React from "react";
+import { useNow } from "@/lib/now";
 
 import { BrandMark } from "./BrandMark";
 import { ChangeTheme } from "./ChangeTheme";
@@ -11,6 +12,7 @@ export const Layout: React.FC<{
   children: React.ReactNode;
   activePath: string;
 }> = ({ children, activePath }) => {
+  const now = useNow();
   const links = [
     { href: "/", label: "Home" },
     { href: "/cv/", label: "CV" },
@@ -60,7 +62,7 @@ export const Layout: React.FC<{
           </div>
           <footer className="w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
             <span>
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+              © <span>{now.getFullYear()}</span>{" "}
               Nikos Oikonomou ·{" "}
               <Link
                 to="/privacy/"

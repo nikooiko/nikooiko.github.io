@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import { Download } from "lucide-react";
 import { careerStart, yearsOfExperience } from "@/lib/career";
+import { useNow } from "@/lib/now";
 import * as React from "react";
 import Me from "../../images/nikos.webp";
 
 export const PersonalDetailsSection: React.FC = () => {
+  const now = useNow();
   return (
     <section className="p-4 flex flex-col sm:flex-row justify-start sm:justify-center items-center gap-4 sm:gap-8 max-w-2xl">
       <div className="flex flex-col justify-center w-fit h-fit shrink-0">
@@ -71,9 +73,8 @@ export const PersonalDetailsSection: React.FC = () => {
           {/* Computed from the experience dates; check.mjs verifies it. */}
           <span
             data-career-start={careerStart.toISOString().slice(0, 10)}
-            suppressHydrationWarning
           >
-            {`${yearsOfExperience()}+ years`}
+            {`${yearsOfExperience(now)}+ years`}
           </span>{" "}
           building scalable backend systems, distributed platforms and the
           teams behind them. What drives me is turning ideas into real

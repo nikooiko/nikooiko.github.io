@@ -9,8 +9,6 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Later
 
-- Timeline durations ("Present (3 yrs 11 mos)") are computed at render time, so the client
-  re-renders when the month changes after a build (hydration mismatch). Compute after mount.
 - React's automatic JSX runtime: tried with the SVG plugin removal (#34); the build passes but the
   pages stop hydrating (the dark theme never applies, and smoke did not notice). Find the cause,
   and teach smoke to check that the stored theme is applied.
@@ -40,3 +38,4 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
   Articles navigation (#21).
 - `gatsby-plugin-react-svg` removed; flags are plain images, no critical audit finding left (#34).
 - Travel map out of the Tab order: 19 Tab presses to the first flag instead of more than 80 (#39).
+- Durations, years and the footer year follow the visitor's clock after mount, with no hydration mismatch (#40).
