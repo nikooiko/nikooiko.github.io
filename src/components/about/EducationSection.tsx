@@ -14,7 +14,8 @@ const education: TimelineEntryProps[] = [
       <StaticImage
         src="../../images/ece_uth_logo.png"
         alt="ece_uth"
-        {...educationLogoProps}
+        className="rounded-full"
+            width={48}
       />
     ),
     logoClasses: "bg-white",

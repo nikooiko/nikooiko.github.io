@@ -21,7 +21,8 @@ const experience: TimelineEntryProps[] = [
       <StaticImage
         src="../../images/kariera_group_logo.png"
         alt="kariera group"
-        {...experienceLogoProps}
+        className="rounded-full"
+            width={48}
       />
     ),
     logoClasses: "bg-white",
@@ -33,7 +34,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/nodejs_logo.png"
             alt="NodeJS"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "NodeJS",
@@ -44,7 +46,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/nestjs_logo.png"
             alt="NestJS"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "NestJS",
@@ -55,7 +58,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/postgres_logo.png"
             alt="postgres"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "PostgreSQL",
@@ -67,7 +71,7 @@ const experience: TimelineEntryProps[] = [
             <StaticImage
               src="../../images/technologies/nextjs_logo.png"
               alt="nextjs"
-              {...technologiesIconProps}
+              width={64}
               className={cn(
                 technologiesIconProps.className,
                 "dark:w-8 sm:dark:w-12"
@@ -84,7 +88,7 @@ const experience: TimelineEntryProps[] = [
             <StaticImage
               src="../../images/technologies/kafka_logo.png"
               alt="kafka"
-              {...technologiesIconProps}
+              width={64}
               className={cn(
                 technologiesIconProps.className,
                 "dark:w-6 sm:dark:w-10"
@@ -100,7 +104,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/elastic_logo.png"
             alt="elastic"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "Elastic",
@@ -111,7 +116,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/k8s_logo.png"
             alt="k8s"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "Kubernetes",
@@ -346,7 +352,8 @@ const experience: TimelineEntryProps[] = [
       <StaticImage
         src="../../images/centaur_logo.png"
         alt="centaur"
-        {...experienceLogoProps}
+        className="rounded-full"
+            width={48}
       />
     ),
     logoClasses: `bg-[#3a3a3c]`,
@@ -358,7 +365,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/nodejs_logo.png"
             alt="nodejs"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "NodeJS",
@@ -370,7 +378,7 @@ const experience: TimelineEntryProps[] = [
             <StaticImage
               src="../../images/technologies/lb_logo.png"
               alt="loopback"
-              {...technologiesIconProps}
+              width={64}
               className={cn(
                 technologiesIconProps.className,
                 "dark:w-8 sm:dark:w-12"
@@ -387,7 +395,7 @@ const experience: TimelineEntryProps[] = [
             <StaticImage
               src="../../images/technologies/mongodb_logo.png"
               alt="mongodb"
-              {...technologiesIconProps}
+              width={64}
               className={cn(
                 technologiesIconProps.className,
                 "dark:w-8 sm:dark:w-12"
@@ -403,7 +411,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/angularjs_logo.png"
             alt="angularjs"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "AngularJS",
@@ -414,7 +423,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/k8s_logo.png"
             alt="k8s"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "Kubernetes",
@@ -425,7 +435,8 @@ const experience: TimelineEntryProps[] = [
           <StaticImage
             src="../../images/technologies/zephyr_logo.png"
             alt="zephyr"
-            {...technologiesIconProps}
+            className="rounded-full w-12 sm:w-16"
+            width={64}
           />
         ),
         name: "ZephyrOS",
