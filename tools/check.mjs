@@ -148,7 +148,7 @@ else {
   for (const u of canonicals) if (!locs.has(u)) fail("sitemap-0.xml", `missing ${u}`);
 }
 if (!isFile(join(pub, "robots.txt")) || !/Sitemap: https:\/\/nikooiko\.com\/sitemap-index\.xml/.test(readFileSync(join(pub, "robots.txt"), "utf8"))) fail("public", "robots.txt missing or without the sitemap");
-for (const f of ["favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) if (!isFile(join(pub, f))) fail("public", `missing ${f}`);
+for (const f of ["favicon.ico", "favicon.svg", "icon-maskable-512.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) if (!isFile(join(pub, f))) fail("public", `missing ${f}`);
 if (!existsSync(join(pub, "CNAME")) || readFileSync(join(pub, "CNAME"), "utf8").trim() !== "nikooiko.com") fail("public", "CNAME must be nikooiko.com");
 
 // Keep the shipped bundle honest: flag any single asset over 600 KB (CV.pdf excluded).
