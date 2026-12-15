@@ -78,11 +78,11 @@ export const PersonalDetailsSection: React.FC = () => {
           building scalable <b>backend systems</b> and{" "}
           <b>distributed platforms</b>. At Kariera Group I focus on technical
           strategy and team excellence, and I'm passionate about <b>IoT</b> and{" "}
-          <b>cloud infrastructure</b>. I founded{" "}
+          <b>cloud infrastructure</b>. Outside work, I make games at{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
             DTP Tech
           </Link>
-          , an independent game studio.
+          , the independent studio I founded.
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
