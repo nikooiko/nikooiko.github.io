@@ -80,9 +80,9 @@ export const PersonalDetailsSection: React.FC = () => {
           strategy and team excellence, and I'm passionate about <b>IoT</b> and{" "}
           <b>cloud infrastructure</b>. Outside work, I make games at{" "}
           <Link to="/projects/#studio" className="underline hover:text-primary">
-            DTP Tech
+            DTP Tech Studio
           </Link>
-          , the independent studio I founded.
+          , which I founded.
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>

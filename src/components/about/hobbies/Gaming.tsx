@@ -42,7 +42,7 @@ export const Gaming: React.FC = () => {
         Passionate about challenging RPGs and immersive storytelling
         experiences. Now also making games at{" "}
         <Link to="/projects/#studio" className="underline hover:text-primary">
-          DTP Tech
+          DTP Tech Studio
         </Link>
         .
       </p>
