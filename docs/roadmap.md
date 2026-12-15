@@ -19,8 +19,9 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
   re-renders when the month changes after a build (hydration mismatch). Compute after mount.
 - Travel map: 177 country paths are keyboard tab stops with no focus style and no action; set
   `tabIndex={-1}` (the flag buttons already cover keyboard use).
-- Replace `gatsby-plugin-react-svg` (its loader breaks with React's automatic JSX runtime), then
-  switch to the automatic runtime.
+- Replace `gatsby-plugin-react-svg` (its loader breaks with React's automatic JSX runtime, and its
+  `svg-react-loader` carries the one critical `npm audit` finding), then switch to the automatic
+  runtime. Next up.
 - Framework: Gatsby 5 supports Node up to 24, while Node 26 is the current LTS. Decide before Node 24
   leaves support (April 2028) whether to stay, or move to Astro or Next.js static export.
 - Experience copy: fewer bold/underlined fragments, outcome-first bullets matching the CV.
@@ -40,4 +41,5 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 - VP of Engineering, years computed from the experience dates, monthly rebuild (#24).
 - The studio's mark on Projects: One stem (#25), then One line (#27).
 - The site's own mark, "Cut", for the favicon, icons and avatars (#28; proposal rounds in #26).
-- Share images carry a content hash in their URL (this PR).
+- Share images carry a content hash in their URL (#29).
+- Upgrades: GitHub Actions to their latest majors, playwright, npm audit fixes (this PR).
