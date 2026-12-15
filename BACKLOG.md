@@ -31,12 +31,12 @@
       DNS TXT record στον registrar σου) και κάνε submit το `https://nikooiko.com/sitemap-index.xml`.
       Μετά στο https://www.bing.com/webmasters κάνε "Import from Google Search Console".
       Πες μου αν προτιμάς επιβεβαίωση με meta tag, να το προσθέσω εγώ.
-- [ ] (2026-12-15) **Φωτογραφία σε καλύτερη ανάλυση.** Η τωρινή είναι 283x283. Για Google και share
-      images χρειάζεται τουλάχιστον 800x800 (τετράγωνη, ίδιο ύφος). Ανέβασέ τη στο repo ή δώσε link.
+- [ ] (2026-12-15) **Φωτογραφία σε καλύτερη ανάλυση.** Η τωρινή είναι 283x283 και φαίνεται θολή στα share
+      images. Προτείνεται τουλάχιστον 800x800 (τετράγωνη, ίδιο ύφος). Ανέβασέ τη στο repo ή δώσε link.
 - [ ] (2026-12-15) **Λογαριασμοί για τα structured data.** Τώρα δηλώνω GitHub, LinkedIn, Medium. Έχεις
       άλλους που θες να συνδέονται με το όνομά σου (X/Twitter, Bluesky, Mastodon, Instagram, Steam, itch.io);
 - [ ] (2026-12-15) **Βάλε το `https://nikooiko.com` ως website** στα προφίλ σου σε LinkedIn, GitHub και
-      Medium. Βοηθάει το Google να συνδέσει τα προφίλ με το site (και επιβεβαιώνει τα `rel="me"`).
+      Medium. Βοηθάει το Google να συνδέσει τα προφίλ με το site (στο GitHub και στο Medium επιβεβαιώνει και τα `rel="me"`).
 - [ ] (2026-12-15) **Δημόσια στοιχεία στα structured data: ΟΚ;** Δηλώνω τοποθεσία "Volos, Greece" (υπάρχει
       ήδη στο CV.pdf που κατεβαίνει από το site) και jobTitle "VP of Engineering". Θες και δημόσιο
       email; (τώρα δεν δείχνω κανένα)

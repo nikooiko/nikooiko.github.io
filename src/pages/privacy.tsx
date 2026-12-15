@@ -13,7 +13,7 @@ const PrivacyPage: React.FC<PageProps> = ({ location }) => {
         <h1 className="text-2xl font-bold">Privacy</h1>
         <p className="text-muted-foreground text-sm">Last updated {updated}</p>
         <p>
-          This is a personal website. It does not collect personal data about
+          This is the personal website of Nikos Oikonomou. It does not collect personal data about
           you, and it does not track you.
         </p>
         <h2 className="text-lg font-semibold mt-2">What this site does not do</h2>
@@ -50,7 +50,8 @@ const PrivacyPage: React.FC<PageProps> = ({ location }) => {
         </p>
         <h2 className="text-lg font-semibold mt-2">Links to other sites</h2>
         <p>
-          Links to GitHub, LinkedIn, Medium and my projects take you to sites
+          Links to other sites, such as GitHub, LinkedIn, Medium, the
+          publications my articles appear in and my projects, take you to sites
           with their own privacy policies.
         </p>
         <h2 className="text-lg font-semibold mt-2">Contact</h2>
