@@ -1,0 +1,12 @@
+# Proposal: a mark for nikooiko.com
+
+- **PR:** proposal, needs Nikos. Not auto-merged.
+- **Why:** Nikos finds the pixel "N" favicon a bit ugly. He asked for a mark made the way the
+  studio made "One stem".
+- **Process:** I explored 9 directions on the studio's 512 grid and rendered each at 16 and
+  32 px on light and dark tabs. I dropped the ones that misread: N in O as ®, oo as ∞, Sibling
+  as "ND". A design reviewer ranked them and proposed Bowed N, which is now the recommendation.
+  It also tried a spur on the arch, which read as "h", so that was dropped.
+- **Lesson:** a stem plus a bowl always reads as D. The studio's "One stem" works because D is
+  one of its letters; for N plus O it does not.
+- **Next:** once Nikos picks, generate the favicon and app icons and record the decision.

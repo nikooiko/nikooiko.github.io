@@ -16,6 +16,10 @@
       τελευταία άρθρα, ξεχωριστή σελίδα /cv/ με όλο το βιογραφικό, μενού Home, CV, Projects,
       Writing. Εικόνες πριν/μετά μέσα στο PR. Απάντησε στο PR.
       https://github.com/nikooiko/nikooiko.github.io/pull/21
+- [ ] (2026-12-15) **Διάλεξε logo για το site (PR #26).** Το favicon και το εικονίδιο του
+      site, φτιαγμένα με τον ίδιο τρόπο που φτιάχτηκε το "One stem" του studio. Προτείνω το
+      Bowed N. Απάντησε στο PR με τον αριθμό που θέλεις ή με αλλαγές.
+      https://github.com/nikooiko/nikooiko.github.io/pull/26
 - [ ] (2026-12-15) **Δώσε στον Claude πρόσβαση στο repo `nikooiko/mycv`.** Χωρίς αυτό δεν
       μπορώ να συγχρονίζω το site με το πραγματικό CV (προς το παρόν συγκρίνω με το `static/CV.pdf`).
       Πώς: στο https://github.com/apps/claude/installations/select_target πρόσθεσε το `mycv`
