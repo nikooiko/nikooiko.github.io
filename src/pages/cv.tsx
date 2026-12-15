@@ -3,7 +3,7 @@ import { ExperienceSection } from "@/components/about/ExperienceSection";
 import { Layout } from "@/components/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
-import { absoluteUrl, personRef, website, websiteId } from "@/lib/site";
+import { absoluteUrl, person, personId, website, websiteId } from "@/lib/site";
 import { type HeadProps, type PageProps } from "gatsby";
 import { Download } from "lucide-react";
 import * as React from "react";
@@ -15,8 +15,8 @@ const CvPage: React.FC<PageProps> = ({ location }) => {
       <header className="px-4 pt-8 max-w-2xl w-full flex flex-col gap-3">
         <h1 className="text-4xl sm:text-5xl">CV</h1>
         <p className="text-muted-foreground">
-          Software engineer with 10+ years in backend systems and distributed
-          platforms, now leading engineering at Kariera Group.
+          Software engineer working on backend systems and distributed
+          platforms, now VP of Engineering at Kariera Group.
         </p>
         <Button asChild variant="cta" size={null} className="self-start">
           <a href="/CV.pdf" download>
@@ -36,18 +36,19 @@ export default CvPage;
 export const Head = ({ location }: HeadProps) => (
   <Seo
     title="CV"
-    description="CV of Nikos Oikonomou: VP of Engineering at Kariera Group, earlier roles in backend and IoT engineering, and education at the University of Thessaly."
+    description="CV of Nikos Oikonomou: VP of Engineering at Kariera Group, earlier engineering roles at Centaur Analytics (AgTech IoT), and education at the University of Thessaly."
     path={location.pathname}
     jsonLd={[
       website,
-      personRef,
+      // The full Person (education, skills) lives here, next to the timeline that shows it.
+      person,
       {
-        "@type": "WebPage",
+        "@type": "ProfilePage",
         "@id": absoluteUrl(location.pathname),
         url: absoluteUrl(location.pathname),
         name: "CV of Nikos Oikonomou",
         isPartOf: { "@id": websiteId },
-        about: { "@id": personRef["@id"] },
+        mainEntity: { "@id": personId },
       },
     ]}
   />

@@ -15,7 +15,7 @@ export const Layout: React.FC<{
     { href: "/", label: "Home" },
     { href: "/cv/", label: "CV" },
     { href: "/projects/", label: "Projects" },
-    { href: "/articles/", label: "Writing" },
+    { href: "/articles/", label: "Articles" },
   ];
   return (
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">

@@ -4,7 +4,7 @@ import { LatestWriting, type LatestArticle } from "@/components/home/LatestWriti
 import { NowSection } from "@/components/home/NowSection";
 import { Layout } from "@/components/Layout";
 import { Seo } from "@/components/Seo";
-import { person, personId, siteUrl, website, websiteId } from "@/lib/site";
+import { personSummary, personId, siteUrl, website, websiteId } from "@/lib/site";
 import { graphql, type HeadProps, type PageProps } from "gatsby";
 import * as React from "react";
 
@@ -46,12 +46,12 @@ export const Head = ({ location }: HeadProps) => (
     imageAlt="Nikos Oikonomou: VP of Engineering and software engineer, founder of DTP Tech, an independent game studio."
     jsonLd={[
       website,
-      person,
+      personSummary,
       {
         "@type": "ProfilePage",
         "@id": `${siteUrl}/#profile`,
         url: `${siteUrl}/`,
-        name: "About Nikos Oikonomou",
+        name: "Nikos Oikonomou",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
       },

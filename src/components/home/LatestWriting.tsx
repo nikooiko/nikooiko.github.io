@@ -10,7 +10,7 @@ export const LatestWriting: React.FC<{ articles: LatestArticle[] }> = ({
   articles,
 }) => (
   <section className="px-4 mt-10 sm:mt-14 max-w-2xl w-full">
-    <h2 className="text-3xl sm:text-4xl mb-4">Latest writing</h2>
+    <h2 className="text-3xl sm:text-4xl mb-4">Latest articles</h2>
     <ul data-external-content="medium">
       {articles.map((a) => (
         <li key={a.id} className="border-t border-border">

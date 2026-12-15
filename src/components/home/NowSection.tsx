@@ -7,7 +7,7 @@ const rows = [
   {
     label: "Day job",
     title: "VP of Engineering at Kariera Group",
-    text: "Engineering vision, multiple squads, technical strategy aligned with product.",
+    text: "I oversee three engineering squads and align technical strategy with product and business goals.",
     to: "/cv/",
     cta: "Full CV",
   },
