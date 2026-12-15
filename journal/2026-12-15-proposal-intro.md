@@ -25,3 +25,11 @@
 - **Change:** two sentences. Building products is now the thread through both work and the studio
   ("at work and at DTP Tech Studio"), so neither reads as the escape from the other.
 - **Also:** the home meta description no longer names the employer or IoT (150 characters).
+
+## Merge
+
+- Nikos approved round 2 and asked for the CV to go in with it.
+- `nikooiko/mycv`: the summary and headline were merged in #1. `CV.pdf` was rebuilt with
+  `scripts/build-pdf.sh` (LuaLaTeX and Inter, installed here) and merged in #2. It has the same
+  layout and 2 pages.
+- The same `CV.pdf` replaces `static/CV.pdf` here, so "Download CV" serves the new version.
