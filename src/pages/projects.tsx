@@ -21,7 +21,7 @@ import {
 import * as React from "react";
 import brandoorLogo from "../images/projects/brandoor.svg";
 import gsatelierLogo from "../images/projects/gsatelier.png";
-import mnemiLogo from "../images/projects/mnemi.png";
+import mnemiLogo from "../images/projects/mnemi.svg";
 import dtptechLogo from "../images/projects/dtp/dtptech-icon.png";
 import remanenceScreen from "../images/projects/dtp/remanence.webp";
 import shutteredHearthArt from "../images/projects/dtp/shuttered-hearth.webp";
