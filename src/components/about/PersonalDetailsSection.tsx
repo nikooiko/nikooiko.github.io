@@ -1,7 +1,7 @@
 import { Link } from "gatsby";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
-import { Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { careerStart, yearsOfExperience } from "@/lib/career";
 import { useNow } from "@/lib/now";
 import * as React from "react";
@@ -96,10 +96,10 @@ export const PersonalDetailsSection: React.FC = () => {
             </a>
           </Button>
           <Button asChild variant="cta" size={null}>
-            <a href="/CV.pdf" download>
-              <Download className="w-4 h-4" />
-              Download CV
-            </a>
+            <Link to="/cv/">
+              View CV
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </Button>
         </div>
       </div>
