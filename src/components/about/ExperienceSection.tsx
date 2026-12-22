@@ -23,6 +23,8 @@ export const experience: TimelineEntryProps[] = [
     ),
     logoClasses: "bg-white",
     link: "https://www.karieragroup.com/",
+    stack:
+      "TypeScript, Node.js (NestJS), React (NextJS), Tailwind, PostgreSQL, Elasticsearch, Kafka, Redis, Azure (AKS), ArgoCD",
     technologies: [
       {
         link: "https://nodejs.org/",
@@ -241,6 +243,14 @@ export const experience: TimelineEntryProps[] = [
             </b>{" "}
             across the platform.
           </span>,
+          <span>
+            Architected{" "}
+            <b>
+              <u>frontend systems for SEO</u>
+            </b>
+            : rendering strategies, page performance and crawlability at
+            scale.
+          </span>,
         ],
       },
       {
@@ -323,7 +333,8 @@ export const experience: TimelineEntryProps[] = [
             <b>
               <u>Azure Cognitive Search</u>
             </b>{" "}
-            developed a{" "}
+            with explicit guarantees around ranking, pagination and
+            determinism, developed a{" "}
             <b>
               <u>fair scoring system</u>
             </b>
@@ -354,6 +365,8 @@ export const experience: TimelineEntryProps[] = [
     ),
     logoClasses: `bg-[#3a3a3c]`,
     link: "https://www.centaur.ag/",
+    stack:
+      "JavaScript, Node.js (Loopback), AngularJS, MongoDB, RabbitMQ, AWS, Kubernetes (Kops, EKS), GitLab CI, C (ZephyrOS)",
     technologies: [
       {
         link: "https://nodejs.org/",

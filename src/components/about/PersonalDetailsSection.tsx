@@ -2,13 +2,11 @@ import { Link } from "gatsby";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin } from "@/components/icons/BrandIcons";
 import { ArrowRight } from "lucide-react";
-import { careerStart, yearsOfExperience } from "@/lib/career";
-import { useNow } from "@/lib/now";
+import { Summary } from "@/components/Summary";
 import * as React from "react";
 import Me from "../../images/nikos.webp";
 
 export const PersonalDetailsSection: React.FC = () => {
-  const now = useNow();
   return (
     <section className="p-4 flex flex-col sm:flex-row justify-start sm:justify-center items-center gap-4 sm:gap-8 max-w-2xl">
       <div className="flex flex-col justify-center w-fit h-fit shrink-0">
@@ -68,22 +66,7 @@ export const PersonalDetailsSection: React.FC = () => {
           </span>
           Nikos Oikonomou
         </h1>
-        <p>
-          I'm a software engineer and engineering leader with{" "}
-          {/* Computed from the experience dates; check.mjs verifies it. */}
-          <span
-            data-career-start={careerStart.toISOString().slice(0, 10)}
-          >
-            {`${yearsOfExperience(now)}+ years`}
-          </span>{" "}
-          building scalable backend systems, distributed platforms and the
-          teams behind them. What drives me is turning ideas into real
-          products, at work and at{" "}
-          <Link to="/projects/#studio" className="underline hover:text-primary">
-            DTP Tech Studio
-          </Link>
-          , the independent games studio I founded.
-        </p>
+        <Summary />
         <div className="print:hidden flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mt-2">
           <Button asChild>
             <a

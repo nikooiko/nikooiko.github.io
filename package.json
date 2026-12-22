@@ -17,9 +17,10 @@
     "typecheck": "tsc --noEmit",
     "fetch:articles": "node bin/fetch-articles.js",
     "check": "node tools/check.mjs",
+    "cv:pdf": "node tools/make-cv-pdf.mjs",
     "smoke": "node tools/smoke.mjs",
     "screens": "node tools/screens.mjs",
-    "qa": "npm run typecheck && npm run build && npm run check && npm run smoke"
+    "qa": "npm run typecheck && npm run build && npm run cv:pdf && npm run check && npm run smoke"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",

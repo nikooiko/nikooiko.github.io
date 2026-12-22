@@ -5,7 +5,7 @@ BACKLOG.md instead. Done items move to the bottom with their PR number.
 
 ## Next
 
-1. **CV sync pass** against `mycv/CV.md` (docs/cv-sync.md).
+1. **One CV:** /cv/ is the CV, the PDF is printed from it (proposal PR, December 2026).
 
 ## Later
 

@@ -24,6 +24,8 @@ export type TimelineEntryProps = {
   industry?: string;
   skipDuration?: boolean;
   technologies?: { link: string; icon: React.ReactNode; name: string }[];
+  /** The full stack as text (the logos show the main pieces; print shows only this). */
+  stack?: string;
   history: {
     as: string;
     start: Date;
@@ -41,6 +43,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
   logoClasses,
   link,
   technologies,
+  stack,
   history,
 }) => {
   const { start, end, as, what, hightlights } = history[0];
@@ -85,7 +88,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         </h4>
       )}
       {technologies && (
-        <div className="flex flex-row gap-1 flex-wrap justify-between">
+        <div className="print:hidden flex flex-row gap-1 flex-wrap justify-between">
           {technologies.map(({ link, icon, name }) => (
             <TooltipProvider key={name}>
               <Tooltip>
@@ -110,10 +113,16 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
           ))}
         </div>
       )}
+      {stack && (
+        <p className="mt-2 mb-2 text-sm text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-wider">Stack</span>{" "}
+          {stack}
+        </p>
+      )}
       <div className="text-base font-normal text-muted-foreground">{what}</div>
       {hightlights?.length && (
         <>
-          <h5 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4">
+          <h5 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4 print:mt-2">
             Key Highlights
           </h5>
           <ul className="mt-2 list-disc list-inside text-sm italic">
@@ -149,7 +158,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
           <React.Fragment key={h.start.toISOString()}>
             <div className="h-4" />
             <div className="absolute w-3 h-3 bg-border rounded-full mt-8 -inset-s-1.5 border border-background" />
-            <time className="mb-1 text-sm font-normal leading-none text-muted-foreground">
+            <time className="print:block mb-1 text-sm font-normal leading-none text-muted-foreground">
               {format(h.start, "MMM. yyyy")} -{" "}
               {h.end ? format(h.end, "MMM. yyyy") : "Present"} (
               {formatDuration(
@@ -169,7 +178,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
             </div>
             {h.hightlights?.length && (
               <>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-4 print:mt-2">
                   Key Highlights
                 </h4>
                 <ul className="mt-2 list-disc list-inside text-sm italic">

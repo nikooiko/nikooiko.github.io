@@ -11,7 +11,9 @@ import { ThemeProvider } from "./ThemeProvider";
 export const Layout: React.FC<{
   children: React.ReactNode;
   activePath: string;
-}> = ({ children, activePath }) => {
+  /** Wider frame on large screens, for the two-column CV. */
+  wide?: boolean;
+}> = ({ children, activePath, wide }) => {
   const now = useNow();
   const links = [
     { href: "/", label: "Home" },
@@ -23,7 +25,7 @@ export const Layout: React.FC<{
     <main className="flex flex-col justify-center items-center w-full h-full bg-background">
       <ThemeProvider defaultTheme="light">
         <div className="w-full min-h-screen flex flex-col items-center">
-          <header className="print:hidden w-full max-w-2xl px-4 py-2 sm:pt-4 flex items-center gap-x-3 sm:gap-x-6 border-b border-border">
+          <header className={cn("print:hidden w-full max-w-2xl px-4 py-2 sm:pt-4 flex items-center gap-x-3 sm:gap-x-6 border-b border-border", wide && "lg:max-w-5xl")}>
             <Link
               to="/"
               aria-label="Nikos Oikonomou, home"
@@ -60,7 +62,7 @@ export const Layout: React.FC<{
           <div className="flex-1 w-full flex flex-col items-center">
             {children}
           </div>
-          <footer className="print:hidden w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground">
+          <footer className={cn("print:hidden w-full max-w-2xl px-4 py-6 mt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-muted-foreground", wide && "lg:max-w-5xl")}>
             <span>
               © <span>{now.getFullYear()}</span>{" "}
               Nikos Oikonomou ·{" "}
