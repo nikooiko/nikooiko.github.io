@@ -22,6 +22,20 @@ export const expertise = [
   "Technical leadership and architecture ownership across multiple teams",
 ];
 
+// Side projects, one line each; the full story is on /projects/ (same names, same claims).
+export const projects: { name: string; role?: string; href: string; label: string; what: string }[] = [
+  {
+    name: "DTP Tech Studio",
+    role: "Founder",
+    href: "https://dtptech.studio",
+    label: "dtptech.studio",
+    what: "Independent game & technology studio. In development: Shuttered Hearth and REMANENCE.",
+  },
+  { name: "Mnemi", href: "https://mnemi.app", label: "mnemi.app", what: "Private AI memory companion." },
+  { name: "Brandoor", href: "https://brandoor.io", label: "brandoor.io", what: "Curated remote jobs at companies that matter." },
+  { name: "GS Atelier", href: "https://gsatelier.gr", label: "gsatelier.gr", what: "Portfolio and shop for a Greek artisan." },
+];
+
 export const technologies: { group: string; items: string }[] = [
   { group: "Languages", items: "TypeScript, JavaScript, C, Python, Java" },
   { group: "Runtime & Frameworks", items: "Node.js, NestJS, Express, Loopback, React, NextJS" },
