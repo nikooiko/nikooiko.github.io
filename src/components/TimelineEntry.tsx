@@ -157,7 +157,8 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         rest.map((h) => (
           <React.Fragment key={h.start.toISOString()}>
             <div className="h-4" />
-            <div className="absolute w-3 h-3 bg-border rounded-full mt-8 -inset-s-1.5 border border-background" />
+            {/* Browsers don't print backgrounds: on paper the dot is all border. */}
+            <div className="absolute w-3 h-3 bg-border rounded-full mt-8 -inset-s-1.5 border border-background print:border-[0.375rem] print:border-border" />
             <time className="print:block mb-1 text-sm font-normal leading-none text-muted-foreground">
               {format(h.start, "MMM. yyyy")} -{" "}
               {h.end ? format(h.end, "MMM. yyyy") : "Present"} (
