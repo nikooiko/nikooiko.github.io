@@ -88,12 +88,12 @@ const CvPage: React.FC<PageProps> = ({ location: { pathname } }) => {
             <ul className="flex flex-col gap-3 wide:text-sm">
               {projects.map((p) => (
                 <li key={p.name}>
-                  <a href={p.href} className="font-medium underline hover:text-primary">
-                    {p.name}
-                  </a>
+                  <span className="font-medium">{p.name}</span>
                   {p.role && <span className="text-muted-foreground">, {p.role}</span>}
                   <span className="block text-muted-foreground">{p.what}</span>
-                  <span className="hidden print:block font-mono text-xs">{p.label}</span>
+                  <a href={p.href} className="underline hover:text-primary">
+                    {p.label}
+                  </a>
                 </li>
               ))}
             </ul>
