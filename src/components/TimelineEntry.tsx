@@ -24,6 +24,8 @@ export type TimelineEntryProps = {
   industry?: string;
   skipDuration?: boolean;
   technologies?: { link: string; icon: React.ReactNode; name: string }[];
+  /** The full stack as text (the logos show the main pieces; print shows only this). */
+  stack?: string;
   history: {
     as: string;
     start: Date;
@@ -41,6 +43,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
   logoClasses,
   link,
   technologies,
+  stack,
   history,
 }) => {
   const { start, end, as, what, hightlights } = history[0];
@@ -85,7 +88,7 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
         </h4>
       )}
       {technologies && (
-        <div className="flex flex-row gap-1 flex-wrap justify-between">
+        <div className="print:hidden flex flex-row gap-1 flex-wrap justify-between">
           {technologies.map(({ link, icon, name }) => (
             <TooltipProvider key={name}>
               <Tooltip>
@@ -109,6 +112,12 @@ export const TimelineEntry: React.FC<TimelineEntryProps> = ({
             </TooltipProvider>
           ))}
         </div>
+      )}
+      {stack && (
+        <p className="mt-2 mb-2 text-sm text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-wider">Stack</span>{" "}
+          {stack}
+        </p>
       )}
       <div className="text-base font-normal text-muted-foreground">{what}</div>
       {hightlights?.length && (

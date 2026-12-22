@@ -8,7 +8,7 @@ and ship it.
 
 `nikooiko.com`: the personal site of Nikos Oikonomou. It is three things at once:
 
-1. **A living CV.** The About page must match the real CV (see [CV sync](#cv-sync)).
+1. **A living CV.** The /cv/ page is the CV, and the PDF is printed from it (see [CV](#cv)).
 2. **A writing archive.** Articles come from Medium (`src/data/articles.json`).
 3. **A portfolio** of the studio (DTP Tech Studio, `dtptech.studio`) and side projects.
 
@@ -59,13 +59,15 @@ Everything merges on its own **except**:
 - Site copy is English. BACKLOG.md is written in Greek for Nikos.
 - Plain, specific, first person on personal pages. No buzzword stacks, no invented numbers.
 
-### CV sync
+### CV
 
-- The source of truth for history (roles, dates, titles, achievements, stack) is the CV repo
-  `nikooiko/mycv`. Until an agent can read it, `static/CV.pdf` is the reference.
-- Never add, remove or reword a role, date, title or quantified claim without a matching source.
-  Record each known difference in [docs/cv-sync.md](docs/cv-sync.md) and ask in BACKLOG.
-- When the CV changes, update `static/CV.pdf` and the About page in the same PR.
+- There is one CV: the /cv/ page. `npm run cv:pdf` prints it to `public/CV.pdf` after every build
+  (CI and deploy), so "Download as PDF" can never drift from the page. There is no PDF in the repo.
+- Its content lives in `src/components/about/ExperienceSection.tsx`, `EducationSection.tsx`,
+  `src/components/Summary.tsx` (shared with Home) and `src/data/cv.ts` (headline, contact, expertise,
+  technologies). Contact is LinkedIn only: no email or phone on the site.
+- Never add, remove or reword a role, date, title or quantified claim without Nikos's word.
+- The old CV repo `nikooiko/mycv` is retired; it is history, not a source.
 
 ### Dates and numbers
 

@@ -69,6 +69,10 @@ jobs:
         env:
           PREFIX_PATHS: "true"
         run: ${{ steps.detect-package-manager.outputs.manager }} run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: CV PDF (printed from /cv/)
+        run: npm run cv:pdf
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

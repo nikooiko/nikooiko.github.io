@@ -7,12 +7,11 @@ tools: Read, Grep, Glob, Bash
 You check the words on nikooiko.com. The About page doubles as Nikos's CV, so accuracy matters
 more than style.
 
-1. Read AGENTS.md and docs/cv-sync.md.
-2. Get the CV: the `nikooiko/mycv` checkout if present (e.g. /home/user/mycv), otherwise
-   `pdftotext -layout static/CV.pdf -`.
+1. Read AGENTS.md (section "CV"): the /cv/ page is the CV and its data files are the source.
+2. Compare against the previous version of those files (`git diff origin/master`).
 3. For every changed sentence about Nikos's history (roles, titles, dates, employers, numbers,
-   technologies, achievements): find the matching CV line. If there is none, or it says something
-   different, that is a **blocking** finding unless docs/cv-sync.md records the owner's decision.
+   technologies, achievements): it must come from the old text or from Nikos (the PR or BACKLOG
+   says so). An unsourced new claim is a **blocking** finding.
 4. Check claims about projects and the studio against their sources (dtptech.studio content,
    the projects' own sites). No invented features, dates or metrics.
 5. Writing rules: no em dashes; English; specific, plain, first person on personal pages; no

@@ -33,11 +33,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Static checks (metadata, writing rules, privacy, links)
-        run: npm run check
-
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: CV PDF (printed from /cv/)
+        run: npm run cv:pdf
+
+      - name: Static checks (metadata, writing rules, privacy, links)
+        run: npm run check
 
       - name: Browser checks (accessibility, overflow, cookies, outside requests)
         run: npm run smoke
