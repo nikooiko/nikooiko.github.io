@@ -9,10 +9,10 @@ export const FeaturedArticle: React.FC<{ article: Article }> = ({
 }) => {
   // TODO: maybe add image placeholder?
   return (
-    <section className="sm:mb-4 container px-4 hidden md:block">
+    <section className="sm:mb-4 container lg:max-w-5xl px-4 hidden md:block">
       <article
         data-external-content="medium"
-        className="my-4 sm:my-6 sm:mx-8 grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-8 items-center"
+        className="my-4 sm:my-6 sm:mx-8 lg:mx-0 grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-8 items-center"
       >
         <div>
           <h2 className="text-3xl sm:text-5xl leading-tight mb-2 sm:mb-4">
