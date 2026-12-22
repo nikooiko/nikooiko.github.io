@@ -54,6 +54,10 @@ In the dtptech.studio language since #20 (2026-12-15): paper and ink, Newsreader
 Grotesk and IBM Plex Mono, hairlines, text links with arrows, and the "Cut" mark alone in the
 header. Keep new UI in this language.
 
+**One frame.** From 1024px the header and footer are `max-w-5xl` on every page, so the navigation
+never moves between pages. The CV and Articles fill that frame; text pages (Home, Projects, Privacy)
+keep the `max-w-2xl` reading column centered in it.
+
 ## Dark mode
 
 dtptech.studio is light only. This site keeps light and dark. Dark is "ink paper": warm near-black

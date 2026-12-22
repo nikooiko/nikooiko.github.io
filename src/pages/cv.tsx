@@ -46,7 +46,7 @@ const CvSection: React.FC<{
 
 const CvPage: React.FC<PageProps> = ({ location: { pathname } }) => {
   return (
-    <Layout activePath={pathname} wide>
+    <Layout activePath={pathname}>
       <header className="px-4 pt-8 print:pt-0 w-full max-w-2xl lg:max-w-5xl print:max-w-none flex flex-col gap-3">
         <h1 className="text-4xl sm:text-5xl">Nikos Oikonomou</h1>
         <p className="font-medium">{headline}</p>
